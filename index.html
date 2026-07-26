@@ -3766,7 +3766,7 @@ function startGameTimer() {
     if (gameTimerSeconds >= GAME_TIMER_LIMIT) {
       clearInterval(gameTimerInterval);
       gameTimerInterval = null;
-      setTimeout(() => alert("اكتملت ساعة اللعبة ⏰"), 100);
+      setTimeout(() => alert("اكتملت ساعة السؤال ⏰"), 100);
     }
   }, 250);
 }
@@ -3834,7 +3834,9 @@ function startChallenge() {
   score1 = 0;
   score2 = 0;
   turn = "one";
-  startGameTimer();
+  stopGameTimer();
+  gameTimerSeconds = 0;
+  paintGameTimer();
 
   $("siteHeader").classList.add("hidden");
   $("startMain").classList.add("hidden");
@@ -3914,7 +3916,7 @@ function openQuestion(g, gi, qi, pts) {
   }
 
   $("answerBox").classList.add("hidden");
-  paintGameTimer();
+  startGameTimer();
   $("giveOne").textContent = "نقاط لـ " + team1;
   $("giveTwo").textContent = "نقاط لـ " + team2;
   $("modal").classList.remove("hidden");
@@ -3926,6 +3928,7 @@ function toggleAnswer() {
 
 function givePoints(team) {
   if (!current) return;
+  stopGameTimer();
   if (team === "one") score1 += current.pts;
   if (team === "two") score2 += current.pts;
   used[current.gi + "-" + current.qi] = true;
@@ -3937,6 +3940,7 @@ function givePoints(team) {
 
 function noOneAnswered() {
   if (!current) return;
+  stopGameTimer();
   used[current.gi + "-" + current.qi] = true;
   turn = turn === "one" ? "two" : "one";
   closeModal();
