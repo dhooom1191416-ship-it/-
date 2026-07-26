@@ -532,6 +532,50 @@ input {
 @media(max-width:520px) {
   .games-grid { grid-template-columns:1fr; }
 }
+
+.game-timer {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:112px;
+  padding:10px 16px;
+  border-radius:16px;
+  background:#111820;
+  border:2px solid #ff8a3d;
+  color:#fff;
+  font-size:1.35rem;
+  font-weight:900;
+  letter-spacing:1px;
+  direction:ltr;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.game-timer::before {
+  content:"⏱";
+  margin-right:8px;
+  font-size:1.1rem;
+}
+.game-timer.time-up {
+  background:#8b1e1e;
+  border-color:#ff5252;
+  animation:timerPulse .8s infinite alternate;
+}
+.modal-timer-wrap {
+  display:flex;
+  justify-content:center;
+  margin:8px 0 18px;
+}
+@keyframes timerPulse {
+  from { transform:scale(1); }
+  to { transform:scale(1.04); }
+}
+@media (max-width:700px) {
+  .game-timer {
+    min-width:92px;
+    padding:8px 11px;
+    font-size:1.05rem;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -592,6 +636,7 @@ input {
         </div>
         <div class="game-title">بيت السلوم</div>
         <div class="top-right">
+          <div id="gameTimer" class="game-timer">00:00</div>
           <div id="turnPill" class="turn-pill">دور فريق : Do</div>
           <div class="logo-text">بيت<br>السلوم</div>
         </div>
@@ -628,6 +673,7 @@ input {
   <div class="modal-card">
     <button class="close" onclick="closeModal()">×</button>
     <h2 id="modalTitle"></h2>
+    <div class="modal-timer-wrap"><div id="modalGameTimer" class="game-timer">00:00</div></div>
     <div id="modalQuestion" class="question"></div>
     <div id="answerBox" class="answer-box hidden"></div>
     <div class="actions">
@@ -3682,6 +3728,56 @@ let turn = "one";
 
 function $(id) { return document.getElementById(id); }
 
+
+let gameTimerInterval = null;
+let gameTimerStartedAt = 0;
+let gameTimerSeconds = 0;
+const GAME_TIMER_LIMIT = 60 * 60;
+
+function formatGameTimer(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+}
+
+function paintGameTimer() {
+  const text = formatGameTimer(gameTimerSeconds);
+  ["gameTimer", "modalGameTimer"].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle("time-up", gameTimerSeconds >= GAME_TIMER_LIMIT);
+  });
+}
+
+function startGameTimer() {
+  if (gameTimerInterval) clearInterval(gameTimerInterval);
+  gameTimerSeconds = 0;
+  gameTimerStartedAt = Date.now();
+  paintGameTimer();
+
+  gameTimerInterval = setInterval(() => {
+    gameTimerSeconds = Math.min(
+      GAME_TIMER_LIMIT,
+      Math.floor((Date.now() - gameTimerStartedAt) / 1000)
+    );
+    paintGameTimer();
+
+    if (gameTimerSeconds >= GAME_TIMER_LIMIT) {
+      clearInterval(gameTimerInterval);
+      gameTimerInterval = null;
+      setTimeout(() => alert("اكتملت ساعة اللعبة ⏰"), 100);
+    }
+  }, 250);
+}
+
+function stopGameTimer() {
+  if (gameTimerInterval) {
+    clearInterval(gameTimerInterval);
+    gameTimerInterval = null;
+  }
+}
+
 function prepareSelect() {
   team1 = $("team1Input").value.trim() || "Do";
   team2 = $("team2Input").value.trim() || "Mx";
@@ -3738,6 +3834,7 @@ function startChallenge() {
   score1 = 0;
   score2 = 0;
   turn = "one";
+  startGameTimer();
 
   $("siteHeader").classList.add("hidden");
   $("startMain").classList.add("hidden");
@@ -3817,6 +3914,7 @@ function openQuestion(g, gi, qi, pts) {
   }
 
   $("answerBox").classList.add("hidden");
+  paintGameTimer();
   $("giveOne").textContent = "نقاط لـ " + team1;
   $("giveTwo").textContent = "نقاط لـ " + team2;
   $("modal").classList.remove("hidden");
@@ -3858,6 +3956,7 @@ function score(team, amount) {
 }
 
 function endGame() {
+  stopGameTimer();
   const result = score1 > score2 ? team1 : score2 > score1 ? team2 : "تعادل";
   alert(result + " | النتيجة: " + score1 + " - " + score2);
 }
