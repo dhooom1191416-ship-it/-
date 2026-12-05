@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>بيت السلوم | V46</title>
+<title>بيت السلوم | V47</title>
 <style>
 :root {
   --cream:#fff7ea;
@@ -590,6 +590,19 @@ input {
 #weeklySection,#regularTitle { scroll-margin-top:76px; }
 #weeklySection { display:block !important; }
 .weekly-empty { padding:12px; }
+
+/* V47: large, uncropped product photography, for TV and mobile. */
+.modal-card.price-modal {width:min(1100px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow-y:auto;padding:18px 24px;}
+.price-modal .question {font-size:clamp(1.15rem,2.5vw,2rem);line-height:1.35;}
+.price-photo {margin:10px auto 0;width:min(100%,850px);background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:120px;}
+.price-photo .question-image {width:100%;height:clamp(160px,46vh,570px);max-height:46vh;object-fit:contain;margin:0;border-radius:14px;background:white;box-shadow:none;image-rendering:auto;}
+.price-photo-status {font-size:0.9rem;color:#654b32;padding:10px;text-align:center;}
+.price-photo-retry {background:#f3ead8;color:#4a2f1a;font-size:.9rem;padding:8px 12px;margin:8px;}
+.price-modal .answer-box {margin:8px 0;padding:10px;}
+.price-modal .actions {gap:7px;}
+.price-modal .action-btn {padding:10px 14px;}
+@media(max-height:600px){.price-photo .question-image{height:38vh;max-height:38vh;}.modal-card.price-modal{padding:12px 18px;}}
+
 </style>
 </head>
 <body>
@@ -601,7 +614,7 @@ input {
       <p>مجلس التحدي والأسئلة</p>
     </div>
   </div>
-  <span class="pill">اختر 6 فعاليات · V46</span>
+  <span class="pill">اختر 6 فعاليات · V47</span>
 </header>
 
 <main id="startMain" class="start-main">
@@ -624,7 +637,7 @@ input {
   </section>
 
   <section id="selectPanel" class="panel setup-card">
-    <div class="category-navigation"><a href="#weeklySection">تصنيفات الأسبوع</a><a href="#regularTitle">التصنيفات الأساسية</a><span dir="ltr" class="version-label">V46</span></div>
+    <div class="category-navigation"><a href="#weeklySection">تصنيفات الأسبوع</a><a href="#regularTitle">التصنيفات الأساسية</a><span dir="ltr" class="version-label">V47</span></div>
     <div class="select-head">
       <div>
         <h2>حدد 6 فعاليات</h2>
@@ -3713,9 +3726,12 @@ const questionBanks = {
         "id": "price-200-03-v46",
         "question": "كم سعر لبن المراعي الطازج كامل الدسم – 1 لتر؟",
         "answer": "7 ريال سعودي",
-        "image": "https://bf1af2.akinoncloudcdn.com/products/2024/09/11/87589/5573f50c-aa44-42f2-ad40-3096919466db_size3840_cropCenter.jpg",
-        "imageSource": "https://gcc.luluhypermarket.com/en-sa/almarai-full-fat-fresh-laban-1-litre/p/7697/",
-        "priceSource": "السعر المعتمد من صاحب اللعبة"
+        "image": "https://media.zid.store/thumbs/871869d3-a34e-4dd2-9efd-80c109e01b5b/ae2ff2e1-89d4-4aeb-a874-ee746c288709-thumbnail-770x770-70.jpg",
+        "imageSource": "https://dukanexpress.com/products/المراعي-لبن-طازج-1لتر",
+        "priceSource": "السعر المعتمد من صاحب اللعبة",
+        "imageFallbacks": [
+          "https://bf1af2.akinoncloudcdn.com/products/2024/09/11/87589/5573f50c-aa44-42f2-ad40-3096919466db_size3840_cropCenter.jpg"
+        ]
       },
       {
         "id": "price-200-04",
@@ -3742,9 +3758,12 @@ const questionBanks = {
         "id": "price-200-07-v46",
         "question": "كم سعر زبادي المراعي الطازج – 170 جم؟",
         "answer": "2 ريال سعودي",
-        "image": "https://bf1af2.akinoncloudcdn.com/products/2024/09/23/121688/24c07060-61c2-4232-aaf6-7aa3ef4e20b7_size1920x1920.jpg",
-        "imageSource": "https://gcc.luluhypermarket.com/en-sa/almarai-full-cream-fresh-yoghurt-170-g/p/366603-ea/",
-        "priceSource": "السعر المعتمد من صاحب اللعبة"
+        "image": "https://cdn.salla.sa/BZydV/HSKxAopsI1CLdypOzCoa8nyrhM1kJHnVUVnBU8mS.jpg",
+        "imageSource": "https://dawhatalref.com/ar/المراعي-زبادي-كامل-الدسم-170غم/p9021169",
+        "priceSource": "السعر المعتمد من صاحب اللعبة",
+        "imageFallbacks": [
+          "https://bf1af2.akinoncloudcdn.com/products/2024/09/23/121688/24c07060-61c2-4232-aaf6-7aa3ef4e20b7_size1920x1920.jpg"
+        ]
       },
       {
         "id": "price-200-08",
@@ -3757,9 +3776,12 @@ const questionBanks = {
         "id": "price-200-09-v46",
         "question": "كم سعر خبز توست أبيض – عبوة واحدة؟",
         "answer": "4.50–5 ريال سعودي",
-        "image": "https://api.smartsalla.com/storage/Breads_Rolls/69f65f9b46569.jpg",
-        "imageSource": "https://smartsalla.com/products/5167?city_id=25&country_id=1&lang=ar",
-        "priceSource": "السعر المعتمد من صاحب اللعبة"
+        "image": "https://cdn.nana.sa/catalog/small/1/4/5/e/145eea1149e7b6741c4d22e49f3662f2c5c4637e_6281100362425.jpg",
+        "imageSource": "https://store.nana.sa/en/product/yaumi-toast-white-600-g-10028014",
+        "priceSource": "السعر المعتمد من صاحب اللعبة",
+        "imageFallbacks": [
+          "https://api.smartsalla.com/storage/Breads_Rolls/69f65f9b46569.jpg"
+        ]
       },
       {
         "id": "price-200-10",
@@ -3779,25 +3801,34 @@ const questionBanks = {
         "id": "price-200-12-v46",
         "question": "كم سعر خبز مفرود – رغيف واحد؟",
         "answer": "1 ريال سعودي",
-        "image": "https://eato.health/food-images/feast/act/pita-white-18041-1.webp",
-        "imageSource": "https://eato.health/food/white-pita-18041-1",
-        "priceSource": "السعر المعتمد من صاحب اللعبة"
+        "image": "https://theyemenihouse.com/cdn/shop/files/2E2D0ABD-1C14-407E-BC4E-100433F2141A_1024x1024.webp?v=1770771716",
+        "imageSource": "https://theyemenihouse.com/products/خبز-ابيض-white-pita-bread",
+        "priceSource": "السعر المعتمد من صاحب اللعبة",
+        "imageFallbacks": [
+          "https://eato.health/food-images/feast/act/pita-white-18041-1.webp"
+        ]
       },
       {
         "id": "price-200-13-v46",
         "question": "كم سعر شوكولاتة جالكسي سادة – 36 جم؟",
         "answer": "3.50–4 ريال سعودي",
-        "image": "https://media.zid.store/96101b1a-8f44-4580-b691-0bc79515078b/6499025c-dc6c-426d-9d4a-3b92c15d8eb0.jpg",
-        "imageSource": "https://iskov.sa/en/products/جالكسي-بالحليب-36g",
-        "priceSource": "السعر المعتمد من صاحب اللعبة"
+        "image": "https://img.ananinja.com/media/ninja-catalog-42/item_pics/6221134004922/6221134004922_1.png?q=90&w=3840",
+        "imageSource": "https://ananinja.com/sa/en/product/galaxy-milk-chocolate-36-gm-1445",
+        "priceSource": "السعر المعتمد من صاحب اللعبة",
+        "imageFallbacks": [
+          "https://media.zid.store/96101b1a-8f44-4580-b691-0bc79515078b/6499025c-dc6c-426d-9d4a-3b92c15d8eb0.jpg"
+        ]
       },
       {
         "id": "price-200-14-v46",
         "question": "كم سعر مناديل فاين – علبة 150 منديل؟",
         "answer": "4.50–5 ريال سعودي",
-        "image": "https://kuwait.grandhyper.com/image/cache/catalog/products/1/6251001210316-1000x1000.jpg",
-        "imageSource": "https://kuwait.grandhyper.com/Fine-Facial-Tissues-150S-2Ply",
-        "priceSource": "السعر المعتمد من صاحب اللعبة"
+        "image": "https://www.bayzon.com/images/productimages/1563771762fine-classic.jpg",
+        "imageSource": "https://www.bayzon.com/subcategory/tissue",
+        "priceSource": "السعر المعتمد من صاحب اللعبة",
+        "imageFallbacks": [
+          "https://kuwait.grandhyper.com/image/cache/catalog/products/1/6251001210316-1000x1000.jpg"
+        ]
       },
       {
         "id": "price-200-15",
@@ -3838,9 +3869,12 @@ const questionBanks = {
         "id": "price-200-20-v46",
         "question": "كم سعر إندومي شعيرية – كيس واحد (75 جم)؟",
         "answer": "1.50–2 ريال سعودي",
-        "image": "https://images.todoorstep.com/product/401435/Ar.jpg?t=1752577956",
-        "imageSource": "https://www.panda.sa/en/plp?brand_id=1345&brand_name=Indomie",
-        "priceSource": "السعر المعتمد من صاحب اللعبة"
+        "image": "https://cdn.salla.sa/mQjbXN/products/LIOE6GZBP2TPPq6oA8iefs0ml6iFL76KL9MeL59Q.png",
+        "imageSource": "https://hajatelbait.com/اندومي-نكهة-الدجاج-الخاصة/p1741208582",
+        "priceSource": "السعر المعتمد من صاحب اللعبة",
+        "imageFallbacks": [
+          "https://images.todoorstep.com/product/401435/Ar.jpg?t=1752577956"
+        ]
       }
     ],
     "400": [],
@@ -4110,6 +4144,20 @@ function pointButton(g, gi, qi, pts) {
   return btn;
 }
 
+function renderPricePhoto(qData) {
+  const root = $("modalQuestion"); root.textContent = "";
+  const question = document.createElement("div"); question.textContent=qData.question; root.appendChild(question);
+  const frame=document.createElement("div"); frame.className="price-photo";root.appendChild(frame);
+  const img=document.createElement("img");img.className="question-image";img.alt="صورة المنتج";img.referrerPolicy="no-referrer";img.decoding="async";frame.appendChild(img);
+  const status=document.createElement("div");status.className="price-photo-status";frame.appendChild(status);
+  const retry=document.createElement("button");retry.type="button";retry.className="price-photo-retry hidden";retry.textContent="إعادة تحميل الصورة";frame.appendChild(retry);
+  const urls=[qData.image].concat(qData.imageFallbacks||[]);let index=0;
+  function load(){img.style.display="block";status.textContent="جاري تحميل صورة المنتج…";retry.classList.add("hidden");img.src=urls[index];}
+  img.onload=function(){status.textContent="";status.classList.add("hidden");};
+  img.onerror=function(){status.classList.remove("hidden");if(++index<urls.length){load();return;}img.style.display="none";status.textContent="تعذر تحميل الصورة. تأكد من اتصال الإنترنت.";retry.classList.remove("hidden");};
+  retry.onclick=function(){index=0;status.classList.remove("hidden");load();};load();
+}
+
 function openQuestion(g, gi, qi, pts) {
   if (used[gi+"-"+qi] || (g.priceQuiz && !assignedQuestions[gi+"-"+qi])) return;
   current = {gi, qi, pts};
@@ -4117,7 +4165,18 @@ function openQuestion(g, gi, qi, pts) {
   if (g.priceQuiz) markPriceSeen(pts, qData);
   $("modalTitle").textContent = g.name + " — " + pts;
 
-  if (qData && typeof qData === "object" && !Array.isArray(qData) && qData.image) {
+  const modalCard = $("modal").querySelector(".modal-card");
+  if (modalCard) modalCard.classList.toggle("price-modal", Boolean(g.priceQuiz));
+  if (g.priceQuiz && qData && qData.image) {
+    renderPricePhoto(qData);
+    $("answerBox").textContent = qData.answer || "الإجابة";
+    if (qData.source) {
+      const sourceLink = document.createElement("a");
+      sourceLink.href=qData.source;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";
+      sourceLink.textContent="مصدر السعر";sourceLink.style.cssText="display:block;font-size:.75em;margin-top:8px";
+      $("answerBox").appendChild(sourceLink);
+    }
+  } else if (qData && typeof qData === "object" && !Array.isArray(qData) && qData.image) {
     $("modalQuestion").innerHTML = `<div>${qData.question || "من هو اللاعب؟"}</div><img class="question-image" src="${qData.image}" alt="صورة السؤال" onerror="this.style.display='none'">`;
     $("answerBox").textContent = qData.answer || "الإجابة";
     if (g.priceQuiz && qData.source) {
