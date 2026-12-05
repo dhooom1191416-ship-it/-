@@ -9951,7 +9951,7 @@ function renderPicker() {
     btn.innerHTML = `
       <span class="check">✓</span>
       <span class="info">i</span>
-      <div class="ribbon">${g.nextQuiz ? "200 و400 جاهزة · 40 مقطع" : g.riyadhQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
+      <div class="ribbon">${g.nextQuiz ? "200 و400 و600 جاهزة · 60 مقطع" : g.riyadhQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
       <div class="visual"><img src="${g.img}" alt="${g.name}"></div>
       <div class="game-name">${g.name}</div>
     `;
@@ -10179,26 +10179,92 @@ function renderCareerQuestion(q) {
   if(q.source){const a=document.createElement("a");a.href=q.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent="مرجع المسيرة";a.style.cssText="display:block;font-size:.65em;margin-top:6px";answer.appendChild(a);}
 }
 let nextVideo=null;
-function clearNextVideo(){if(nextVideo){const state=nextVideo;nextVideo=null;if(state.youtube){state.el.src='about:blank';state.el.remove();}else{state.el.pause();state.el.removeAttribute('src');state.el.load();}}}
+let nextYTApiPromise=null;
+function loadNextYTApi(){
+  if(window.YT && typeof YT.Player==='function')return Promise.resolve(YT);
+  if(nextYTApiPromise)return nextYTApiPromise;
+  nextYTApiPromise=new Promise((resolve,reject)=>{
+    const prior=window.onYouTubeIframeAPIReady;
+    let timer=setTimeout(()=>{nextYTApiPromise=null;reject(new Error('YouTube API timeout'));},12000);
+    window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);if(typeof prior==='function'){try{prior();}catch(e){}}resolve(window.YT);};
+    const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
+    script.onerror=()=>{clearTimeout(timer);script.remove();nextYTApiPromise=null;reject(new Error('YouTube API unavailable'));};
+    document.head.appendChild(script);
+  });
+  return nextYTApiPromise;
+}
+function clearNextVideo(){
+  if(!nextVideo)return;
+  const state=nextVideo;nextVideo=null;
+  if(state.youtube){state.dispose();}else{state.el.pause();state.el.removeAttribute('src');state.el.load();}
+}
 function renderNextYoutube(q){
   clearNextVideo();
-  const root=$("modalQuestion");root.textContent="";
+  const root=$("modalQuestion");root.textContent='';
   const title=document.createElement('div');title.textContent=q.question;root.appendChild(title);
-  const frame=document.createElement('iframe');frame.className='next-video';frame.style.border='0';frame.title='مقطع كرة القدم';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';root.appendChild(frame);
-  const status=document.createElement('div');status.className='next-status';status.textContent='اضغط تشغيل المقطع — قد يتطلب اتصالاً بالإنترنت';root.appendChild(status);
+  const stage=document.createElement('div');stage.className='next-video';stage.style.cssText+=';position:relative;overflow:hidden;display:grid;place-items:center;color:white;font-size:.8em';root.appendChild(stage);
+  const status=document.createElement('div');status.className='next-status';status.textContent='اضغط تشغيل اللقطة القصيرة';root.appendChild(status);
   const tools=document.createElement('div');tools.className='next-tools';root.appendChild(tools);
   function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;tools.appendChild(b);return b;}
   const opts=document.createElement('div');opts.className='next-options';root.appendChild(opts);opts.hidden=true;
   shuffleArray(q.options.slice()).forEach((o,i)=>{const el=document.createElement('div');el.textContent=['أ. ','ب. ','ج. '][i]+o;opts.appendChild(el);});
-  const state={youtube:true,el:frame,stop:q.stop,revealed:false,opts,status};nextVideo=state;
-  function clip(start,end){const params=new URLSearchParams({start:String(start),end:String(end),autoplay:'1',playsinline:'1',controls:'0',rel:'0',enablejsapi:'1'});if(location.protocol==='https:'||location.protocol==='http:')params.set('origin',location.origin);frame.src='https://www.youtube.com/embed/'+q.youtube+'?'+params.toString();}
-  button('تشغيل / إعادة الجزء',()=>{opts.hidden=false;clip(q.start,state.revealed?q.end:state.stop);status.textContent=state.revealed?'إعادة المقطع كاملاً':'شاهد الجزء الأول ثم اختاروا الإجابة';});
-  button('إيقاف الآن',()=>{try{frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), 'https://www.youtube.com');}catch(e){}opts.hidden=false;status.textContent='اختاروا الإجابة';});
-  button('ثانية إضافية',()=>{if(state.revealed)return;state.stop=Math.min(state.stop+1,q.end-1);clip(q.start,state.stop);opts.hidden=false;});
-  state.reveal=()=>{clip(state.stop,q.end);status.textContent='تكملة المقطع — الإجابة';};
-  const hint=document.createElement('div');hint.className='next-status';hint.textContent='إذا لم يعمل الفيديو داخل الموقع، افتح رابط المصدر بعد التخمين. قد يعرض يوتيوب مقاطع أخرى.';root.appendChild(hint);
+  let player=null, frame=null, poll=null, watchdog=null, startup=null, generation=0;
+  const state={youtube:true,el:stage,stop:Number(q.stop),revealed:false,opts,status};nextVideo=state;
+  function reset(message){
+    generation++;clearInterval(poll);clearTimeout(watchdog);clearTimeout(startup);poll=watchdog=startup=null;
+    // Remove the iframe itself so playback cannot continue into another scene.
+    if(frame){try{frame.src='about:blank';}catch(e){}frame.remove();frame=null;}
+    if(player){try{player.destroy();}catch(e){}player=null;}
+    stage.textContent=message||'';
+  }
+  state.dispose=()=>reset('');
+  function finish(failed=false){
+    reset(failed?'تعذر تشغيل اللقطة المحددة':'انتهى الجزء المحدد');opts.hidden=false;
+    status.textContent=failed?'تعذر تشغيل اللقطة داخل الموقع. أعد المحاولة أو تخطّ السؤال.':state.revealed?'انتهت لقطة الإجابة':'توقف المقطع — اختاروا الإجابة';
+  }
+  async function clip(start,end){
+    reset('جاري تحميل اللقطة…');const token=generation;
+    const valid=()=>nextVideo===state && generation===token;
+    start=Number(start);end=Number(end);
+    if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>20||!(/^[\w-]{11}$/).test(q.youtube)){finish(true);return;}
+    opts.hidden= !state.revealed;
+    status.textContent='جاري تحميل اللقطة ('+Math.ceil(end-start)+' ثوانٍ)';
+    let api;
+    try{api=await loadNextYTApi();}catch(e){if(valid())finish(true);return;}
+    if(!valid())return;
+    stage.textContent='';
+    frame=document.createElement('iframe');frame.title='لقطة قصيرة';frame.style.cssText='width:100%;height:100%;border:0;pointer-events:none;position:absolute;inset:0';frame.tabIndex=-1;
+    frame.allow='autoplay; encrypted-media';frame.referrerPolicy='strict-origin-when-cross-origin';
+    const params=new URLSearchParams({start:String(Math.floor(start)),end:String(Math.ceil(end)),autoplay:'0',playsinline:'1',controls:'0',fs:'0',rel:'0',disablekb:'1',enablejsapi:'1',mute:'1'});
+    if(location.protocol==='https:'||location.protocol==='http:')params.set('origin',location.origin);
+    frame.src='https://www.youtube.com/embed/'+q.youtube+'?'+params.toString();stage.appendChild(frame);
+    startup=setTimeout(()=>{if(valid())finish(true);},10000);
+    let started=false;
+    function check(){
+      if(!valid())return;
+      try{const t=player.getCurrentTime();if(Number.isFinite(t)&&(t>=end|| (started && t<start-1.5))){finish();}}catch(e){}
+    }
+    try{player=new api.Player(frame,{events:{
+      onReady:e=>{if(!valid())return;try{e.target.mute();e.target.seekTo(start,true);e.target.playVideo();}catch(err){finish(true);}},
+      onStateChange:e=>{if(!valid())return;
+        if(e.data===1&&!started){started=true;clearTimeout(startup);status.textContent=state.revealed?'تكملة المقطع — الإجابة':'شاهد اللقطة القصيرة';
+          // Independent time limit, even if YouTube ignores its end parameter or stops reporting position.
+          watchdog=setTimeout(()=>{if(valid())finish();},Math.ceil((end-start)*1000)+250);
+          poll=setInterval(check,80);check();
+        }else if(e.data===0){finish();}
+      },
+      onError:()=>{if(valid())finish(true);},
+      onAutoplayBlocked:()=>{if(valid())finish(true);}
+    }});}catch(e){if(valid())finish(true);}
+  }
+  stage.textContent='لقطة كرة قدم قصيرة';
+  loadNextYTApi().catch(()=>{});
+  button('تشغيل / إعادة الجزء',()=>clip(state.revealed?state.stop:q.start,state.revealed?q.end:state.stop));
+  button('إيقاف الآن',()=>finish());
+  state.reveal=()=>clip(state.stop,q.end);
   const box=$("answerBox");box.textContent=q.answer;
-  const credit=document.createElement('a');credit.href=q.source;credit.target='_blank';credit.rel='noopener noreferrer';credit.textContent='مشاهدة المصدر على يوتيوب · '+q.credit;credit.style.cssText='display:block;font-size:.65em';box.appendChild(credit);
+  const credit=document.createElement('div');credit.textContent='مصدر اللقطة: '+q.credit;credit.style.cssText='font-size:.65em;margin-top:5px';box.appendChild(credit);
+  // No link to the full compilation and no YouTube controls or extra-second button.
 }
 function renderNextVideo(q){
   if(q.youtube){renderNextYoutube(q);return;}
