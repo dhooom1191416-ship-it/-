@@ -670,6 +670,13 @@ input {
 .career-loan{font-size:12px;color:#a34f0c;background:#ffedd5;border-radius:20px;padding:2px 8px}
 @media(max-width:600px){.career-list{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:5px}.career-club{min-height:88px;padding:8px 3px 4px}.career-logo{height:48px}.career-index{width:19px;height:19px;line-height:19px;font-size:11px}}
 
+
+.next-modal .next-video{display:block;margin:8px auto;width:min(100%,720px);height:clamp(110px,32vh,360px);background:#111;border-radius:12px;object-fit:contain;}
+.next-status{font-size:.8em;margin:4px 0;text-align:center;}
+.next-tools{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:5px 0;}
+.next-tools button{font-size:.75em;padding:6px 9px;cursor:pointer;}
+.next-options{display:grid;gap:4px;max-width:650px;margin:auto;font-size:.8em;text-align:right;}
+.next-options[hidden]{display:none;}.next-options div{background:#eee3d2;color:#3f2e1b;border-radius:8px;padding:5px 12px;}
 </style>
 </head>
 <body>
@@ -704,7 +711,7 @@ input {
   </section>
 
   <section id="selectPanel" class="panel setup-card">
-    <div class="category-navigation"><a href="#weeklySection">تصنيفات الأسبوع</a><a href="#regularTitle">التصنيفات الأساسية</a><span dir="ltr" class="version-label">V65</span></div>
+    <div class="category-navigation"><a href="#weeklySection">تصنيفات الأسبوع</a><a href="#regularTitle">التصنيفات الأساسية</a><span dir="ltr" class="version-label">V68</span></div>
     <div class="select-head">
       <div>
         <h2>حدد 6 فعاليات</h2>
@@ -813,7 +820,8 @@ const games = [
 ,
 {name:'المسيرة الكروية',img:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjI0IiBmaWxsPSIjMTQzYjM4Ii8+PHBhdGggZD0iTTQyIDE1MEgzNThNMjAwIDM4VjI2MiIgc3Ryb2tlPSIjNDI3NDVjIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNTAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0Mjc0NWMiIHN0cm9rZS13aWR0aD0iMyIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1Ij48cGF0aCBkPSJNNTUgNzBMMTIwIDcwIDEyMCAxMzFRMTIwIDE3MCA4NyAxODcgNTUgMTcwIDU1IDEzMVoiIGZpbGw9IiNkNzljMzciLz48cGF0aCBkPSJNMTY3IDcwTDIzMiA3MCAyMzIgMTMxUTIzMiAxNzAgMTk5IDE4NyAxNjcgMTcwIDE2NyAxMzFaIiBmaWxsPSIjYjg0MjQzIi8+PHBhdGggZD0iTTI3OSA3MEwzNDQgNzAgMzQ0IDEzMVEzNDQgMTcwIDMxMSAxODcgMjc5IDE3MCAyNzkgMTMxWiIgZmlsbD0iIzMwN2NhZiIvPjwvZz48ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyOSAxMjloMjhsLTkgLTltOSA5LTkgOU0yNDEgMTI5aDI4bC05IC05bTkgOS05IDkiLz48L2c+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjMyIiByPSIyOCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Im0yMDAgMjE4IDEzIDEwLTUgMTVoLTE2bC01LTE1eiIgZmlsbD0iIzE3MmIzNiIvPjwvc3ZnPg==',stock:10,weekly:true,careerQuiz:true}
 ,
-{name:"الرياض",img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjI0IiBmaWxsPSIjZGNlZWU2Ii8+PGNpcmNsZSBjeD0iMzEwIiBjeT0iNjUiIHI9IjI4IiBmaWxsPSIjZjJiOTRiIi8+PHBhdGggZD0iTTAgMjQ3SDQwMFYzMDBIMFoiIGZpbGw9IiNiN2NiYjYiLz48cGF0aCBkPSJNMTQ1IDI0OFY1MEgyMjVWMjQ4WiIgZmlsbD0iIzM4N2Q4OCIvPjxwYXRoIGQ9Ik0xNTUgNTJIMjE1UTE4NSAxNDIgMTU1IDUyWiIgZmlsbD0iI2RjZWVlNiIvPjxwYXRoIGQ9Ik0xNTUgNTRIMjE1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0yNTEgMjQ4TDI5MSA4NUwzMzEgMjQ4WiIgZmlsbD0iIzY5OWQ5ZiIvPjxjaXJjbGUgY3g9IjI5MSIgY3k9IjEzMiIgcj0iMTUiIGZpbGw9IiNlOGI5NWQiLz48cGF0aCBkPSJNNDQgMjQ4VjE2OEgxMDJWMjQ4TTEwOSAyNDhWMTk1SDEzOVYyNDhNMzM3IDI0OFYxNzhIMzc5VjI0OCIgZmlsbD0iIzYyOGY4NSIvPjwvc3ZnPg==",stock:10,weekly:true,riyadhQuiz:true}
+{name:"الرياض",img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjI0IiBmaWxsPSIjZGNlZWU2Ii8+PGNpcmNsZSBjeD0iMzEwIiBjeT0iNjUiIHI9IjI4IiBmaWxsPSIjZjJiOTRiIi8+PHBhdGggZD0iTTAgMjQ3SDQwMFYzMDBIMFoiIGZpbGw9IiNiN2NiYjYiLz48cGF0aCBkPSJNMTQ1IDI0OFY1MEgyMjVWMjQ4WiIgZmlsbD0iIzM4N2Q4OCIvPjxwYXRoIGQ9Ik0xNTUgNTJIMjE1UTE4NSAxNDIgMTU1IDUyWiIgZmlsbD0iI2RjZWVlNiIvPjxwYXRoIGQ9Ik0xNTUgNTRIMjE1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0yNTEgMjQ4TDI5MSA4NUwzMzEgMjQ4WiIgZmlsbD0iIzY5OWQ5ZiIvPjxjaXJjbGUgY3g9IjI5MSIgY3k9IjEzMiIgcj0iMTUiIGZpbGw9IiNlOGI5NWQiLz48cGF0aCBkPSJNNDQgMjQ4VjE2OEgxMDJWMjQ4TTEwOSAyNDhWMTk1SDEzOVYyNDhNMzM3IDI0OFYxNzhIMzc5VjI0OCIgZmlsbD0iIzYyOGY4NSIvPjwvc3ZnPg==",stock:10,weekly:true,riyadhQuiz:true},
+{name:"وش يصير بعدها؟",img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjIwIiBmaWxsPSIjZTlkZmNkIi8+PHJlY3QgeD0iNjIiIHk9IjU1IiB3aWR0aD0iMjc2IiBoZWlnaHQ9IjE5MCIgcng9IjIyIiBmaWxsPSIjM2U2YTY4Ii8+PHJlY3QgeD0iNzciIHk9IjcwIiB3aWR0aD0iMjQ2IiBoZWlnaHQ9IjE2MCIgcng9IjE1IiBmaWxsPSIjMjE0OTQ3Ii8+PHBhdGggZD0iTTE2NiAxMDVMMjQ1IDE1MEwxNjYgMTk1WiIgZmlsbD0iI2Y3Y2M3OSIvPjxjaXJjbGUgY3g9IjMwNyIgY3k9IjcwIiByPSIyNSIgZmlsbD0iI2NlNzgzZSIvPjx0ZXh0IHg9IjMwNyIgeT0iNzkiIGZvbnQtc2l6ZT0iMjciIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSI+PzwvdGV4dD48L3N2Zz4=",stock:2,weekly:true,nextQuiz:true}
 ];
 
 const fallbackQuestions = {
@@ -8736,6 +8744,92 @@ const questionBanks = {
         "credit": "الدرعية"
       }
     ]
+  },
+  "وش يصير بعدها؟": {
+    "200": [
+      {
+        "id": "next-200-01",
+        "question": "وش يصير بعدها؟",
+        "video": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Cat_jumping_backwards.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Cat_jumping_backwards.webm",
+        "credit": "Mary Qin",
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "licenseName": "CC BY 3.0",
+        "stop": 1.2,
+        "options": [
+          "يقفز إلى الخلف",
+          "يقفز إلى الأمام",
+          "يستدير ويمشي"
+        ],
+        "answer": "يقفز القط إلى الخلف."
+      },
+      {
+        "id": "next-200-02",
+        "question": "وش يصير بعدها؟",
+        "video": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Amateurfu%C3%9Fball_Torschuss_von_oben.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Amateurfu%C3%9Fball_Torschuss_von_oben.webm",
+        "credit": "Maximilian Schönherr",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseName": "CC BY-SA 4.0",
+        "stop": 5,
+        "options": [
+          "تدخل الكرة المرمى",
+          "تخرج الكرة من الملعب",
+          "يمسك الحارس الكرة"
+        ],
+        "answer": "يُسجّل هدف."
+      },
+      {
+        "id": "next-200-03",
+        "question": "وش يصير بعدها؟",
+        "video": "https://upload.wikimedia.org/wikipedia/commons/1/13/High-speed_catching_system.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:High-speed_catching_system.webm",
+        "credit": "Z22",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseName": "CC BY-SA 4.0",
+        "stop": 1.5,
+        "options": [
+          "يلتقط الروبوت الكرة",
+          "تسقط الكرة على الأرض",
+          "ترتد الكرة بعيدًا"
+        ],
+        "answer": "يلتقط الروبوت الكرة."
+      },
+      {
+        "id": "next-200-04",
+        "question": "وش يصير بعدها؟",
+        "video": "https://upload.wikimedia.org/wikipedia/commons/1/19/Slow_motion_video_of_cup_falling_on_floor.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Slow_motion_video_of_cup_falling_on_floor.webm",
+        "credit": "Pittigrilli",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseName": "CC BY-SA 4.0",
+        "stop": 0.6,
+        "options": [
+          "يتحطم الكوب",
+          "يرتد الكوب سليمًا",
+          "يستقر الكوب دون كسر"
+        ],
+        "answer": "يتحطم الكوب."
+      },
+      {
+        "id": "next-200-05",
+        "question": "وش يصير بعدها؟",
+        "video": "https://upload.wikimedia.org/wikipedia/commons/9/98/Cocavicmlesvrez1.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Cocavicmlesvrez1.webm",
+        "credit": "Bernard de Go Mars",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseName": "CC BY-SA 4.0",
+        "stop": 2,
+        "options": [
+          "ينطلق الصاروخ إلى الأعلى",
+          "يبقى مكانه",
+          "ينقلب دون انطلاق"
+        ],
+        "answer": "ينطلق الصاروخ المائي."
+      }
+    ],
+    "400": [],
+    "600": []
   }
 };
 
@@ -8785,6 +8879,8 @@ let riyadhHistory={};try{riyadhHistory=JSON.parse(localStorage.getItem(RIYADH_HI
 function riyadhSeen(pts){return Array.isArray(riyadhHistory[String(pts)])?riyadhHistory[String(pts)]:[];}
 function saveRiyadhHistory(){try{localStorage.setItem(RIYADH_HISTORY_KEY,JSON.stringify(riyadhHistory));}catch(e){}}
 function markRiyadhSeen(pts,q){if(q&&q.id&&!riyadhSeen(pts).includes(q.id)){riyadhHistory[String(pts)]=riyadhSeen(pts).concat(q.id);saveRiyadhHistory();}}
+let nextSeen=[];try{nextSeen=JSON.parse(localStorage.getItem("beit-next-video-v1")||"[]");if(!Array.isArray(nextSeen))nextSeen=[];}catch(e){}
+function saveNextSeen(){try{localStorage.setItem("beit-next-video-v1",JSON.stringify(nextSeen));}catch(e){}}
 function assignQuestions() {
   assignedQuestions = {};
   const levelPools = {};
@@ -8796,7 +8892,15 @@ function assignQuestions() {
       const categoryBank = questionBanks[g.name];
       const bank = categoryBank ? categoryBank[String(pts)] : null;
 
-      if (g.riyadhQuiz) {
+      if (g.nextQuiz) {
+        const key=g.name+"-"+pts;
+        if(!levelPools[key]) {
+          let rest=(bank||[]).filter(q=>!nextSeen.includes(q.id));
+          if(!rest.length && bank && bank.length){nextSeen=[];saveNextSeen();rest=bank.slice();}
+          levelPools[key]={items:shuffleArray(rest),index:0};
+        }
+        const pool=levelPools[key];qData=pool.items[pool.index++]||null;
+      } else if (g.riyadhQuiz) {
         const poolKey=g.name+"-"+pts;
         if(!levelPools[poolKey]){
           let remaining=(bank||[]).filter(q=>!riyadhSeen(pts).includes(q.id));
@@ -8945,7 +9049,7 @@ function renderPicker() {
     btn.innerHTML = `
       <span class="check">✓</span>
       <span class="info">i</span>
-      <div class="ribbon">${g.riyadhQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
+      <div class="ribbon">${g.nextQuiz ? "تجريبي · 5 مقاطع · 200" : g.riyadhQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
       <div class="visual"><img src="${g.img}" alt="${g.name}"></div>
       <div class="game-name">${g.name}</div>
     `;
@@ -9047,7 +9151,7 @@ function pointButton(g, gi, qi, pts) {
   const btn = document.createElement("button");
   btn.className = "point-btn" + (used[gi+"-"+qi] ? " used" : "");
   btn.textContent = pts;
-  if ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz) && !assignedQuestions[gi+"-"+qi]) {
+  if ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz || g.nextQuiz) && !assignedQuestions[gi+"-"+qi]) {
     btn.disabled = true;
     btn.classList.add("used");
     btn.title = "المستوى غير متاح حاليًا";
@@ -9172,8 +9276,37 @@ function renderCareerQuestion(q) {
   const answer=$("answerBox");answer.textContent=q.answer;
   if(q.source){const a=document.createElement("a");a.href=q.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent="مرجع المسيرة";a.style.cssText="display:block;font-size:.65em;margin-top:6px";answer.appendChild(a);}
 }
+let nextVideo=null;
+function clearNextVideo(){if(nextVideo){nextVideo.el.pause();nextVideo.el.removeAttribute('src');nextVideo.el.load();nextVideo=null;}}
+function renderNextVideo(q){
+  clearNextVideo();
+  const root=$("modalQuestion");root.textContent="";
+  const title=document.createElement('div');title.textContent=q.question;root.appendChild(title);
+  const video=document.createElement('video');video.className='next-video';video.playsInline=true;video.preload='metadata';video.disablePictureInPicture=true;video.setAttribute('webkit-playsinline','');video.src=q.video;root.appendChild(video);
+  const status=document.createElement('div');status.className='next-status';status.textContent='اضغط تشغيل المقطع';root.appendChild(status);
+  const tools=document.createElement('div');tools.className='next-tools';root.appendChild(tools);
+  const play=document.createElement('button');play.type='button';play.textContent='تشغيل / إعادة الجزء';tools.appendChild(play);
+  const pause=document.createElement('button');pause.type='button';pause.textContent='إيقاف الآن';tools.appendChild(pause);
+  const extend=document.createElement('button');extend.type='button';extend.textContent='ثانية إضافية';tools.appendChild(extend);
+  const opts=document.createElement('div');opts.className='next-options';root.appendChild(opts);opts.hidden=true;
+  shuffleArray(q.options.slice()).forEach((o,i)=>{const el=document.createElement('div');el.textContent=['أ. ','ب. ','ج. '][i]+o;opts.appendChild(el);});
+  const state={el:video,stop:q.stop,revealed:false,opts,status};nextVideo=state;
+  function stop(){video.pause();opts.hidden=false;status.textContent='توقف المقطع — اختاروا الإجابة';}
+  function start(){video.play().catch(()=>{status.textContent='تعذر التشغيل. جرّب مرة أخرى أو تحقق من دعم الفيديو والاتصال.';});}
+  video.addEventListener('timeupdate',()=>{if(!state.revealed && video.currentTime>=state.stop){stop();}});
+  video.addEventListener('ended',()=>{opts.hidden=false;status.textContent='انتهى المقطع';});
+  video.addEventListener('error',()=>{status.textContent='تعذر تحميل الفيديو من المصدر. يمكن تخطي السؤال.';});
+  play.onclick=()=>{if(!state.revealed){opts.hidden=true;video.currentTime=0;status.textContent='شاهد المقطع';}else{video.currentTime=0;}start();};
+  pause.onclick=()=>{if(!state.revealed){state.stop=video.currentTime;stop();}else video.pause();};
+  extend.onclick=()=>{if(state.revealed)return;state.stop=Math.min(state.stop+1,Math.max(0,(video.duration||60)-0.25));status.textContent='شاهد المقطع';start();};
+  const box=$("answerBox");box.textContent=q.answer;
+  const credit=document.createElement('a');credit.href=q.source;credit.target='_blank';credit.rel='noopener noreferrer';credit.textContent='مصدر المقطع · '+q.credit;credit.style.cssText='display:block;font-size:.65em';box.appendChild(credit);
+  const license=document.createElement('a');license.href=q.license;license.target='_blank';license.rel='noopener noreferrer';license.textContent=q.licenseName;license.style.cssText='display:block;font-size:.65em';box.appendChild(license);
+}
+
 function openQuestion(g, gi, qi, pts) {
-  if (used[gi+"-"+qi] || ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz) && !assignedQuestions[gi+"-"+qi])) return;
+  clearNextVideo();
+  if (used[gi+"-"+qi] || ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz || g.nextQuiz) && !assignedQuestions[gi+"-"+qi])) return;
   cancelMemoryStage();
   current = {gi, qi, pts, memory: Boolean(g.memoryQuiz)};
   const qData = getQuestionData(g, gi, qi, pts);
@@ -9181,6 +9314,7 @@ function openQuestion(g, gi, qi, pts) {
   if (g.lieQuiz) markLieSeen(pts, qData);
   if (g.careerQuiz) markCareerSeen(pts, qData);
   if (g.riyadhQuiz) markRiyadhSeen(pts,qData);
+  if(g.nextQuiz && qData && !nextSeen.includes(qData.id)){nextSeen.push(qData.id);saveNextSeen();}
   $("modalTitle").textContent = g.name + " — " + pts;
 
   const modalCard = $("modal").querySelector(".modal-card");
@@ -9190,7 +9324,10 @@ function openQuestion(g, gi, qi, pts) {
   if (modalCard) modalCard.classList.toggle("memory-room-modal", Boolean(g.memoryQuiz && pts >= 400));
   if (modalCard) modalCard.classList.toggle("lie-modal", Boolean(g.lieQuiz));
   if (modalCard) modalCard.classList.toggle("career-modal", Boolean(g.careerQuiz));
-  if (g.riyadhQuiz && qData && qData.image) {
+  if (modalCard) modalCard.classList.toggle("next-modal", Boolean(g.nextQuiz));
+  if (g.nextQuiz && qData && qData.video) {
+    renderNextVideo(qData);
+  } else if (g.riyadhQuiz && qData && qData.image) {
     renderPricePhoto(qData,true);
     const answer=$('answerBox');answer.textContent=qData.answer;
     const a=document.createElement('a');a.href=qData.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='مصدر الصورة'+(qData.credit?' · '+qData.credit:'');a.style.cssText='display:block;font-size:.65em;margin-top:6px';answer.appendChild(a);
@@ -9233,6 +9370,11 @@ function openQuestion(g, gi, qi, pts) {
 
 function toggleAnswer() {
   if (memoryViewing) return;
+  if(nextVideo){
+    const state=nextVideo;$("answerBox").classList.remove("hidden");
+    state.revealed=true;state.opts.hidden=false;state.status.textContent='تكملة المقطع — الإجابة';
+    state.el.play().catch(()=>{state.status.textContent='تعذر تشغيل التكملة';});return;
+  }
   $("answerBox").classList.toggle("hidden");
   if (current && typeof current.lieWrongIndex === "number") {
     const options=$("modalQuestion").querySelectorAll(".lie-option");
@@ -9263,6 +9405,7 @@ function noOneAnswered() {
 }
 
 function closeModal() {
+  clearNextVideo();
   const abandoned = current && current.memory && current.exposed && !used[current.gi+"-"+current.qi];
   if (abandoned) { used[current.gi+"-"+current.qi] = true; turn = turn === "one" ? "two" : "one"; }
   cancelMemoryStage(); stopGameTimer();
