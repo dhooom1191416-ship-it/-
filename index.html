@@ -721,6 +721,16 @@ body{background:radial-gradient(ellipse at top,#fbefda,#e5cba5);color:var(--ink)
 
 </style>
 <style>#modalQuestion{overflow-wrap:anywhere}.next-tools{flex-wrap:wrap;justify-content:center}.next-tools button{min-width:0}.memory-modal .memory-prompt{max-width:100%;overflow-wrap:anywhere}.next-modal .next-status{min-height:1.3em}</style>
+<style>
+.odd-modal{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 24px);overflow-y:auto;box-sizing:border-box;}
+.odd-prompt{font-size:clamp(1rem,2.5vw,1.8rem);margin:4px 0 12px;color:#27483a;}
+.odd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);direction:rtl;}
+.odd-item{display:flex;align-items:center;justify-content:center;position:relative;min-height:clamp(58px,13vh,110px);padding:12px 40px 12px 12px;box-sizing:border-box;border:2px solid #c2a16e;border-radius:16px;background:#f6e6ca;color:#254739;line-height:1.4;font-size:clamp(1rem,2.6vw,1.8rem);box-shadow:0 3px 0 #a88658;text-align:center;overflow-wrap:anywhere;}
+.odd-num{position:absolute;right:8px;top:8px;border-radius:50%;background:#254739;color:#fff1d8;font-size:.6em;width:1.8em;height:1.8em;display:grid;place-items:center;}
+.odd-item.odd-revealed{background:#ecd0b4;border-color:#a34729;color:#842d18;box-shadow:0 3px 0 #a34729;}.odd-item.odd-revealed .odd-num{background:#a34729;}
+.odd-modal .answer-box{font-size:clamp(.95rem,1.8vw,1.3rem);line-height:1.5;margin:10px 0;padding:10px;}
+@media(max-height:500px){.odd-modal{padding:10px 14px}.odd-prompt{margin:2px 0 6px}.odd-item{min-height:45px;padding-top:5px;padding-bottom:5px}.odd-modal .answer-box{margin:4px 0;padding:4px}.odd-modal .actions{gap:4px}}
+</style>
 </head>
 <body>
 <header id="siteHeader" class="site-header">
@@ -878,7 +888,7 @@ const games = [
 {name:'المسيرة الكروية',img:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjI0IiBmaWxsPSIjMTQzYjM4Ii8+PHBhdGggZD0iTTQyIDE1MEgzNThNMjAwIDM4VjI2MiIgc3Ryb2tlPSIjNDI3NDVjIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNTAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0Mjc0NWMiIHN0cm9rZS13aWR0aD0iMyIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1Ij48cGF0aCBkPSJNNTUgNzBMMTIwIDcwIDEyMCAxMzFRMTIwIDE3MCA4NyAxODcgNTUgMTcwIDU1IDEzMVoiIGZpbGw9IiNkNzljMzciLz48cGF0aCBkPSJNMTY3IDcwTDIzMiA3MCAyMzIgMTMxUTIzMiAxNzAgMTk5IDE4NyAxNjcgMTcwIDE2NyAxMzFaIiBmaWxsPSIjYjg0MjQzIi8+PHBhdGggZD0iTTI3OSA3MEwzNDQgNzAgMzQ0IDEzMVEzNDQgMTcwIDMxMSAxODcgMjc5IDE3MCAyNzkgMTMxWiIgZmlsbD0iIzMwN2NhZiIvPjwvZz48ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyOSAxMjloMjhsLTkgLTltOSA5LTkgOU0yNDEgMTI5aDI4bC05IC05bTkgOS05IDkiLz48L2c+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjMyIiByPSIyOCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Im0yMDAgMjE4IDEzIDEwLTUgMTVoLTE2bC01LTE1eiIgZmlsbD0iIzE3MmIzNiIvPjwvc3ZnPg==',stock:10,weekly:true,careerQuiz:true}
 ,
 {name:"الرياض",img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjI0IiBmaWxsPSIjZGNlZWU2Ii8+PGNpcmNsZSBjeD0iMzEwIiBjeT0iNjUiIHI9IjI4IiBmaWxsPSIjZjJiOTRiIi8+PHBhdGggZD0iTTAgMjQ3SDQwMFYzMDBIMFoiIGZpbGw9IiNiN2NiYjYiLz48cGF0aCBkPSJNMTQ1IDI0OFY1MEgyMjVWMjQ4WiIgZmlsbD0iIzM4N2Q4OCIvPjxwYXRoIGQ9Ik0xNTUgNTJIMjE1UTE4NSAxNDIgMTU1IDUyWiIgZmlsbD0iI2RjZWVlNiIvPjxwYXRoIGQ9Ik0xNTUgNTRIMjE1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0yNTEgMjQ4TDI5MSA4NUwzMzEgMjQ4WiIgZmlsbD0iIzY5OWQ5ZiIvPjxjaXJjbGUgY3g9IjI5MSIgY3k9IjEzMiIgcj0iMTUiIGZpbGw9IiNlOGI5NWQiLz48cGF0aCBkPSJNNDQgMjQ4VjE2OEgxMDJWMjQ4TTEwOSAyNDhWMTk1SDEzOVYyNDhNMzM3IDI0OFYxNzhIMzc5VjI0OCIgZmlsbD0iIzYyOGY4NSIvPjwvc3ZnPg==",stock:10,weekly:true,riyadhQuiz:true},
-{name:"وش يصير بعدها؟",img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjIwIiBmaWxsPSIjZTlkZmNkIi8+PHJlY3QgeD0iNjIiIHk9IjU1IiB3aWR0aD0iMjc2IiBoZWlnaHQ9IjE5MCIgcng9IjIyIiBmaWxsPSIjM2U2YTY4Ii8+PHJlY3QgeD0iNzciIHk9IjcwIiB3aWR0aD0iMjQ2IiBoZWlnaHQ9IjE2MCIgcng9IjE1IiBmaWxsPSIjMjE0OTQ3Ii8+PHBhdGggZD0iTTE2NiAxMDVMMjQ1IDE1MEwxNjYgMTk1WiIgZmlsbD0iI2Y3Y2M3OSIvPjxjaXJjbGUgY3g9IjMwNyIgY3k9IjcwIiByPSIyNSIgZmlsbD0iI2NlNzgzZSIvPjx0ZXh0IHg9IjMwNyIgeT0iNzkiIGZvbnQtc2l6ZT0iMjciIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSI+PzwvdGV4dD48L3N2Zz4=",stock:20,weekly:true,nextQuiz:true}
+{name:"خارج السياق",img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjI0IiBmaWxsPSIjZTlkZmNkIi8+PHJlY3QgeD0iNTAiIHk9IjI4IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI0NCIgcng9IjI0IiBmaWxsPSIjMjE0YzNlIiBzdHJva2U9IiNjMzliNWQiIHN0cm9rZS13aWR0aD0iNSIvPjxnIGZpbGw9IiNmMWQ4YTMiPjxjaXJjbGUgY3g9IjEzMiIgY3k9IjEwNSIgcj0iMzUiLz48Y2lyY2xlIGN4PSIyNjgiIGN5PSIxMDUiIHI9IjM1Ii8+PGNpcmNsZSBjeD0iMTMyIiBjeT0iMjAxIiByPSIzNSIvPjwvZz48cmVjdCB4PSIyMzkiIHk9IjE3MiIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4IiByeD0iOCIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMjY4IDIwMSkiIGZpbGw9IiNiYzYzM2YiIHN0cm9rZT0iI2YxZDhhMyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTE4NSAxNTBoMzAiIHN0cm9rZT0iI2MzOWI1ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSI1IiBmaWxsPSIjZjFkOGEzIi8+PC9zdmc+",stock:10,weekly:true,oddQuiz:true}
 ];
 
 const fallbackQuestions = {
@@ -8802,974 +8812,7 @@ const questionBanks = {
       }
     ]
   },
-  "وش يصير بعدها؟": {
-  "200": [
-    {
-      "id": "next-200-01",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Cat_jumping_backwards.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Cat_jumping_backwards.webm",
-      "credit": "Mary Qin",
-      "license": "https://creativecommons.org/licenses/by/3.0/",
-      "licenseName": "CC BY 3.0",
-      "stop": 1.2,
-      "options": [
-        "يقفز إلى الخلف",
-        "يقفز إلى الأمام",
-        "يستدير ويمشي"
-      ],
-      "answer": "يقفز القط إلى الخلف."
-    },
-    {
-      "id": "next-200-02",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Amateurfu%C3%9Fball_Torschuss_von_oben.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Amateurfu%C3%9Fball_Torschuss_von_oben.webm",
-      "credit": "Maximilian Schönherr",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenseName": "CC BY-SA 4.0",
-      "stop": 5,
-      "options": [
-        "تدخل الكرة المرمى",
-        "تخرج الكرة من الملعب",
-        "يمسك الحارس الكرة"
-      ],
-      "answer": "يُسجّل هدف."
-    },
-    {
-      "id": "next-200-03",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/1/13/High-speed_catching_system.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:High-speed_catching_system.webm",
-      "credit": "Z22",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenseName": "CC BY-SA 4.0",
-      "stop": 1.5,
-      "options": [
-        "يلتقط الروبوت الكرة",
-        "تسقط الكرة على الأرض",
-        "ترتد الكرة بعيدًا"
-      ],
-      "answer": "يلتقط الروبوت الكرة."
-    },
-    {
-      "id": "next-200-04",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/1/19/Slow_motion_video_of_cup_falling_on_floor.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Slow_motion_video_of_cup_falling_on_floor.webm",
-      "credit": "Pittigrilli",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenseName": "CC BY-SA 4.0",
-      "stop": 0.6,
-      "options": [
-        "يتحطم الكوب",
-        "يرتد الكوب سليمًا",
-        "يستقر الكوب دون كسر"
-      ],
-      "answer": "يتحطم الكوب."
-    },
-    {
-      "id": "next-200-05",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/9/98/Cocavicmlesvrez1.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Cocavicmlesvrez1.webm",
-      "credit": "Bernard de Go Mars",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenseName": "CC BY-SA 4.0",
-      "stop": 2,
-      "options": [
-        "ينطلق الصاروخ إلى الأعلى",
-        "يبقى مكانه",
-        "ينقلب دون انطلاق"
-      ],
-      "answer": "ينطلق الصاروخ المائي."
-    },
-    {
-      "id": "next-200-06",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Beispiel_Strike_%28Top_5_PBA_Moments_of_2019_FOX_SPORTS%29.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Beispiel_Strike_%28Top_5_PBA_Moments_of_2019_FOX_SPORTS%29.webm",
-      "credit": "FOX Sports",
-      "license": "https://creativecommons.org/licenses/by/3.0/",
-      "licenseName": "CC BY 3.0",
-      "stop": 2,
-      "options": [
-        "تسقط جميع القوارير",
-        "تبقى قارورة واحدة",
-        "تخرج الكرة عن المسار"
-      ],
-      "answer": "تسقط جميع قوارير البولينغ (سترايك)."
-    },
-    {
-      "id": "next-200-07",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/0/07/Jump.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Jump.webm",
-      "credit": "Andrew Mellenger",
-      "license": "https://creativecommons.org/licenses/by/3.0/",
-      "licenseName": "CC BY 3.0",
-      "stop": 0.5,
-      "options": [
-        "يقفز نحو اللعبة",
-        "يستلقي على الأرض",
-        "يبتعد عن اللعبة"
-      ],
-      "answer": "يقفز القط نحو لعبته."
-    },
-    {
-      "id": "next-200-08",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Growing_domino_effect.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Growing_domino_effect.webm",
-      "credit": "MichaelFrey",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenseName": "CC BY-SA 4.0",
-      "stop": 2,
-      "options": [
-        "تسقط القطع الأكبر تباعًا",
-        "تعود القطع إلى وضعها",
-        "تتوقف جميع القطع فورًا"
-      ],
-      "answer": "تسقط قطع الدومينو الأكبر تباعًا."
-    },
-    {
-      "id": "next-200-09",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Slow_Motion_Giant_AquaGlove_Water_Balloon_Burst.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Slow_Motion_Giant_AquaGlove_Water_Balloon_Burst.webm",
-      "credit": "i0i",
-      "license": "https://creativecommons.org/licenses/by/3.0/",
-      "licenseName": "CC BY 3.0",
-      "stop": 0.4,
-      "options": [
-        "ينفجر القفاز ويتناثر الماء",
-        "يرتد القفاز دون انفجار",
-        "يطير القفاز للأعلى"
-      ],
-      "answer": "ينفجر القفاز المملوء بالماء."
-    },
-    {
-      "id": "next-200-10",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/3/30/Eagle_owl_landing_on_a_falconry_glove.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Eagle_owl_landing_on_a_falconry_glove.webm",
-      "credit": "Conor",
-      "license": "https://creativecommons.org/licenses/by/3.0/",
-      "licenseName": "CC BY 3.0",
-      "stop": 0.6,
-      "options": [
-        "يهبط على القفاز",
-        "يطير بعيدًا",
-        "يهبط على الأرض"
-      ],
-      "answer": "تهبط البومة على قفاز المدرّب."
-    },
-    {
-      "id": "next-200-11",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/2/20/Strokkur_geyser_eruption_in_Iceland.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Strokkur_geyser_eruption_in_Iceland.webm",
-      "credit": "Alexander Grebenkov",
-      "license": "https://creativecommons.org/licenses/by/3.0/",
-      "licenseName": "CC BY 3.0",
-      "stop": 1,
-      "options": [
-        "يندفع الماء للأعلى",
-        "يختفي الماء في الأرض فقط",
-        "يتحول الماء إلى جليد"
-      ],
-      "answer": "يندفع الماء للأعلى من النافورة الطبيعية."
-    },
-    {
-      "id": "next-200-12",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/f/fb/2022_FIFA_World_Cup%27s_first_goal_by_Enner_Valencia_of_Ecuador_against_Qatar.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup%27s_first_goal_by_Enner_Valencia_of_Ecuador_against_Qatar.webm",
-      "credit": "Mehr News Agency / Mehdi Mortazavian",
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "licenseName": "CC BY 4.0",
-      "stop": 1.5,
-      "options": [
-        "يسجل اللاعب ركلة الجزاء",
-        "يتصدى الحارس للكرة",
-        "تخرج الكرة بجانب المرمى"
-      ],
-      "answer": "يسجل إينر فالنسيا ركلة الجزاء."
-    },
-    {
-      "id": "next-200-13",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/1/16/Sidemen_Charity_Match_2025_-_Penalty_and_first_goal.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Sidemen_Charity_Match_2025_-_Penalty_and_first_goal.webm",
-      "credit": "Celsoazevedo",
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "licenseName": "CC BY 4.0",
-      "stop": 1,
-      "options": [
-        "تدخل الكرة المرمى",
-        "تصطدم بالقائم وتخرج",
-        "يتصدى الحارس للركلة"
-      ],
-      "answer": "يُسجَّل الهدف الأول في المباراة."
-    },
-    {
-      "id": "next-200-14",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Baby_Chick_Hatching.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Baby_Chick_Hatching.webm",
-      "credit": "Two Drs Homestead",
-      "license": "https://creativecommons.org/licenses/by/3.0/",
-      "licenseName": "CC BY 3.0",
-      "stop": 2,
-      "options": [
-        "يخرج الكتكوت من البيضة",
-        "تظل البيضة مغلقة",
-        "تتدحرج البيضة بعيدًا"
-      ],
-      "answer": "يفقس الكتكوت ويخرج من البيضة."
-    },
-    {
-      "id": "next-200-15",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/3/34/Crack_And_Separate_An_Egg.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Crack_And_Separate_An_Egg.webm",
-      "credit": "Kathy Maister",
-      "license": "https://creativecommons.org/licenses/by/2.0/",
-      "licenseName": "CC BY 2.0",
-      "stop": 2,
-      "options": [
-        "يفصل الصفار عن البياض",
-        "يخلط البيضة كاملة",
-        "يضع البيضة بقشرتها في الوعاء"
-      ],
-      "answer": "يفصل صفار البيضة عن البياض."
-    },
-    {
-      "id": "next-200-16",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/6/60/Gigantometra_gigas_%28Gerridae%29_JUMP_IN_THE_TANK_1.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Gigantometra_gigas_%28Gerridae%29_JUMP_IN_THE_TANK_1.webm",
-      "credit": "Piotr G Jablonski, Jungmoon Ha, Woojoo Kim et al.",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenseName": "CC BY-SA 4.0",
-      "stop": 0.8,
-      "options": [
-        "تقفز الحشرة فوق الماء",
-        "تغوص تحت الماء",
-        "تبقى ساكنة"
-      ],
-      "answer": "تقفز حشرة بق الماء للأعلى."
-    },
-    {
-      "id": "next-200-17",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/2/28/Cat_chasing_a_pigeon.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Cat_chasing_a_pigeon.webm",
-      "credit": "Jeromi Mikhael",
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "licenseName": "CC0 1.0",
-      "stop": 2,
-      "options": [
-        "تهرب الحمامة دون أن يمسكها القط",
-        "يمسك القط الحمامة",
-        "تقترب الحمامة من القط"
-      ],
-      "answer": "تهرب الحمامة بعد أن يخيفها شخص يركض."
-    },
-    {
-      "id": "next-200-18",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/2/26/Paper_Clip_Lab.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Paper_Clip_Lab.webm",
-      "credit": "13hartc",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenseName": "CC BY-SA 4.0",
-      "stop": 0.5,
-      "options": [
-        "يسقط مشبك الورق",
-        "يرتفع المشبك",
-        "يبقى المشبك ثابتًا"
-      ],
-      "answer": "يسقط مشبك الورق ويُعرض سقوطه بالتصوير البطيء."
-    },
-    {
-      "id": "next-200-19",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/4/43/Slow_motion_video_of_waterdrops_falling_into_yellow_coloured_water.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Slow_motion_video_of_waterdrops_falling_into_yellow_coloured_water.webm",
-      "credit": "Pittigrilli",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenseName": "CC BY-SA 4.0",
-      "stop": 0.8,
-      "options": [
-        "تسقط قطرات الماء في السائل",
-        "يتجمد السائل فورًا",
-        "ترتفع القطرات بعيدًا عن السطح"
-      ],
-      "answer": "تسقط قطرات الماء في السائل وتحدث تموجات."
-    },
-    {
-      "id": "next-200-20",
-      "question": "وش يصير بعدها؟",
-      "video": "https://upload.wikimedia.org/wikipedia/commons/2/22/Recently_Hatched_Monarch_Caterpillar_%2829033687816%29.webm",
-      "source": "https://commons.wikimedia.org/wiki/File:Recently_Hatched_Monarch_Caterpillar_%2829033687816%29.webm",
-      "credit": "U.S. Fish and Wildlife Service - Midwest Region",
-      "license": "https://commons.wikimedia.org/wiki/Template:PD-USGov-FWS",
-      "licenseName": "Public domain",
-      "stop": 1,
-      "options": [
-        "تأكل اليرقة قشرة بيضتها",
-        "تطير اليرقة بعيدًا",
-        "تعود إلى داخل البيضة"
-      ],
-      "answer": "تأكل اليرقة قشرة بيضتها بعد الفقس."
-    }
-  ],
-  "400": [
-  {
-    "id": "next-400-01",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Shove_it.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Shove_it.webm",
-    "credit": "TheContreOfficial",
-    "license": "https://creativecommons.org/licenses/by/3.0/",
-    "licenseName": "CC BY 3.0",
-    "stop": 1.0,
-    "options": [
-      "يدور اللوح أفقيًا تحت قدمي اللاعب",
-      "ينقلب اللوح عموديًا",
-      "يدور جسم اللاعب واللوح ثابت"
-    ],
-    "answer": "يدور اللوح أفقيًا تحت قدمي اللاعب."
-  },
-  {
-    "id": "next-400-02",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/6/66/Damselfly_catch.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Damselfly_catch.webm",
-    "credit": "Dennis.insect.filmer",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.0,
-    "options": [
-      "تلتقط الحشرة فريسة أثناء الطيران",
-      "تهبط على الأرض دون فريسة",
-      "تبتعد عن الحشرة الأخرى"
-    ],
-    "answer": "تلتقط الحشرة فريسة أثناء الطيران."
-  },
-  {
-    "id": "next-400-03",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Neodymium_magnet_repels_a_Toothpick.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Neodymium_magnet_repels_a_Toothpick.webm",
-    "credit": "auqawater",
-    "license": "https://creativecommons.org/licenses/by/3.0/",
-    "licenseName": "CC BY 3.0",
-    "stop": 2.0,
-    "options": [
-      "يبتعد عود الأسنان عن المغناطيس",
-      "ينجذب العود إلى المغناطيس",
-      "يبقى العود ثابتًا"
-    ],
-    "answer": "يبتعد عود الأسنان عن المغناطيس."
-  },
-  {
-    "id": "next-400-04",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Backflips_into_pool_from_3_metres_%28vertical_video%29.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Backflips_into_pool_from_3_metres_%28vertical_video%29.webm",
-    "credit": "PoseidonSports",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.2,
-    "options": [
-      "يدور للخلف في الهواء قبل دخول الماء",
-      "يقفز للأمام دون دوران",
-      "يدور للأمام قبل دخول الماء"
-    ],
-    "answer": "يدور للخلف في الهواء قبل دخول الماء."
-  },
-  {
-    "id": "next-400-05",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Atlantic_White-Spotted_Octopus_%28Pinnoctopus_macropus%29_-_November_2026.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Atlantic_White-Spotted_Octopus_%28Pinnoctopus_macropus%29_-_November_2026.webm",
-    "credit": "TropicLens",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.0,
-    "options": [
-      "يتغير لون الأخطبوط بسرعة",
-      "يطلق حبرًا داكنًا",
-      "يدفن جسمه في الرمل"
-    ],
-    "answer": "يتغير لون الأخطبوط بسرعة."
-  },
-  {
-    "id": "next-400-06",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/9/99/Fechamento_mimosa_pudica.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Fechamento_mimosa_pudica.webm",
-    "credit": "Túllio F",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 0.9,
-    "options": [
-      "تنطوي أوراق النبتة على نفسها",
-      "تتفتح الأوراق أكثر",
-      "ينثني الساق وحده دون تغير الأوراق"
-    ],
-    "answer": "تنطوي أوراق النبتة على نفسها."
-  },
-  {
-    "id": "next-400-07",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Newton%E2%80%99s_cradle_slo_mo.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Newton%E2%80%99s_cradle_slo_mo.webm",
-    "credit": "Nigos",
-    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "licenseName": "CC BY-SA 3.0",
-    "stop": 0.6,
-    "options": [
-      "تنتقل الحركة إلى الكرات في الطرف المقابل",
-      "تتحرك الكرات الوسطى وحدها",
-      "تتوقف الكرات كلها عند التصادم"
-    ],
-    "answer": "تنتقل الحركة إلى الكرات في الطرف المقابل."
-  },
-  {
-    "id": "next-400-08",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/1/17/Vaulting-gymnastics.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Vaulting-gymnastics.webm",
-    "credit": "Lionel Aubert",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.5,
-    "options": [
-      "يقفز اللاعب فوق جهاز القفز ويدور في الهواء",
-      "يتجاوز الجهاز من جانبه",
-      "يتوقف فوق الجهاز"
-    ],
-    "answer": "يقفز اللاعب فوق جهاز القفز ويدور في الهواء."
-  },
-  {
-    "id": "next-400-09",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/5/51/Heron_catches_fish_%2837365%29.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Heron_catches_fish_%2837365%29.webm",
-    "credit": "Rhododendrites",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 2.0,
-    "options": [
-      "يلتقط الطائر سمكة بمنقاره",
-      "يغوص بكامل جسمه في الماء",
-      "يطير دون التقاط شيء"
-    ],
-    "answer": "يلتقط الطائر سمكة بمنقاره."
-  },
-  {
-    "id": "next-400-10",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Effet_Leidenfrost.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Effet_Leidenfrost.webm",
-    "credit": "Anonimage",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.0,
-    "options": [
-      "تتحرك قطرات الماء فوق طبقة من البخار",
-      "تلتصق القطرات بالسطح وتنتشر فورًا",
-      "تتجمد القطرات على السطح"
-    ],
-    "answer": "تتحرك قطرات الماء فوق طبقة من البخار."
-  },
-  {
-    "id": "next-400-11",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Skateboarding_at_Mexico_City_-_Flip_-_120a.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Skateboarding_at_Mexico_City_-_Flip_-_120a.webm",
-    "credit": "Jarek Tuszyński",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "licenseName": "CC BY 4.0",
-    "stop": 0.45,
-    "options": [
-      "ينقلب اللوح حول نفسه في الهواء",
-      "يدور اللوح أفقيًا فقط",
-      "يقفز اللاعب دون انقلاب اللوح"
-    ],
-    "answer": "ينقلب اللوح حول نفسه في الهواء."
-  },
-  {
-    "id": "next-400-12",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Desprendimiento_de_iceberg_en_glaciar_Perito_Moreno.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Desprendimiento_de_iceberg_en_glaciar_Perito_Moreno.webm",
-    "credit": "Brandon Antonio Segura Torres & Priscilla Vieto Bonilla",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.5,
-    "options": [
-      "تنفصل كتلة جليدية وتسقط في الماء فتتولد أمواج",
-      "تنزلق الكتلة على الجليد وتبقى فوقه",
-      "يتشقق الجليد دون سقوط كتلة"
-    ],
-    "answer": "تنفصل كتلة جليدية وتسقط في الماء فتتولد أمواج."
-  },
-  {
-    "id": "next-400-13",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Gymnastikball-Flummi.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Gymnastikball-Flummi.webm",
-    "credit": "Rhetos",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.0,
-    "options": [
-      "تنضغط الكرة عند الاصطدام ثم ترتد",
-      "تتشوه الكرة وتبقى منبسطة",
-      "تتوقف الكرة تمامًا عند الاصطدام"
-    ],
-    "answer": "تنضغط الكرة عند الاصطدام ثم ترتد."
-  },
-  {
-    "id": "next-400-14",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Thrips.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Thrips.webm",
-    "credit": "Dennis.insect.filmer",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.5,
-    "options": [
-      "تعلق الحشرة على بيض الدعسوقة",
-      "تلتهم الحشرة البيض وتغادر",
-      "تمر الحشرة بجانب البيض دون ملامسته"
-    ],
-    "answer": "تعلق الحشرة على بيض الدعسوقة."
-  },
-  {
-    "id": "next-400-15",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Falcon_9_Flight_99_first_stage_landing_%28KSC-20201121-MH-MAT01-0001%29.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Falcon_9_Flight_99_first_stage_landing_%28KSC-20201121-MH-MAT01-0001%29.webm",
-    "credit": "U.S. Space Force / Mark Mackley & Aaron Taubman",
-    "license": "https://commons.wikimedia.org/wiki/File:Falcon_9_Flight_99_first_stage_landing_%28KSC-20201121-MH-MAT01-0001%29.webm",
-    "licenseName": "Public domain (US)",
-    "stop": 2.0,
-    "options": [
-      "يهبط الصاروخ عموديًا على منصة الهبوط",
-      "يسقط في البحر",
-      "يعاود الصعود دون ملامسة الأرض"
-    ],
-    "answer": "يهبط الصاروخ عموديًا على منصة الهبوط."
-  },
-  {
-    "id": "next-400-16",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Heelflip_Skate.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Heelflip_Skate.webm",
-    "credit": "Carlos Hernández Mercant (ومصادر النماذج في صفحة الملف)",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "licenseName": "CC BY-SA 4.0",
-    "stop": 1.0,
-    "options": [
-      "ينقلب اللوح حول محوره الطولي بدفعة الكعب",
-      "يدور اللوح أفقيًا 180 درجة فقط",
-      "يدور اللاعب حول نفسه واللوح لا ينقلب"
-    ],
-    "answer": "ينقلب اللوح حول محوره الطولي بدفعة الكعب."
-  },
-  {
-    "id": "next-400-17",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/1/14/Water_on_a_magnetic_stirrer_01_ies.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Water_on_a_magnetic_stirrer_01_ies.webm",
-    "credit": "Frank Vincentz",
-    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "licenseName": "CC BY-SA 3.0",
-    "stop": 2.0,
-    "options": [
-      "يدور الماء ويتشكل دوّام في الوسط",
-      "يتجمع الماء على جانب واحد دون دوران",
-      "تتوقف حركة الماء ويبقى سطحه مستويًا"
-    ],
-    "answer": "يدور الماء ويتشكل دوّام في الوسط."
-  },
-  {
-    "id": "next-400-18",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Electromagnetic_Vibration_Experiment_with_a_Rotating_Magnet.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Electromagnetic_Vibration_Experiment_with_a_Rotating_Magnet.webm",
-    "credit": "EOMYS ENGINEERING",
-    "license": "https://creativecommons.org/licenses/by/3.0/",
-    "licenseName": "CC BY 3.0",
-    "stop": 1.0,
-    "options": [
-      "تحدث اهتزازات نتيجة دوران المغناطيس",
-      "يتوقف المغناطيس فجأة",
-      "ينفصل المغناطيس عن الجهاز"
-    ],
-    "answer": "تحدث اهتزازات نتيجة دوران المغناطيس."
-  },
-  {
-    "id": "next-400-19",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Liquid_Ping_Pong_in_Space_-_RED_4K.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Liquid_Ping_Pong_in_Space_-_RED_4K.webm",
-    "credit": "NASA Johnson",
-    "license": "https://commons.wikimedia.org/wiki/File:Liquid_Ping_Pong_in_Space_-_RED_4K.webm",
-    "licenseName": "Public domain (US)",
-    "stop": 3.0,
-    "options": [
-      "تنتقل كرة الماء بين المضربين وتبقى متماسكة",
-      "تلتصق كرة الماء بأحد المضربين",
-      "تتفتت الكرة إلى قطرات عند كل ضربة"
-    ],
-    "answer": "تنتقل كرة الماء بين المضربين وتبقى متماسكة."
-  },
-  {
-    "id": "next-400-20",
-    "question": "وش يصير بعدها؟",
-    "video": "https://svs.gsfc.nasa.gov/vis/a010000/a014400/a014415/Capsule_descends_parachute_lands.mp4",
-    "source": "https://commons.wikimedia.org/wiki/File:OSIRIS-REx_Sample_Return_Broadcast_and_Landing_Highlights_%28SVS14415_-_Capsule_descends_parachute_lands%29.webm",
-    "credit": "NASA Scientific Visualization Studio (الأسماء الكاملة بصفحة المصدر)",
-    "license": "https://commons.wikimedia.org/wiki/File:OSIRIS-REx_Sample_Return_Broadcast_and_Landing_Highlights_%28SVS14415_-_Capsule_descends_parachute_lands%29.webm",
-    "licenseName": "Public domain (US)",
-    "stop": 5.0,
-    "options": [
-      "تنفتح مظلة الكبسولة وتهبط على الأرض",
-      "تسقط الكبسولة دون مظلة",
-      "تظل الكبسولة معلقة في الجو دون هبوط"
-    ],
-    "answer": "تنفتح مظلة الكبسولة وتهبط على الأرض."
-  }
-],
-  "600": [
-  {
-    "id": "next-600-mix-01",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Tuning_fork_creates_splashes_in_water.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Tuning_fork_creates_splashes_in_water.webm",
-    "credit": "Lordgurke",
-    "license": "https://commons.wikimedia.org/wiki/File:Tuning_fork_creates_splashes_in_water.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 2.0,
-    "options": [
-      "يتناثر الماء على شكل قطرات",
-      "يهبط الماء بلا أي حركة",
-      "تتكون فقاعة واحدة كبيرة"
-    ],
-    "answer": "يتناثر الماء على شكل قطرات."
-  },
-  {
-    "id": "next-600-mix-02",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Cat_playing_with_a_laser_pointer.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Cat_playing_with_a_laser_pointer.webm",
-    "credit": "Pleclown",
-    "license": "https://commons.wikimedia.org/wiki/File:Cat_playing_with_a_laser_pointer.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 2.0,
-    "options": [
-      "يطارد القط نقطة الضوء",
-      "يحاول القفز على صاحب الضوء",
-      "يترك الضوء ويذهب بعيدًا"
-    ],
-    "answer": "يطارد القط نقطة الضوء."
-  },
-  {
-    "id": "next-600-mix-03",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Macrochelys_temminckii_baiting.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Macrochelys_temminckii_baiting.webm",
-    "credit": "Poecilotheria36",
-    "license": "https://commons.wikimedia.org/wiki/File:Macrochelys_temminckii_baiting.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 2.0,
-    "options": [
-      "تحرك السلحفاة طرف لسانها كأنه دودة",
-      "تغلق فمها وتختبئ داخل الصدفة",
-      "تندفع خارج الماء"
-    ],
-    "answer": "تحرك السلحفاة طرف لسانها كأنه دودة."
-  },
-  {
-    "id": "next-600-mix-04",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Baby_frog_jumping.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Baby_frog_jumping.webm",
-    "credit": "Psubhashish",
-    "license": "https://commons.wikimedia.org/wiki/File:Baby_frog_jumping.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 1.0,
-    "options": [
-      "يقفز الضفدع على الأرض",
-      "يمشي الضفدع ببطء دون قفز",
-      "ينقلب على ظهره"
-    ],
-    "answer": "يقفز الضفدع على الأرض."
-  },
-  {
-    "id": "next-600-mix-05",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/4/46/Butterfly_taking_off_in_slow_motion.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Butterfly_taking_off_in_slow_motion.webm",
-    "credit": "Psycho Mato",
-    "license": "https://commons.wikimedia.org/wiki/File:Butterfly_taking_off_in_slow_motion.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 2.0,
-    "options": [
-      "تطير الفراشة مبتعدة عن مكانها",
-      "تظل ثابتة وتغلق جناحيها",
-      "تسقط على الأرض"
-    ],
-    "answer": "تطير الفراشة مبتعدة عن مكانها."
-  },
-  {
-    "id": "next-600-mix-06",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/8/88/A_freezing_soap_bubble_in_McGregor,_Minnesota.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:A_freezing_soap_bubble_in_McGregor,_Minnesota.webm",
-    "credit": "Wikimedia Commons",
-    "license": "https://commons.wikimedia.org/wiki/File:A_freezing_soap_bubble_in_McGregor,_Minnesota.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 3.0,
-    "options": [
-      "تنتشر بلورات الجليد على سطح الفقاعة",
-      "تنقسم الفقاعة إلى فقاعتين",
-      "تذوب الفقاعة وتتحول إلى قطرات ماء"
-    ],
-    "answer": "تنتشر بلورات الجليد على سطح الفقاعة."
-  },
-  {
-    "id": "next-600-mix-07",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/1/11/SpaceX_Falcon_9_Rocket_Explodes_During_CRS-7_Launch_(Explosion).webm",
-    "source": "https://commons.wikimedia.org/wiki/File:SpaceX_Falcon_9_Rocket_Explodes_During_CRS-7_Launch_(Explosion).webm",
-    "credit": "NASA TV",
-    "license": "https://commons.wikimedia.org/wiki/File:SpaceX_Falcon_9_Rocket_Explodes_During_CRS-7_Launch_(Explosion).webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 2.0,
-    "options": [
-      "يتفكك الصاروخ في الهواء",
-      "يستمر الصاروخ في الصعود بصورة طبيعية",
-      "ينفصل جزء منه ويهبط عموديًا"
-    ],
-    "answer": "يتفكك الصاروخ في الهواء."
-  },
-  {
-    "id": "next-600-mix-08",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/0/09/Dog_Fetches_Hero2_Stick_From_River.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Dog_Fetches_Hero2_Stick_From_River.webm",
-    "credit": "Wikimedia Commons",
-    "license": "https://commons.wikimedia.org/wiki/File:Dog_Fetches_Hero2_Stick_From_River.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 3.0,
-    "options": [
-      "يسترجع الكلب العصا من النهر",
-      "يترك العصا ويعود بدونها",
-      "يدفع العصا إلى الجهة الأخرى"
-    ],
-    "answer": "يسترجع الكلب العصا من النهر."
-  },
-  {
-    "id": "next-600-mix-09",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/3/3f/210FPS_Gl%C3%BChbirne_zerbricht_Glas_lightbulb_breaking_crash_Casio_Exilim_EX-FC100_Slowmotion.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:210FPS_Gl%C3%BChbirne_zerbricht_Glas_lightbulb_breaking_crash_Casio_Exilim_EX-FC100_Slowmotion.webm",
-    "credit": "Wikimedia Commons",
-    "license": "https://commons.wikimedia.org/wiki/File:210FPS_Gl%C3%BChbirne_zerbricht_Glas_lightbulb_breaking_crash_Casio_Exilim_EX-FC100_Slowmotion.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 1.0,
-    "options": [
-      "يتحطم زجاج المصباح عند الاصطدام",
-      "يرتد المصباح سليمًا",
-      "يستقر المصباح من دون أن ينكسر"
-    ],
-    "answer": "يتحطم زجاج المصباح عند الاصطدام."
-  },
-  {
-    "id": "next-600-mix-10",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Balloon_popping_by_toluene.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Balloon_popping_by_toluene.webm",
-    "credit": "Wikimedia Commons",
-    "license": "https://commons.wikimedia.org/wiki/File:Balloon_popping_by_toluene.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 1.0,
-    "options": [
-      "ينفجر البالون فجأة",
-      "ينكمش البالون ببطء دون انفجار",
-      "يبقى البالون على حاله"
-    ],
-    "answer": "ينفجر البالون فجأة."
-  },
-  {
-    "id": "next-600-mix-11",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/d/d3/20190818_EJ_Tackett_lofting_bowling_ball.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:20190818_EJ_Tackett_lofting_bowling_ball.webm",
-    "credit": "RCraig09",
-    "license": "https://commons.wikimedia.org/wiki/File:20190818_EJ_Tackett_lofting_bowling_ball.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 0.8,
-    "options": [
-      "يقذف اللاعب الكرة في الهواء قبل ملامسة المسار",
-      "يدحرج الكرة من مستوى الأرض مباشرة",
-      "يتراجع اللاعب دون رمي الكرة"
-    ],
-    "answer": "يقذف اللاعب الكرة في الهواء قبل ملامسة المسار."
-  },
-  {
-    "id": "next-600-mix-12",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/3/33/Skateboarding_at_Mexico_City_-_Ollie_-_030.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Skateboarding_at_Mexico_City_-_Ollie_-_030.webm",
-    "credit": "Jarekt",
-    "license": "https://commons.wikimedia.org/wiki/File:Skateboarding_at_Mexico_City_-_Ollie_-_030.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 0.35,
-    "options": [
-      "يرتفع اللوح واللاعب عن الأرض معًا",
-      "يتدحرج اللوح بعيدًا عن اللاعب",
-      "يدور اللوح على الأرض دون قفز"
-    ],
-    "answer": "يرتفع اللوح واللاعب عن الأرض معًا."
-  },
-  {
-    "id": "next-600-mix-13",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Fishing.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Fishing.webm",
-    "credit": "Wikimedia Commons",
-    "license": "https://commons.wikimedia.org/wiki/File:Fishing.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 1.2,
-    "options": [
-      "يتم اصطياد سمكة من البحيرة",
-      "تعود أداة الصيد فارغة",
-      "تسقط أداة الصيد في الماء"
-    ],
-    "answer": "يتم اصطياد سمكة من البحيرة."
-  },
-  {
-    "id": "next-600-mix-14",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Birds_diving.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Birds_diving.webm",
-    "credit": "US Fish and Wildlife Service",
-    "license": "https://commons.wikimedia.org/wiki/File:Birds_diving.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 2.0,
-    "options": [
-      "تغوص الطيور نحو الماء بحثًا عن السمك",
-      "تطير الطيور مبتعدة عن الماء",
-      "تهبط الطيور على اليابسة"
-    ],
-    "answer": "تغوص الطيور نحو الماء بحثًا عن السمك."
-  },
-  {
-    "id": "next-600-mix-15",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/5/51/20220715_Kyle_Troup_two-handed_bowling_delivery.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:20220715_Kyle_Troup_two-handed_bowling_delivery.webm",
-    "credit": "RCraig09",
-    "license": "https://commons.wikimedia.org/wiki/File:20220715_Kyle_Troup_two-handed_bowling_delivery.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 1.0,
-    "options": [
-      "يرمي اللاعب كرة البولينغ بكلتا يديه",
-      "يرمي الكرة بيد واحدة فقط",
-      "يتوقف قبل رمي الكرة"
-    ],
-    "answer": "يرمي اللاعب كرة البولينغ بكلتا يديه."
-  },
-  {
-    "id": "next-600-mix-16",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/3/35/Quick_Pool_Break.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Quick_Pool_Break.webm",
-    "credit": "MarkBuckawicki",
-    "license": "https://commons.wikimedia.org/wiki/File:Quick_Pool_Break.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 0.7,
-    "options": [
-      "تتفرق كرات البلياردو من تجمعها",
-      "ترتد الكرة البيضاء وتبقى الكرات مجتمعة",
-      "تتوقف الكرة البيضاء قبل الاصطدام"
-    ],
-    "answer": "تتفرق كرات البلياردو من تجمعها."
-  },
-  {
-    "id": "next-600-mix-17",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/9/9f/PerroCallejeroJugandoLLuvia20240828_ohs01.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:PerroCallejeroJugandoLLuvia20240828_ohs01.webm",
-    "credit": "PetrohsW",
-    "license": "https://commons.wikimedia.org/wiki/File:PerroCallejeroJugandoLLuvia20240828_ohs01.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 1.0,
-    "options": [
-      "يواصل الكلب اللعب تحت المطر",
-      "يختبئ الكلب هربًا من المطر",
-      "يجلس الكلب دون حركة"
-    ],
-    "answer": "يواصل الكلب اللعب تحت المطر."
-  },
-  {
-    "id": "next-600-mix-18",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Cat_playing_with_its_claws.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Cat_playing_with_its_claws.webm",
-    "credit": "Wikimedia Commons",
-    "license": "https://commons.wikimedia.org/wiki/File:Cat_playing_with_its_claws.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 1.0,
-    "options": [
-      "يلعب القط باستخدام مخالبه",
-      "يقفز القط بعيدًا عن المكان",
-      "ينام القط على جانبه"
-    ],
-    "answer": "يلعب القط باستخدام مخالبه."
-  },
-  {
-    "id": "next-600-mix-19",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Breaking_glass_with_sound.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Breaking_glass_with_sound.webm",
-    "credit": "Wikimedia Commons",
-    "license": "https://commons.wikimedia.org/wiki/File:Breaking_glass_with_sound.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 1.0,
-    "options": [
-      "يتحطم الزجاج بفعل الصوت",
-      "يهتز الزجاج ويبقى كاملًا",
-      "ينقلب الزجاج دون أن يتحطم"
-    ],
-    "answer": "يتحطم الزجاج بفعل الصوت."
-  },
-  {
-    "id": "next-600-mix-20",
-    "question": "وش يصير بعدها؟",
-    "video": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Erupci%C3%B3n_Volc%C3%A1nica.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Erupci%C3%B3n_Volc%C3%A1nica.webm",
-    "credit": "Wikimedia Commons",
-    "license": "https://commons.wikimedia.org/wiki/File:Erupci%C3%B3n_Volc%C3%A1nica.webm",
-    "licenseName": "تفاصيل الترخيص والمؤلف",
-    "stop": 0.5,
-    "options": [
-      "يقذف البركان حممًا ومواد صخرية",
-      "يختفي الدخان ويتوقف الثوران",
-      "تتدفق المياه من فوهة البركان"
-    ],
-    "answer": "يقذف البركان حممًا ومواد صخرية."
-  }
-]
-}
+  "خارج السياق": {"200": [{"id": "odd-200-01", "items": ["أسد", "نمر", "فهد", "ذئب"], "odd": 3, "answer": "الثلاثة من فصيلة السنوريات، والذئب من الكلبيات."}, {"id": "odd-200-02", "items": ["تفاح", "برتقال", "عنب", "بطاطس"], "odd": 3, "answer": "الثلاثة فواكه، والبطاطس درنة."}, {"id": "odd-200-03", "items": ["سيارة", "حافلة", "شاحنة", "قارب"], "odd": 3, "answer": "الثلاثة وسائل نقل برية، والقارب مائي."}, {"id": "odd-200-04", "items": ["مكة", "جدة", "الدمام", "دبي"], "odd": 3, "answer": "الثلاثة مدن سعودية، ودبي في الإمارات."}, {"id": "odd-200-05", "items": ["مطرقة", "مفك", "كماشة", "ملعقة"], "odd": 3, "answer": "الثلاثة أدوات صيانة، والملعقة من أدوات الأكل."}, {"id": "odd-200-06", "items": ["قلم", "دفتر", "مسطرة", "مقلاة"], "odd": 3, "answer": "الثلاثة أدوات مدرسية، والمقلاة للطبخ."}, {"id": "odd-200-07", "items": ["ذهب", "فضة", "نحاس", "خشب"], "odd": 3, "answer": "الثلاثة معادن، والخشب مادة عضوية."}, {"id": "odd-200-08", "items": ["صقر", "نسر", "عقاب", "بطريق"], "odd": 3, "answer": "الثلاثة طيور جارحة طائرة، والبطريق لا يطير."}, {"id": "odd-200-09", "items": ["كرة القدم", "كرة السلة", "الكرة الطائرة", "الشطرنج"], "odd": 3, "answer": "الثلاثة رياضات تُلعب بالكرة، والشطرنج لعبة لوحية."}, {"id": "odd-200-10", "items": ["السبت", "الاثنين", "الخميس", "رمضان"], "odd": 3, "answer": "الثلاثة أيام أسبوع، ورمضان شهر."}, {"id": "odd-200-11", "items": ["الأحمر", "الأزرق", "الأخضر", "الدائرة"], "odd": 3, "answer": "الثلاثة ألوان، والدائرة شكل هندسي."}, {"id": "odd-200-12", "items": ["خروف", "ماعز", "بقرة", "تمساح"], "odd": 3, "answer": "الثلاثة ثدييات مجترة، والتمساح من الزواحف."}, {"id": "odd-200-13", "items": ["عين", "أذن", "أنف", "ركبة"], "odd": 3, "answer": "الثلاثة أعضاء حواس، والركبة مفصل."}, {"id": "odd-200-14", "items": ["أرز", "قمح", "شعير", "عدس"], "odd": 3, "answer": "الثلاثة حبوب نجيلية، والعدس من البقوليات."}, {"id": "odd-200-15", "items": ["شتاء", "صيف", "ربيع", "يناير"], "odd": 3, "answer": "الثلاثة فصول، ويناير شهر."}, {"id": "odd-200-16", "items": ["الرياض", "القاهرة", "الكويت", "جدة"], "odd": 3, "answer": "الثلاثة عواصم دول، وجدة ليست عاصمة."}, {"id": "odd-200-17", "items": ["مريخ", "زحل", "عطارد", "الشمس"], "odd": 3, "answer": "الثلاثة كواكب، والشمس نجم."}, {"id": "odd-200-18", "items": ["مربع", "مثلث", "مستطيل", "كرة"], "odd": 3, "answer": "الثلاثة أشكال مستوية مضلعة، والكرة مجسم."}, {"id": "odd-200-19", "items": ["حليب", "لبن", "جبن", "عسل"], "odd": 3, "answer": "الثلاثة من منتجات الألبان، والعسل ليس منها."}, {"id": "odd-200-20", "items": ["ريال سعودي", "دينار كويتي", "درهم إماراتي", "متر"], "odd": 3, "answer": "الثلاثة عملات، والمتر وحدة طول."}], "400": [{"id": "odd-400-01", "items": ["البحرين", "قطر", "الكويت", "الأردن"], "odd": 3, "answer": "الثلاثة أعضاء مجلس التعاون الخليجي، والأردن ليس عضوًا."}, {"id": "odd-400-02", "items": ["إيطاليا", "فرنسا", "ألمانيا", "البرتغال"], "odd": 3, "answer": "الثلاثة فازت بكأس العالم للرجال قبل 2022، والبرتغال لم تفز به قبل 2022."}, {"id": "odd-400-03", "items": ["المعدة", "الأمعاء الدقيقة", "المريء", "القصبة الهوائية"], "odd": 3, "answer": "الثلاثة أجزاء يمر بها الطعام في الجهاز الهضمي، والقصبة الهوائية مجرى للتنفس."}, {"id": "odd-400-04", "items": ["الأكسجين", "النيتروجين", "الهيليوم", "الحديد"], "odd": 3, "answer": "الثلاثة غازات في الظروف المعتادة، والحديد صلب."}, {"id": "odd-400-05", "items": ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "خالد بن الوليد"], "odd": 3, "answer": "الثلاثة من الخلفاء الراشدين، وخالد بن الوليد ليس منهم."}, {"id": "odd-400-06", "items": ["سورة الفلق", "سورة الناس", "سورة الإخلاص", "سورة البقرة"], "odd": 3, "answer": "الثلاثة تقع في جزء عمّ، والبقرة ليست فيه."}, {"id": "odd-400-07", "items": ["مدغشقر", "آيسلندا", "سريلانكا", "سويسرا"], "odd": 3, "answer": "الثلاثة دول جزرية، وسويسرا دولة حبيسة."}, {"id": "odd-400-08", "items": ["أبها", "الباحة", "الطائف", "الجبيل"], "odd": 3, "answer": "الثلاثة مدن جبلية مرتفعة، والجبيل ساحلية منخفضة."}, {"id": "odd-400-09", "items": ["البحر الأحمر", "البحر المتوسط", "بحر العرب", "بحر قزوين"], "odd": 3, "answer": "الثلاثة تتصل بالمحيط العالمي، وقزوين مسطح مائي مغلق."}, {"id": "odd-400-10", "items": ["النحلة", "النملة", "الفراشة", "العنكبوت"], "odd": 3, "answer": "الثلاثة حشرات بست أرجل، والعنكبوت عنكبوتي بثماني أرجل."}, {"id": "odd-400-11", "items": ["الخفاش", "الحوت", "الدلفين", "القرش"], "odd": 3, "answer": "الثلاثة ثدييات، والقرش سمكة غضروفية."}, {"id": "odd-400-12", "items": ["جبل أحد", "جبل النور", "جبل ثور", "وادي حنيفة"], "odd": 3, "answer": "الثلاثة جبال، ووادي حنيفة وادٍ."}, {"id": "odd-400-13", "items": ["المحيط الهندي", "المحيط الهادئ", "المحيط الأطلسي", "البحر الأسود"], "odd": 3, "answer": "الثلاثة محيطات، والرابع بحر."}, {"id": "odd-400-14", "items": ["فبراير", "أبريل", "يونيو", "أغسطس"], "odd": 3, "answer": "فبراير وأبريل ويونيو أقل من 31 يومًا، وأغسطس 31 يومًا."}, {"id": "odd-400-15", "items": ["٢٧", "٦٤", "١٢٥", "١٠٠"], "odd": 3, "answer": "الثلاثة مكعبات أعداد صحيحة (٣،٤،٥)، و١٠٠ ليس مكعبًا صحيحًا."}, {"id": "odd-400-16", "items": ["الفولت", "الأمبير", "الأوم", "الكيلوغرام"], "odd": 3, "answer": "الثلاثة وحدات لكميات كهربائية، والكيلوغرام وحدة كتلة."}, {"id": "odd-400-17", "items": ["السنجاب", "الفأر", "القندس", "الأرنب"], "odd": 3, "answer": "الثلاثة من القوارض، والأرنب من رتبة الأرنبيات."}, {"id": "odd-400-18", "items": ["السعودية", "اليمن", "عُمان", "لبنان"], "odd": 3, "answer": "الثلاثة الأولى في شبه الجزيرة العربية، ولبنان خارجها."}, {"id": "odd-400-19", "items": ["النيل", "الفرات", "الأمازون", "البحيرة المالحة الكبرى"], "odd": 3, "answer": "الثلاثة أنهار، والأخيرة بحيرة."}, {"id": "odd-400-20", "items": ["برشلونة", "إشبيلية", "فالنسيا", "مارسيليا"], "odd": 3, "answer": "الثلاثة مدن إسبانية، ومارسيليا فرنسية."}], "600": [{"id": "odd-600-01", "items": ["كندا", "أستراليا", "نيوزيلندا", "البرازيل"], "odd": 3, "answer": "الثلاثة الأولى دول الكومنولث، والبرازيل ليست عضوًا فيه."}, {"id": "odd-600-02", "items": ["تونس", "المغرب", "الجزائر", "موريتانيا"], "odd": 3, "answer": "الثلاثة تطل على البحر المتوسط، وموريتانيا لا تطل عليه."}, {"id": "odd-600-03", "items": ["بوليفيا", "باراغواي", "نيبال", "بيرو"], "odd": 3, "answer": "الثلاثة دول حبيسة بلا سواحل، وبيرو تطل على المحيط الهادئ."}, {"id": "odd-600-04", "items": ["المشتري", "زحل", "أورانوس", "المريخ"], "odd": 3, "answer": "الثلاثة كواكب عملاقة خارجية، والمريخ كوكب صخري داخلي."}, {"id": "odd-600-05", "items": ["الهيموغلوبين", "الإنسولين", "الكولاجين", "الغلوكوز"], "odd": 3, "answer": "الثلاثة بروتينات، والغلوكوز سكر أحادي."}, {"id": "odd-600-06", "items": ["اليابان", "المملكة المتحدة", "إندونيسيا", "كوريا الجنوبية"], "odd": 3, "answer": "الثلاثة دول جزرية، وكوريا الجنوبية تقع على شبه جزيرة ولها حدود برية."}, {"id": "odd-600-07", "items": ["٧", "١١", "١٧", "٢١"], "odd": 3, "answer": "الثلاثة أعداد أولية، و٢١ يقبل القسمة على ٣ و٧."}, {"id": "odd-600-08", "items": ["١٦٩", "٢٢٥", "٣٦١", "٣٩١"], "odd": 3, "answer": "الثلاثة مربعات كاملة (١٣،١٥،١٩)، و٣٩١ ليس مربعًا كاملًا."}, {"id": "odd-600-09", "items": ["الضوء المرئي", "الأشعة السينية", "موجات الراديو", "الموجات الصوتية"], "odd": 3, "answer": "الثلاثة موجات كهرومغناطيسية، والصوت موجة ميكانيكية تحتاج وسطًا ماديًا."}, {"id": "odd-600-10", "items": ["الطحال", "العقد اللمفاوية", "الغدة الزعترية", "الغدة الدرقية"], "odd": 3, "answer": "الثلاثة الأولى أعضاء لمفاوية، والدرقية ليست عضوًا لمفاويًا."}, {"id": "odd-600-11", "items": ["سورة الحديد", "سورة الصف", "سورة الجمعة", "سورة الملك"], "odd": 3, "answer": "الثلاثة الأولى تبدأ بفعل من التسبيح (سبّح أو يسبّح)، والملك تبدأ بتبارك."}, {"id": "odd-600-12", "items": ["البرازيل", "ألمانيا", "إيطاليا", "هولندا"], "odd": 3, "answer": "الثلاثة أحرزت كأس العالم للرجال ثلاث مرات على الأقل حتى 2022، وهولندا لم تفز به حتى تلك النسخة."}, {"id": "odd-600-13", "items": ["برن", "كانبرا", "أوتاوا", "سيدني"], "odd": 3, "answer": "الثلاثة مقار حكومات دول وعواصمها المتعارف عليها، وسيدني ليست عاصمة أستراليا."}, {"id": "odd-600-14", "items": ["القصدير", "الرصاص", "الألمنيوم", "الأرجون"], "odd": 3, "answer": "الثلاثة معادن، والأرجون غاز نبيل."}, {"id": "odd-600-15", "items": ["الإسبانية", "الإيطالية", "البرتغالية", "الألمانية"], "odd": 3, "answer": "الثلاثة لغات رومانسية منحدرة من اللاتينية، والألمانية جرمانية."}, {"id": "odd-600-16", "items": ["الأنديز", "الألب", "الهيمالايا", "صحراء أتاكاما"], "odd": 3, "answer": "الثلاثة سلاسل جبلية، وأتاكاما صحراء."}, {"id": "odd-600-17", "items": ["اليورو", "الين", "الفرنك السويسري", "البنس"], "odd": 3, "answer": "الثلاثة عملات مستقلة، والبنس وحدة فرعية من الجنيه."}, {"id": "odd-600-18", "items": ["الكربون", "الأكسجين", "النيتروجين", "البروم"], "odd": 3, "answer": "الثلاثة تقع في الدورة الثانية من الجدول الدوري، والبروم في الدورة الرابعة."}, {"id": "odd-600-19", "items": ["الفجر", "العصر", "العشاء", "الوتر"], "odd": 3, "answer": "الثلاثة من الصلوات الخمس المفروضة، والوتر ليس منها."}, {"id": "odd-600-20", "items": ["٢٨", "٤٩", "٧٧", "٩٩"], "odd": 3, "answer": "الثلاثة الأولى تقبل القسمة على ٧، و٩٩ لا يقبل القسمة عليه."}]}
 };
 
 
@@ -9827,6 +8870,10 @@ function saveRiyadhHistory(){try{localStorage.setItem(RIYADH_HISTORY_KEY,JSON.st
 function markRiyadhSeen(pts,q){if(q&&q.id&&!riyadhSeen(pts).includes(q.id)){riyadhHistory[String(pts)]=riyadhSeen(pts).concat(q.id);saveRiyadhHistory();}}
 let nextSeen=[];try{nextSeen=JSON.parse(localStorage.getItem("beit-next-video-v1")||"[]");if(!Array.isArray(nextSeen))nextSeen=[];}catch(e){}
 function saveNextSeen(){try{localStorage.setItem("beit-next-video-v1",JSON.stringify(nextSeen));}catch(e){}}
+let oddHistory={};try{oddHistory=JSON.parse(localStorage.getItem("beit-odd-v1")||"{}")||{};}catch(e){}
+function oddSeen(pts){return Array.isArray(oddHistory[String(pts)])?oddHistory[String(pts)]:[];}
+function saveOdd(){try{localStorage.setItem("beit-odd-v1",JSON.stringify(oddHistory));}catch(e){}}
+function markOdd(pts,q){if(q && q.id && !oddSeen(pts).includes(q.id)){oddHistory[String(pts)]=oddSeen(pts).concat(q.id);saveOdd();}}
 function assignQuestions() {
   assignedQuestions = {};
   const levelPools = {};
@@ -9838,7 +8885,15 @@ function assignQuestions() {
       const categoryBank = questionBanks[g.name];
       const bank = categoryBank ? categoryBank[String(pts)] : null;
 
-      if (g.nextQuiz) {
+      if (g.oddQuiz) {
+        const key=g.name+"-"+pts;
+        if(!levelPools[key]){
+          let rest=(bank||[]).filter(q=>!oddSeen(pts).includes(q.id));
+          if(rest.length<2 && bank && bank.length){oddHistory[String(pts)]=[];saveOdd();rest=bank.slice();}
+          levelPools[key]={items:shuffleArray(rest),index:0};
+        }
+        const pool=levelPools[key];qData=pool.items[pool.index++]||null;
+      } else if (g.nextQuiz) {
         const key=g.name+"-"+pts;
         if(!levelPools[key]) {
           let rest=(bank||[]).filter(q=>!nextSeen.includes(q.id));
@@ -9995,7 +9050,7 @@ function renderPicker() {
     btn.innerHTML = `
       <span class="check">✓</span>
       <span class="info">i</span>
-      <div class="ribbon">${g.clueQuiz ? "60 سؤال · بدون إنترنت" : g.nextQuiz ? "60 مقطع · تشغيل تجريبي" : g.riyadhQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
+      <div class="ribbon">${(g.clueQuiz || g.oddQuiz) ? "60 سؤال · بدون إنترنت" : g.nextQuiz ? "60 مقطع · تشغيل تجريبي" : g.riyadhQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
       <div class="visual"><img src="${g.img}" alt="${g.name}"></div>
       <div class="game-name">${g.name}</div>
     `;
@@ -10098,7 +9153,7 @@ function pointButton(g, gi, qi, pts) {
   btn.className = "point-btn" + (used[gi+"-"+qi] ? " used" : "");
   btn.textContent = pts;
   if (used[gi+"-"+qi]) btn.disabled = true;
-  if ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz || g.nextQuiz) && !assignedQuestions[gi+"-"+qi]) {
+  if ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz || g.nextQuiz || g.oddQuiz) && !assignedQuestions[gi+"-"+qi]) {
     btn.disabled = true;
     btn.classList.add("used");
     btn.title = "المستوى غير متاح حاليًا";
@@ -10411,12 +9466,23 @@ function renderNextVideo(q){
 }
 let nextFallbackUsed=[];
 
+function renderOddQuestion(q){
+ const root=$("modalQuestion");root.textContent="";
+ const prompt=document.createElement("div");prompt.className="odd-prompt";prompt.textContent="أي عنصر خارج السياق؟ ولماذا؟";root.appendChild(prompt);
+ const grid=document.createElement("div");grid.className="odd-grid";root.appendChild(grid);
+ const items=shuffleArray(q.items.map((label,i)=>({label,odd:i===q.odd})));
+ current.oddIndex=items.findIndex(item=>item.odd);
+ items.forEach((item,i)=>{const card=document.createElement("div");card.className="odd-item";const num=document.createElement("span");num.className="odd-num";num.textContent=["أ","ب","ج","د"][i];card.appendChild(num);const label=document.createElement("span");label.textContent=item.label;card.appendChild(label);grid.appendChild(card);});
+ $("answerBox").textContent="خارج السياق: "+q.items[q.odd]+" — "+q.answer;
+}
+
 function openQuestion(g, gi, qi, pts) {
   clearNextVideo();
-  if (used[gi+"-"+qi] || ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz || g.nextQuiz) && !assignedQuestions[gi+"-"+qi])) return;
+  if (used[gi+"-"+qi] || ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz || g.nextQuiz || g.oddQuiz) && !assignedQuestions[gi+"-"+qi])) return;
   cancelMemoryStage();
   current = {gi, qi, pts, memory: Boolean(g.memoryQuiz)};
   const qData = getQuestionData(g, gi, qi, pts);
+  if (g.oddQuiz) markOdd(pts,qData);
   if (g.priceQuiz) markPriceSeen(pts, qData);
   if (g.lieQuiz) markLieSeen(pts, qData);
   if (g.careerQuiz) markCareerSeen(pts, qData);
@@ -10433,7 +9499,10 @@ function openQuestion(g, gi, qi, pts) {
   if (modalCard) modalCard.classList.toggle("lie-modal", Boolean(g.lieQuiz));
   if (modalCard) modalCard.classList.toggle("career-modal", Boolean(g.careerQuiz));
   if (modalCard) modalCard.classList.toggle("next-modal", Boolean(g.nextQuiz));
-  if (g.nextQuiz && qData && qData.video) {
+  if (modalCard) modalCard.classList.toggle("odd-modal", Boolean(g.oddQuiz));
+  if(g.oddQuiz && qData && qData.items){
+    renderOddQuestion(qData);
+  } else if (g.nextQuiz && qData && qData.video) {
     renderNextVideo(qData);
   } else if (g.riyadhQuiz && qData && qData.image) {
     renderPricePhoto(qData,true);
@@ -10486,6 +9555,9 @@ function toggleAnswer() {
   }
   $("answerBox").classList.toggle("hidden");
   if(current && current.memoryHardImage){current.memoryHardImage.style.visibility=$("answerBox").classList.contains("hidden")?"hidden":"visible";}
+  if(current && typeof current.oddIndex === "number"){
+    $("modalQuestion").querySelectorAll(".odd-item").forEach((el,i)=>el.classList.toggle("odd-revealed",i===current.oddIndex && !$("answerBox").classList.contains("hidden")));
+  }
   if (current && typeof current.lieWrongIndex === "number") {
     const options=$("modalQuestion").querySelectorAll(".lie-option");
     options.forEach((el,i)=>el.classList.toggle("lie-revealed",i===current.lieWrongIndex && !$("answerBox").classList.contains("hidden")));
