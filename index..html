@@ -577,7 +577,9 @@ input {
 }
 
 
-.weekly-section { margin-top:30px; padding-top:24px; border-top:1px solid rgba(74,47,26,.18); }
+.weekly-section { margin:0 0 24px; padding:18px 20px; border:2px solid #d8a44d; border-radius:20px; background:#fff6df; scroll-margin-top:12px; }
+.regular-heading { margin:0 0 16px; font-size:clamp(1.35rem,2.8vw,2rem); color:var(--brown); }
+#weeklyPicker:empty { display:none; }
 .weekly-heading h2 { margin:0; color:var(--brown); font-size:clamp(1.5rem,3.2vw,2.3rem); }
 .weekly-heading p { margin:6px 0 16px; color:rgba(36,24,15,.62); font-weight:800; }
 .weekly-empty { border:1px dashed rgba(74,47,26,.25); border-radius:18px; padding:24px 12px; text-align:center; color:rgba(36,24,15,.65); font-weight:800; }
@@ -592,7 +594,7 @@ input {
       <p>مجلس التحدي والأسئلة</p>
     </div>
   </div>
-  <span class="pill">اختر 6 فعاليات</span>
+  <span class="pill">اختر 6 فعاليات · V43</span>
 </header>
 
 <main id="startMain" class="start-main">
@@ -622,15 +624,16 @@ input {
       </div>
       <div id="counter" class="counter">0 / 6</div>
     </div>
-    <div id="picker" class="games-grid"></div>
-    <section class="weekly-section" aria-labelledby="weeklyTitle">
+    <section id="weeklySection" class="weekly-section" aria-labelledby="weeklyTitle">
       <div class="weekly-heading">
         <h2 id="weeklyTitle">تصنيفات الأسبوع</h2>
         <p>فعاليات خاصة تتجدد من أسبوع لآخر</p>
       </div>
       <div id="weeklyPicker" class="games-grid"></div>
-      <div id="weeklyEmpty" class="weekly-empty">قريبًا تُضاف تصنيفات الأسبوع</div>
+      <div id="weeklyEmpty" class="weekly-empty">قريبًا تُضاف فعاليات الأسبوع هنا</div>
     </section>
+    <h2 class="regular-heading">التصنيفات الأساسية</h2>
+    <div id="picker" class="games-grid"></div>
     <div class="select-actions">
       <a class="btn secondary" href="#homeScreen">رجوع للبداية</a>
       <button id="startChallengeBtn" class="primary" disabled onclick="startChallenge()">اختر 6 فعاليات</button>
