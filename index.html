@@ -598,6 +598,9 @@ input {
 .price-photo .question-image {width:100%;height:clamp(160px,46vh,570px);max-height:46vh;object-fit:contain;margin:0;border-radius:14px;background:white;box-shadow:none;image-rendering:auto;}
 .price-photo-status {font-size:0.9rem;color:#654b32;padding:10px;text-align:center;}
 .price-photo-retry {background:#f3ead8;color:#4a2f1a;font-size:.9rem;padding:8px 12px;margin:8px;}
+.price-photo{position:relative;overflow:hidden;}
+.price-photo .image-mask{position:absolute;background:rgba(242,242,242,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.8);border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.12);pointer-events:none;z-index:2;}
+.price-photo .image-mask.soft{background:rgba(242,242,242,.88);}
 .price-modal .answer-box {margin:8px 0;padding:10px;}
 .price-modal .actions {gap:7px;}
 .price-modal .action-btn {padding:10px 14px;}
@@ -8235,6 +8238,7 @@ const questionBanks = {
   },
   "الرياض": {
     "200": [
+
       {
         "id": "riyadh-200-01",
         "question": "ما اسم هذا المكان؟",
@@ -8352,6 +8356,7 @@ const questionBanks = {
         "question": "ما اسم هذا المكان؟",
         "answer": "مطل البجيري (الدرعية)",
         "image": "https://assets-diriyah.diriyah.me/ccd097213b9f42bc8a08fc630f4b6f52?format=webp&quality=80&transform=true&width=3840",
+        "mask": {"x": 0, "y": 35, "w": 24, "h": 53},
         "source": "https://www.diriyah.sa/en/Plan-your-visit",
         "credit": "الدرعية"
       },
@@ -8376,6 +8381,7 @@ const questionBanks = {
         "question": "ما اسم هذا المكان؟",
         "answer": "مطعم القرية النجدية",
         "image": "https://www.timeoutriyadh.com/cloud/timeoutriyadh/2022/12/30/Najd-Village-1024x768.jpg",
+        "mask": {"x": 0, "y": 70, "w": 28, "h": 18, "soft": true},
         "source": "https://www.timeoutriyadh.com/things-to-do/things-to-do-indoors-in-riyadh-2",
         "credit": "Time Out Riyadh"
       },
@@ -8384,6 +8390,7 @@ const questionBanks = {
         "question": "ما اسم هذا المكان؟",
         "answer": "كروبس (Crops) – فرع النرجس",
         "image": "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1789993063935-669f508a6bbdf9db.jpeg",
+        "mask": {"x": 0, "y": 28, "w": 30, "h": 42},
         "source": "https://www.arabnews.com/food-health/where-we-are-going-today-crops-cafe-in-riyadh-3002552",
         "credit": "Arab News"
       },
@@ -8396,7 +8403,171 @@ const questionBanks = {
         "credit": "Martyn White / AZAZ Architects"
       }
     ],
-    "400": [],
+    "400": [
+      {
+              "id": "riyadh-400-01",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "مركز الملك عبدالله المالي (كافد)",
+              "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/ixNmtx4t.f1k/v1/-1x-1.webp",
+              "source": "https://www.bloomberg.com/news/articles/2024-05-29/saudi-arabia-wall-street-pe-firms-on-edge-over-pif-s-domestic-shift",
+              "credit": "Bloomberg"
+            },
+      {
+              "id": "riyadh-400-02",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "مطل البجيري (الدرعية)",
+              "image": "https://assets-diriyah.diriyah.me/ccd097213b9f42bc8a08fc630f4b6f52?format=webp&quality=80&transform=true&width=3840",
+              "mask": {"x": 0, "y": 35, "w": 24, "h": 53},
+              "source": "https://www.diriyah.sa/en/Plan-your-visit",
+              "credit": "الدرعية"
+            },
+      {
+              "id": "riyadh-400-03",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "كروبس (Crops) – فرع النرجس",
+              "image": "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1789993063935-669f508a6bbdf9db.jpeg",
+              "mask": {"x": 0, "y": 28, "w": 30, "h": 42},
+              "source": "https://www.arabnews.com/food-health/where-we-are-going-today-crops-cafe-in-riyadh-3002552",
+              "credit": "Arab News"
+            },
+      {
+              "id": "riyadh-400-04",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "مكتبة الملك فهد الوطنية",
+              "image": "https://media.admiddleeast.com/photos/69b94f1ad958bde07a2e28bc/master/w_1600%2Cc_limit/GettyImages-1189584541.jpg",
+              "source": "https://www.admiddleeast.com/story/stunning-libraries-in-the-middle-east-that-prove-books-are-far-from-forgotten",
+              "credit": "AD Middle East"
+            },
+      {
+              "id": "riyadh-400-05",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "ملعب الملك فهد الدولي (ملعب الدرة، الصورة قبل التطوير)",
+              "image": "https://scenenow.com/Content/Admin/Uploads/Articles/ArticlesMainPhoto/141747/9b3aece0-4818-4e3b-bc9f-8143f292515e.jpg",
+              "source": "https://scenenow.com/News/AFC-Unveils-Asian-Cup-2027-Match-Schedule-in-Saudi-Arabia",
+              "credit": "SceneNow"
+            },
+      {
+              "id": "riyadh-400-06",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "الرياض جاليري",
+              "image": "https://blog.bayut.sa/uploads/2025/08/Blog-Body-1440x900-001-6.jpg",
+              "source": "https://www.bayut.sa/blog/en/area-guides/riyadh-gallery-mall-in-riyadh-shopping-hub-of-king-fahd-district/",
+              "credit": "بيوت"
+            },
+      {
+              "id": "riyadh-400-07",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "الرياض بارك",
+              "image": "https://scth.scene7.com/is/image/scth/riyadh-park-new%3Acrop-1920x1080?defaultImage=riyadh-park-new&hei=1080&wid=1920",
+              "source": "https://www.murshidy.app/attractions/196",
+              "credit": "مرشدي / Visit Saudi"
+            },
+      {
+              "id": "riyadh-400-08",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "مطعم القرية النجدية",
+              "image": "https://www.timeoutriyadh.com/cloud/timeoutriyadh/2022/12/30/Najd-Village-1024x768.jpg",
+              "mask": {"x": 0, "y": 70, "w": 28, "h": 18, "soft": true},
+              "source": "https://www.timeoutriyadh.com/things-to-do/things-to-do-indoors-in-riyadh-2",
+              "credit": "Time Out Riyadh"
+            },
+      {
+              "id": "riyadh-400-09",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "برج الفيصلية",
+              "image": "https://i.pinimg.com/originals/ba/79/ab/ba79ab29a9c0a6f8c709a7f9d038d4bb.png",
+              "source": "https://iimgz.com/صور-برج-الفيصليه/",
+              "credit": ""
+            },
+      {
+              "id": "riyadh-400-10",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "بوليفارد رياض سيتي",
+              "image": "https://webcms.listmag.com/listmag/uploads/images/2026/05/06/2203795.webp",
+              "source": "https://www.listmag.com/en/see-and-do/events-and-entertainment/best-things-to-do-at-night-riyadh",
+              "credit": "LIST"
+            },
+      {
+              "id": "riyadh-400-11",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "النخيل مول",
+              "image": "https://scth.scene7.com/is/image/scth/alnakheel-mall-1%3Acrop-760x570?defaultImage=alnakheel-mall-1",
+              "source": "https://www.visitsaudi.com/en/riyadh/attractions/al-nakheel-mall",
+              "credit": "Visit Saudi"
+            },
+      {
+              "id": "riyadh-400-12",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "حديقة حيوانات الرياض (الملز)",
+              "image": "https://www.visitsaudi.com/content/dam/wvs/destinations/riyadh/two-giraffes-at-the-riyadh-zoo.jpg",
+              "source": "https://www.visitsaudi.com/de/riyadh/attractions/riyadh-zoo",
+              "credit": "Visit Saudi"
+            },
+      {
+              "id": "riyadh-400-13",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "جامع الراجحي الكبير",
+              "image": "https://image.arrivalguides.com/1230x800/01/96a645417c61a5100f80d4afdc20e0a5.jpg",
+              "source": "https://www.arrivalguides.com/en/Travelguide/riyadh/doandsee/al-rajhi-grand-mosque-135643",
+              "credit": "ArrivalGuides"
+            },
+      {
+              "id": "riyadh-400-14",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "وادي نمار",
+              "image": "https://i0.wp.com/rosnamah.com/wp-content/uploads/2017/06/22222222222220.jpg?fit=1170%2C654&ssl=1",
+              "source": "https://rosnamah.com/?p=880",
+              "credit": "روزنامة السياحة"
+            },
+      {
+              "id": "riyadh-400-15",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "إكسير البن (Elixir Bunn)",
+              "image": "https://images.squarespace-cdn.com/content/v1/624987ccd23a0e6cbc2282cb/1649422264908-VP60IJ826BCN775U7226/AZAZ_Architects_Elixir_Bunn_Saudi_Arabia_Interior_Design_Martyn_White_London_Feature_6.jpeg?format=1000w",
+              "source": "https://martynwhite.ae/interiors/azaz-architects-deco-temple-elixir-bunn-coffee-roasters-3mb9w",
+              "credit": "Martyn White / AZAZ Architects"
+            },
+      {
+              "id": "riyadh-400-16",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "المتحف الوطني السعودي",
+              "image": "https://webcms.listmag.com/listmag/uploads/images/2025/09/24/2188576.webp",
+              "source": "https://www.listmag.com/en/see-and-do/art-culture/national-museum-unveils-rare-saudi-coin-collection-3934",
+              "credit": "LIST"
+            },
+      {
+              "id": "riyadh-400-17",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "قصر المصمك",
+              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Masmak_Fort_%2812753717253%29.jpg/3840px-Masmak_Fort_%2812753717253%29.jpg",
+              "source": "https://commons.wikimedia.org/wiki/File:Masmak_Fort_(12753717253).jpg",
+              "credit": "Wikimedia Commons"
+            },
+      {
+              "id": "riyadh-400-18",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "حديقة الملك عبدالله بالملز",
+              "image": "https://static.hiamag.com/styles/autox754/public/_____%C3%AA__%20_%D8%AF_____%D8%AF___%C3%AA___%D8%B1.jpg",
+              "source": "https://www.hiamag.com/سياحة/168288-مهرجان-ربيع-الرياض-زهور-ونافورة-راقصة-وترفيه",
+              "credit": "مجلة هي"
+            },
+      {
+              "id": "riyadh-400-19",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "بوليفارد وورلد",
+              "image": "https://pbs.twimg.com/media/HHFgcJSakAQ6Kwf.jpg",
+              "source": "https://x.com/RiyadhSeason/status/2049525356873277482",
+              "credit": "موسم الرياض"
+            },
+      {
+              "id": "riyadh-400-20",
+              "question": "ما اسم هذا المكان؟",
+              "answer": "برج المملكة",
+              "image": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Kingdom_Centre_Tower_%28xiquinhosilva%29_-_Flickr.jpg",
+              "source": "https://commons.wikimedia.org/wiki/File:Kingdom_Centre_Tower_(xiquinhosilva)_-_Flickr.jpg",
+              "credit": "Xiquinho Silva · CC BY 4.0"
+            }
+    ],
     "600": []
   }
 };
@@ -8607,7 +8778,7 @@ function renderPicker() {
     btn.innerHTML = `
       <span class="check">✓</span>
       <span class="info">i</span>
-      <div class="ribbon">${g.riyadhQuiz ? "200 جاهزة · 20 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
+      <div class="ribbon">${g.riyadhQuiz ? "200 و400 جاهزة · 40 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
       <div class="visual"><img src="${g.img}" alt="${g.name}"></div>
       <div class="game-name">${g.name}</div>
     `;
@@ -8726,8 +8897,22 @@ function renderPricePhoto(qData,isPlace=false) {
   const status=document.createElement("div");status.className="price-photo-status";frame.appendChild(status);
   const retry=document.createElement("button");retry.type="button";retry.className="price-photo-retry hidden";retry.textContent="إعادة تحميل الصورة";frame.appendChild(retry);
   const urls=[qData.image].concat(qData.imageFallbacks||[]);let index=0;
-  function load(){img.style.display="block";status.textContent=isPlace?"جاري تحميل صورة المكان…":"جاري تحميل صورة المنتج…";retry.classList.add("hidden");img.src=urls[index];}
-  img.onload=function(){status.textContent="";status.classList.add("hidden");};
+  function applyMasks(){
+    frame.querySelectorAll('.image-mask').forEach(el=>el.remove());
+    const masks = qData.masks || (qData.mask ? [qData.mask] : []);
+    masks.forEach(function(m){
+      const mask=document.createElement('div');
+      mask.className='image-mask'+(m.soft?' soft':'');
+      mask.style.left=(m.x||0)+'%';
+      mask.style.top=(m.y||0)+'%';
+      mask.style.width=(m.w||10)+'%';
+      mask.style.height=(m.h||10)+'%';
+      if(m.rotate) mask.style.transform='rotate('+m.rotate+'deg)';
+      frame.appendChild(mask);
+    });
+  }
+  function load(){img.style.display="block";status.textContent=isPlace?"جاري تحميل صورة المكان…":"جاري تحميل صورة المنتج…";status.classList.remove("hidden");retry.classList.add("hidden");img.src=urls[index];}
+  img.onload=function(){status.textContent="";status.classList.add("hidden");applyMasks();};
   img.onerror=function(){status.classList.remove("hidden");if(++index<urls.length){load();return;}img.style.display="none";status.textContent="تعذر تحميل الصورة. تأكد من اتصال الإنترنت.";retry.classList.remove("hidden");};
   retry.onclick=function(){index=0;status.classList.remove("hidden");load();};load();
 }
