@@ -688,7 +688,7 @@ input {
       <p>مجلس التحدي والأسئلة</p>
     </div>
   </div>
-  <span class="pill">اختر 6 فعاليات · V57</span>
+  <span class="pill">اختر 6 فعاليات · V61</span>
 </header>
 
 <main id="startMain" class="start-main">
@@ -9392,344 +9392,1129 @@ const questionBanks = {
 ],
   "600": [
   {
-    "id": "next-600-01",
+    "id": "next-600-anim-01",
     "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=0s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 0,
-    "stop": 2,
-    "end": 6,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=0s",
-    "credit": "Sim Mot – YouTube",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "keeperOwn",
+    "ball": [
+      [
+        490,
+        180
+      ],
+      [
+        490,
+        180
+      ],
+      [
+        490,
+        180
+      ],
+      [
+        525,
+        180
+      ],
+      [
+        587,
+        180
+      ],
+      [
+        610,
+        180
+      ]
+    ],
+    "keeper": [
+      [
+        500,
+        180
+      ],
+      [
+        500,
+        180
+      ],
+      [
+        500,
+        180
+      ],
+      [
+        480,
+        180
+      ],
+      [
+        475,
+        190
+      ],
+      [
+        475,
+        190
+      ]
+    ],
     "options": [
-      "الحارس يتسبب بهدف في مرماه",
-      "الحارس يتصدى للكرة",
+      "الحارس يرجع الكرة إلى مرماه بالخطأ",
+      "يشتتها إلى التماس",
+      "يمسك الكرة بيده"
+    ],
+    "answer": "الحارس يرجع الكرة إلى مرماه بالخطأ."
+  },
+  {
+    "id": "next-600-anim-02",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "rebound",
+    "ball": [
+      [
+        285,
+        180
+      ],
+      [
+        305,
+        180
+      ],
+      [
+        325,
+        180
+      ],
+      [
+        570,
+        118
+      ],
+      [
+        385,
+        163
+      ],
+      [
+        325,
+        180
+      ]
+    ],
+    "keeper": null,
+    "options": [
+      "الكرة تضرب القائم وترجع لتصيب اللاعب",
+      "تدخل المرمى",
+      "تخرج فوق المرمى"
+    ],
+    "answer": "الكرة تضرب القائم وترجع لتصيب اللاعب."
+  },
+  {
+    "id": "next-600-anim-03",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "fall",
+    "ball": [
+      [
+        315,
+        180
+      ],
+      [
+        335,
+        180
+      ],
+      [
+        355,
+        180
+      ],
+      [
+        420,
+        290
+      ],
+      [
+        465,
+        330
+      ],
+      [
+        465,
+        330
+      ]
+    ],
+    "keeper": null,
+    "options": [
+      "اللاعب يسدد الكرة ويطيح على الأرض",
+      "يسجل بكعبه",
+      "يمرر الكرة للحارس"
+    ],
+    "answer": "اللاعب يسدد الكرة ويطيح على الأرض."
+  },
+  {
+    "id": "next-600-anim-04",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "teammate",
+    "ball": [
+      [
+        280,
+        180
+      ],
+      [
+        300,
+        180
+      ],
+      [
+        320,
+        180
+      ],
+      [
+        410,
+        180
+      ],
+      [
+        300,
+        220
+      ],
+      [
+        270,
+        245
+      ]
+    ],
+    "keeper": null,
+    "options": [
+      "يسدد اللاعب الكرة في زميله",
+      "تدخل المرمى",
+      "يتصدى لها الحارس"
+    ],
+    "answer": "يسدد اللاعب الكرة في زميله."
+  },
+  {
+    "id": "next-600-anim-05",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "sitSave",
+    "ball": [
+      [
+        310,
+        180
+      ],
+      [
+        330,
+        180
+      ],
+      [
+        350,
+        180
+      ],
+      [
+        510,
+        180
+      ],
+      [
+        430,
+        245
+      ],
+      [
+        380,
+        270
+      ]
+    ],
+    "keeper": [
+      [
+        510,
+        180
+      ],
+      [
+        510,
+        180
+      ],
+      [
+        510,
+        180
+      ],
+      [
+        510,
+        180
+      ],
+      [
+        510,
+        180
+      ],
+      [
+        510,
+        180
+      ]
+    ],
+    "options": [
+      "الحارس يتصدى للكرة بقدمه وهو جالس",
+      "يمسك الكرة بيديه",
+      "الكرة تمر من بين قدميه"
+    ],
+    "answer": "الحارس يتصدى للكرة بقدمه وهو جالس."
+  },
+  {
+    "id": "next-600-anim-06",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "postGoal",
+    "ball": [
+      [
+        290,
+        180
+      ],
+      [
+        310,
+        180
+      ],
+      [
+        330,
+        180
+      ],
+      [
+        575,
+        119
+      ],
+      [
+        545,
+        158
+      ],
+      [
+        609,
+        180
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        230
+      ],
+      [
+        530,
+        230
+      ],
+      [
+        530,
+        230
+      ],
+      [
+        530,
+        230
+      ],
+      [
+        530,
+        230
+      ],
+      [
+        530,
+        230
+      ]
+    ],
+    "options": [
+      "الكرة تدخل المرمى بعدما ترتد من القائم",
+      "تخرج إلى ركنية",
+      "يمسكها الحارس"
+    ],
+    "answer": "الكرة تدخل المرمى بعدما ترتد من القائم."
+  },
+  {
+    "id": "next-600-anim-07",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "forgot",
+    "ball": [
+      [
+        300,
+        180
+      ],
+      [
+        300,
+        180
+      ],
+      [
+        300,
+        180
+      ],
+      [
+        300,
+        180
+      ],
+      [
+        300,
+        180
+      ],
+      [
+        300,
+        180
+      ]
+    ],
+    "keeper": null,
+    "options": [
+      "اللاعب يركض ويترك الكرة مكانها",
+      "يراوغ الحارس ويسجل",
+      "يسدد الكرة فوق المرمى"
+    ],
+    "answer": "اللاعب يركض ويترك الكرة مكانها."
+  },
+  {
+    "id": "next-600-anim-08",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "keeperRun",
+    "ball": [
+      [
+        290,
+        180
+      ],
+      [
+        310,
+        180
+      ],
+      [
+        330,
+        180
+      ],
+      [
+        450,
+        220
+      ],
+      [
+        560,
+        215
+      ],
+      [
+        610,
+        210
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        420,
+        140
+      ],
+      [
+        380,
+        135
+      ],
+      [
+        380,
+        135
+      ]
+    ],
+    "options": [
+      "الحارس يخرج من مرماه والكرة تمر خلفه",
+      "الحارس يمسك الكرة",
+      "المهاجم يرسل الكرة إلى التماس"
+    ],
+    "answer": "الحارس يخرج من مرماه والكرة تمر خلفه."
+  },
+  {
+    "id": "next-600-anim-09",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "ref",
+    "ball": [
+      [
+        275,
+        180
+      ],
+      [
+        295,
+        180
+      ],
+      [
+        315,
+        180
+      ],
+      [
+        415,
+        180
+      ],
+      [
+        350,
+        180
+      ],
+      [
+        305,
+        180
+      ]
+    ],
+    "keeper": null,
+    "options": [
+      "الكرة تضرب الحكم وترجع للمهاجم",
+      "الحكم يتفادى الكرة",
+      "الكرة تدخل المرمى"
+    ],
+    "answer": "الكرة تضرب الحكم وترجع للمهاجم."
+  },
+  {
+    "id": "next-600-anim-10",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "steal",
+    "ball": [
+      [
+        300,
+        180
+      ],
+      [
+        320,
+        180
+      ],
+      [
+        340,
+        180
+      ],
+      [
+        420,
+        150
+      ],
+      [
+        490,
+        150
+      ],
+      [
+        610,
+        155
+      ]
+    ],
+    "keeper": null,
+    "options": [
+      "زميل اللاعب يخطف الكرة منه أمام المرمى",
+      "الحارس يتصدى",
+      "اللاعب يسجل بنفسه"
+    ],
+    "answer": "زميل اللاعب يخطف الكرة منه أمام المرمى."
+  },
+  {
+    "id": "next-600-anim-11",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "wide",
+    "ball": [
+      [
+        355,
+        180
+      ],
+      [
+        355,
+        180
+      ],
+      [
+        355,
+        180
+      ],
+      [
+        450,
+        75
+      ],
+      [
+        540,
+        20
+      ],
+      [
+        630,
+        -10
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ]
+    ],
+    "options": [
+      "اللاعب يسدد ركلة الجزاء بعيدًا عن المرمى",
+      "يسجل في الزاوية",
+      "الحارس يصد الكرة"
+    ],
+    "answer": "اللاعب يسدد ركلة الجزاء بعيدًا عن المرمى."
+  },
+  {
+    "id": "next-600-anim-12",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "slow",
+    "ball": [
+      [
+        300,
+        180
+      ],
+      [
+        320,
+        180
+      ],
+      [
+        340,
+        180
+      ],
+      [
+        475,
+        180
+      ],
+      [
+        559,
+        180
+      ],
+      [
+        565,
+        180
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ]
+    ],
+    "options": [
+      "الكرة تتوقف قبل خط المرمى",
+      "الكرة تعبر خط المرمى",
+      "الحارس يبعد الكرة بيده"
+    ],
+    "answer": "الكرة تتوقف قبل خط المرمى."
+  },
+  {
+    "id": "next-600-anim-13",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "collision",
+    "ball": [
+      [
+        350,
+        180
+      ],
+      [
+        350,
+        180
+      ],
+      [
+        350,
+        180
+      ],
+      [
+        350,
+        180
+      ],
+      [
+        350,
+        180
+      ],
+      [
+        350,
+        180
+      ]
+    ],
+    "keeper": null,
+    "options": [
+      "يتصادم لاعبان من نفس الفريق وتبقى الكرة مكانها",
+      "يمرران الكرة بينهما",
+      "يسجل أحدهما هدفًا"
+    ],
+    "answer": "يتصادم لاعبان من نفس الفريق وتبقى الكرة مكانها."
+  },
+  {
+    "id": "next-600-anim-14",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "wrongDive",
+    "ball": [
+      [
+        355,
+        180
+      ],
+      [
+        355,
+        180
+      ],
+      [
+        355,
+        180
+      ],
+      [
+        450,
+        148
+      ],
+      [
+        560,
+        145
+      ],
+      [
+        610,
+        145
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        540,
+        240
+      ],
+      [
+        550,
+        245
+      ],
+      [
+        550,
+        245
+      ]
+    ],
+    "options": [
+      "الحارس يقفز يمينًا والكرة تدخل يسارًا",
+      "الحارس يمسك الكرة",
+      "الكرة تخرج بعيدًا"
+    ],
+    "answer": "الحارس يقفز يمينًا والكرة تدخل يسارًا."
+  },
+  {
+    "id": "next-600-anim-15",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "clearance",
+    "ball": [
+      [
+        300,
+        180
+      ],
+      [
+        320,
+        180
+      ],
+      [
+        340,
+        180
+      ],
+      [
+        500,
+        180
+      ],
+      [
+        565,
+        180
+      ],
+      [
+        390,
+        245
+      ]
+    ],
+    "keeper": [
+      [
+        510,
+        235
+      ],
+      [
+        510,
+        235
+      ],
+      [
+        510,
+        235
+      ],
+      [
+        510,
+        235
+      ],
+      [
+        510,
+        235
+      ],
+      [
+        510,
+        235
+      ]
+    ],
+    "options": [
+      "المدافع يبعد الكرة من خط المرمى في آخر لحظة",
+      "تدخل الكرة المرمى",
+      "تخرج من تلقاء نفسها"
+    ],
+    "answer": "المدافع يبعد الكرة من خط المرمى في آخر لحظة."
+  },
+  {
+    "id": "next-600-anim-16",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "celebrate",
+    "ball": [
+      [
+        300,
+        180
+      ],
+      [
+        320,
+        180
+      ],
+      [
+        340,
+        180
+      ],
+      [
+        490,
+        130
+      ],
+      [
+        575,
+        118
+      ],
+      [
+        510,
+        25
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ],
+      [
+        530,
+        235
+      ]
+    ],
+    "options": [
+      "اللاعب يحتفل قبل الهدف والكرة تضرب القائم وتخرج",
+      "يسجل هدفًا",
+      "الحارس يمسك الكرة"
+    ],
+    "answer": "اللاعب يحتفل قبل الهدف والكرة تضرب القائم وتخرج."
+  },
+  {
+    "id": "next-600-anim-17",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "panenka",
+    "ball": [
+      [
+        355,
+        180
+      ],
+      [
+        355,
+        180
+      ],
+      [
+        355,
+        180
+      ],
+      [
+        440,
+        180
+      ],
+      [
+        510,
+        180
+      ],
+      [
+        530,
+        180
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ]
+    ],
+    "options": [
+      "اللاعب ينفذ بانينكا والحارس يبقى في مكانه ويمسك الكرة",
+      "الحارس يقفز وتدخل الكرة",
+      "الكرة تخرج إلى التماس"
+    ],
+    "answer": "اللاعب ينفذ بانينكا والحارس يبقى في مكانه ويمسك الكرة."
+  },
+  {
+    "id": "next-600-anim-18",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "backpass",
+    "ball": [
+      [
+        280,
+        180
+      ],
+      [
+        260,
+        180
+      ],
+      [
+        240,
+        180
+      ],
+      [
+        150,
+        180
+      ],
+      [
+        60,
+        180
+      ],
+      [
+        20,
+        180
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ]
+    ],
+    "options": [
+      "اللاعب يمرر الكرة للخلف فتدخل مرماه",
+      "زميله يستلم الكرة",
+      "الكرة تخرج إلى التماس"
+    ],
+    "answer": "اللاعب يمرر الكرة للخلف فتدخل مرماه."
+  },
+  {
+    "id": "next-600-anim-19",
+    "question": "وش يصير بعدها؟",
+    "video": "local-animation",
+    "animation": true,
+    "mode": "dribble",
+    "ball": [
+      [
+        360,
+        180
+      ],
+      [
+        390,
+        180
+      ],
+      [
+        420,
+        180
+      ],
+      [
+        460,
+        155
+      ],
+      [
+        490,
+        155
+      ],
+      [
+        490,
+        155
+      ]
+    ],
+    "keeper": [
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        490,
+        155
+      ],
+      [
+        490,
+        155
+      ],
+      [
+        490,
+        155
+      ]
+    ],
+    "options": [
+      "اللاعب يحاول المراوغة فيخطف الحارس الكرة",
+      "اللاعب يسجل بعد المراوغة",
       "الكرة تخرج إلى ركنية"
     ],
-    "answer": "الحارس يتسبب بهدف في مرماه."
+    "answer": "اللاعب يحاول المراوغة فيخطف الحارس الكرة."
   },
   {
-    "id": "next-600-02",
+    "id": "next-600-anim-20",
     "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=20s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 20,
-    "stop": 21,
-    "end": 25,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=20s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تتضرر العارضة أو القائم من التسديدة",
-      "تدخل الكرة الشباك دون أن تلمس القائم",
-      "يتصدى الحارس للكرة بقدمه"
+    "video": "local-animation",
+    "animation": true,
+    "mode": "nutmeg",
+    "ball": [
+      [
+        300,
+        180
+      ],
+      [
+        320,
+        180
+      ],
+      [
+        340,
+        180
+      ],
+      [
+        470,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        610,
+        180
+      ]
     ],
-    "answer": "تتضرر العارضة أو القائم من التسديدة."
-  },
-  {
-    "id": "next-600-03",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=32s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 32,
-    "stop": 34,
-    "end": 38,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=32s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "الحارس يتعرض لموقف طريف مع القائم",
-      "الحارس يلتقط الكرة بسهولة",
-      "الحارس يمرر الكرة لزميله"
+    "keeper": [
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ],
+      [
+        530,
+        180
+      ]
     ],
-    "answer": "الحارس يتعرض لموقف طريف مع القائم."
-  },
-  {
-    "id": "next-600-04",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=85s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 85,
-    "stop": 86,
-    "end": 90,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=85s",
-    "credit": "Sim Mot – YouTube",
     "options": [
-      "تنتهي خطة الركلة الحرة بالفشل",
-      "تنجح الخطة ويسجل الفريق",
-      "يحتسب الحكم ركلة جزاء"
+      "الكرة تدخل المرمى بين قدمي الحارس",
+      "الحارس يصدها بقدمه",
+      "الكرة تضرب القائم"
     ],
-    "answer": "تنتهي خطة الركلة الحرة بالفشل."
-  },
-  {
-    "id": "next-600-05",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=127s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 127,
-    "stop": 129,
-    "end": 135,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=127s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "بالمر يضيع فرصة أمام المرمى المفتوح",
-      "بالمر يسجل في المرمى المفتوح",
-      "بالمر يمرر الكرة لزميله"
-    ],
-    "answer": "بالمر يضيع فرصة أمام المرمى المفتوح."
-  },
-  {
-    "id": "next-600-06",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=167s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 167,
-    "stop": 169,
-    "end": 173,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=167s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تفشل محاولة المراوغة بحركات القدم",
-      "يتجاوز اللاعب خصمه بنجاح",
-      "يسجل اللاعب من بعيد"
-    ],
-    "answer": "تفشل محاولة المراوغة بحركات القدم."
-  },
-  {
-    "id": "next-600-07",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=219s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 219,
-    "stop": 221,
-    "end": 226,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=219s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تفشل ركلة الجزاء بطريقة طريفة",
-      "يسجل اللاعب من ركلة الجزاء",
-      "يعيد الحكم تنفيذ الركلة"
-    ],
-    "answer": "تفشل ركلة الجزاء بطريقة طريفة."
-  },
-  {
-    "id": "next-600-08",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=262s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 262,
-    "stop": 264,
-    "end": 269,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=262s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تفشل محاولة تنفيذ رمية التماس",
-      "تصل الرمية إلى زميله بنجاح",
-      "يسجل الفريق مباشرة بعد الرمية"
-    ],
-    "answer": "تفشل محاولة تنفيذ رمية التماس."
-  },
-  {
-    "id": "next-600-09",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=285s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 285,
-    "stop": 287,
-    "end": 291,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=285s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "يضيع اللاعب فرصة أمام مرمى مفتوح",
-      "يسجل اللاعب بسهولة",
-      "يمرر الكرة إلى زميله"
-    ],
-    "answer": "يضيع اللاعب فرصة أمام مرمى مفتوح."
-  },
-  {
-    "id": "next-600-10",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=297s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 297,
-    "stop": 300,
-    "end": 312,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=297s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "يفشل ميسي في تنفيذ الركنية",
-      "يسجل ميسي من الركنية مباشرة",
-      "تصل الركنية إلى زميله بنجاح"
-    ],
-    "answer": "يفشل ميسي في تنفيذ الركنية."
-  },
-  {
-    "id": "next-600-11",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=922s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 922,
-    "stop": 925,
-    "end": 936,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=922s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "يخطئ الحارس لكن المهاجم يضيع المرمى المفتوح",
-      "يخطئ الحارس ويسجل المهاجم",
-      "يتراجع الحارس ويمنع التسديدة"
-    ],
-    "answer": "يخطئ الحارس لكن المهاجم يضيع المرمى المفتوح."
-  },
-  {
-    "id": "next-600-12",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=1088s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 1088,
-    "stop": 1091,
-    "end": 1104,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=1088s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تفشل محاولة رفع الكرة فوق الخصم",
-      "تنجح المهارة ويتجاوز اللاعب خصمه",
-      "يسجل اللاعب بعد المهارة"
-    ],
-    "answer": "تفشل محاولة رفع الكرة فوق الخصم."
-  },
-  {
-    "id": "next-600-13",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=1235s",
-    "youtube": "aVoJSMW3k7k",
-    "start": 1235,
-    "stop": 1238,
-    "end": 1248,
-    "source": "https://www.youtube.com/watch?v=aVoJSMW3k7k&t=1235s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تفشل محاولة تنفيذ ركلة جزاء بانينكا",
-      "تنجح البانينكا في منتصف المرمى",
-      "يتراجع اللاعب ويمرر الكرة"
-    ],
-    "answer": "تفشل محاولة تنفيذ ركلة جزاء بانينكا."
-  },
-  {
-    "id": "next-600-14",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=7s",
-    "youtube": "CAfm-TvhPAA",
-    "start": 7,
-    "stop": 9,
-    "end": 14,
-    "source": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=7s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "يضيع اللاعب فرصة أمام المرمى المفتوح",
-      "يسجل اللاعب هدفًا",
-      "يتصدى الحارس للكرة"
-    ],
-    "answer": "يضيع اللاعب فرصة أمام المرمى المفتوح."
-  },
-  {
-    "id": "next-600-15",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=40s",
-    "youtube": "CAfm-TvhPAA",
-    "start": 40,
-    "stop": 43,
-    "end": 52,
-    "source": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=40s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "ينتهي الاحتفال بالهدف بموقف طريف غير ناجح",
-      "يحتفل اللاعب دون مشكلة",
-      "يعود اللاعب مباشرة إلى منتصف الملعب"
-    ],
-    "answer": "ينتهي الاحتفال بالهدف بموقف طريف غير ناجح."
-  },
-  {
-    "id": "next-600-16",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=226s",
-    "youtube": "CAfm-TvhPAA",
-    "start": 226,
-    "stop": 227,
-    "end": 231,
-    "source": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=226s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تفشل ركلة الجزاء",
-      "يسجل اللاعب من ركلة الجزاء",
-      "تُعاد الركلة"
-    ],
-    "answer": "تفشل ركلة الجزاء."
-  },
-  {
-    "id": "next-600-17",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=259s",
-    "youtube": "CAfm-TvhPAA",
-    "start": 259,
-    "stop": 261,
-    "end": 265,
-    "source": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=259s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تدخل الكرة مرمى الفريق نفسه",
-      "يسجل الفريق في مرمى الخصم",
-      "تخرج الكرة إلى رمية تماس"
-    ],
-    "answer": "تدخل الكرة مرمى الفريق نفسه."
-  },
-  {
-    "id": "next-600-18",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=460s",
-    "youtube": "CAfm-TvhPAA",
-    "start": 460,
-    "stop": 462,
-    "end": 468,
-    "source": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=460s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "يتصدى الحارس مرتين في لقطة ركلة الجزاء",
-      "يسجل اللاعب من المحاولة الأولى",
-      "تخرج الكرة دون تصدٍ من الحارس"
-    ],
-    "answer": "يتصدى الحارس مرتين في لقطة ركلة الجزاء."
-  },
-  {
-    "id": "next-600-19",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=632s",
-    "youtube": "CAfm-TvhPAA",
-    "start": 632,
-    "stop": 634,
-    "end": 639,
-    "source": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=632s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "تفشل الركنية بطريقة طريفة",
-      "يسجل الفريق بعد الركنية",
-      "تخرج الكرة بعدما يبعدها المدافع برأسه"
-    ],
-    "answer": "تفشل الركنية بطريقة طريفة."
-  },
-  {
-    "id": "next-600-20",
-    "question": "وش يصير بعدها؟",
-    "video": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=810s",
-    "youtube": "CAfm-TvhPAA",
-    "start": 810,
-    "stop": 812,
-    "end": 817,
-    "source": "https://www.youtube.com/watch?v=CAfm-TvhPAA&t=810s",
-    "credit": "Sim Mot – YouTube",
-    "options": [
-      "يفشل احتفال اللاعب بطريقة طريفة",
-      "ينجح احتفال اللاعب كما أراد",
-      "يلغي الحكم الهدف قبل الاحتفال"
-    ],
-    "answer": "يفشل احتفال اللاعب بطريقة طريفة."
+    "answer": "الكرة تدخل المرمى بين قدمي الحارس."
   }
 ]
 }
@@ -10196,7 +10981,7 @@ function loadNextYTApi(){
 function clearNextVideo(){
   if(!nextVideo)return;
   const state=nextVideo;nextVideo=null;
-  if(state.youtube){state.dispose();}else{state.el.pause();state.el.removeAttribute('src');state.el.load();}
+  if(state.animation||state.youtube){state.dispose();}else{state.el.pause();state.el.removeAttribute('src');state.el.load();}
 }
 function renderNextYoutube(q){
   clearNextVideo();
@@ -10266,7 +11051,49 @@ function renderNextYoutube(q){
   const credit=document.createElement('div');credit.textContent='مصدر اللقطة: '+q.credit;credit.style.cssText='font-size:.65em;margin-top:5px';box.appendChild(credit);
   // No link to the full compilation and no YouTube controls or extra-second button.
 }
+
+function renderNextAnimation(q){
+ clearNextVideo();const root=$('modalQuestion');root.textContent='';
+ const title=document.createElement('div');title.textContent=q.question;root.appendChild(title);
+ const stage=document.createElement('canvas');stage.width=640;stage.height=360;stage.className='next-video';stage.style.cssText='display:block;width:100%;max-width:640px;height:auto;aspect-ratio:16/9;margin:8px auto;border-radius:12px;background:#14573a';stage.setAttribute('aria-label','لقطة كروية متحركة');root.appendChild(stage);
+ const status=document.createElement('div');status.className='next-status';status.textContent='لقطة كروية متحركة • اضغط تشغيل';root.appendChild(status);
+ const tools=document.createElement('div');tools.className='next-tools';root.appendChild(tools);
+ const opts=document.createElement('div');opts.className='next-options';opts.hidden=true;root.appendChild(opts);
+ shuffleArray(q.options.slice()).forEach((o,i)=>{const el=document.createElement('div');el.textContent=['أ. ','ب. ','ج. '][i]+o;opts.appendChild(el);});
+ const ctx=stage.getContext('2d'),times=[0,1.2,2.4,3.2,4.2,5.4];let raf=0,t=0;
+ const state={animation:true,el:stage,opts,status,revealed:false,dispose:()=>cancelAnimationFrame(raf)};nextVideo=state;
+ function pos(path,t){let i=0;while(i<4&&t>times[i+1])i++;let k=Math.max(0,Math.min(1,(t-times[i])/(times[i+1]-times[i])));return [path[i][0]+(path[i+1][0]-path[i][0])*k,path[i][1]+(path[i+1][1]-path[i][1])*k];}
+ function line(x,y,X,Y,col='#e5f4df',w=2){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke();}
+ function circle(x,y,r,col,stroke){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+ function person(x,y,col,t,pose='run',number=''){ctx.save();ctx.translate(x,y);ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(4,8,17,8,0,0,7);ctx.fill();let step=Math.sin(t*12)*5;if(pose==='fall'){ctx.rotate(-1.45);step=0;}if(pose==='sit')step=0;
+ line(-4,8,-9+step,19,'#13263a',5);line(4,8,9-step,19,'#13263a',5);line(-10,-3,-16,pose==='celebrate'?-17:4,col,5);line(10,-3,16,pose==='celebrate'?-17:4,col,5);ctx.fillStyle=col;ctx.fillRect(-10,-10,20,23);circle(0,-17,7,'#e3ac7c','#4c3526');if(number){ctx.fillStyle='#fff';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText(number,0,5);}ctx.restore();}
+ function goal(x,dir){ctx.strokeStyle='#e8f0ef';ctx.lineWidth=3;ctx.strokeRect(dir===1?x:x-34,120,34,120);for(let j=0;j<=120;j+=12)line(x,120+j,x+dir*34,120+j,'#c5e1db88',1);for(let j=0;j<=34;j+=8)line(x+dir*j,120,x+dir*j,240,'#c5e1db88',1);circle(x,120,4,'#fff');circle(x,240,4,'#fff');}
+ function draw(t){ctx.fillStyle='#113a39';ctx.fillRect(0,0,640,360);for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#2b8b52':'#24804a';ctx.fillRect(20+i*56,25,56,310);}ctx.strokeStyle='#e1f0d9';ctx.lineWidth=2;ctx.strokeRect(20,25,555,310);line(298,25,298,335);ctx.beginPath();ctx.arc(298,180,49,0,7);ctx.stroke();ctx.strokeRect(20,90,100,180);ctx.strokeRect(475,90,100,180);ctx.strokeRect(20,140,35,80);ctx.strokeRect(540,140,35,80);circle(510,180,2,'white');goal(575,1);goal(20,-1);
+ const b=pos(q.ball,t),k=pos(q.keeper||[[530,180],[530,180],[530,180],[530,180],[530,180],[530,180]],t);let a=pos(q.ball,Math.min(t,2.4));a=[a[0]-23,a[1]+5];let z=Math.max(0,Math.min(1,(t-2.4)/2));let pose='run';
+ if(q.mode==='forgot'){a=[277+210*z,185];}else if(q.mode==='dribble'){a=[b[0]-22,b[1]+5];}else if(q.mode==='fall'&&t>2.65){pose='fall';}else if(q.mode==='celebrate'&&t>2.65){pose='celebrate';a[0]+=60*z;}
+ else if(q.mode==='keeperOwn'){a=[375,235];}else if(q.mode==='backpass'){a=[pos(q.ball,Math.min(t,2.4))[0]+20,185];}else if(q.mode==='collision'){a=[260+75*z,180];}
+ if(q.mode==='ref')person(415,180,'#e5ba39',0,'run','');else person(420,75,'#e5edf4',t*.2,'run','4');
+ if(q.mode==='teammate')person(410,180,'#d84242',t,'run','8');
+ if(q.mode==='steal')person(400+140*z,150,'#d84242',t,'run','8');
+ if(q.mode==='collision')person(440-100*z,180,'#d84242',t,z>.7?'fall':'run','8');
+ if(q.mode==='clearance')person(550+10*z,230-50*z,'#dae8f1',t,'run','4');
+ person(k[0],k[1],'#e9c32d',t*.6,q.mode==='sitSave'?'sit':q.mode==='wrongDive'&&z>.2?'fall':'run','1');
+ person(a[0],a[1],'#d84242',t,pose,'9');
+ let lift=q.mode==='panenka'&&t>2.4?Math.sin(Math.PI*Math.min(1,(t-2.4)/1.8))*30:0;
+ if(q.mode==='nutmeg'&&t>3.8&&t<4.6){/* ball in front of keeper at the moment it passes */}
+ circle(b[0]+2,b[1]+5,7,'#0005');circle(b[0],b[1]-lift,8,'#fff','#192d27');circle(b[0],b[1]-lift,3,'#23332b');
+ ctx.fillStyle='#172c33';ctx.fillRect(26,31,81,22);ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='left';ctx.fillText('REPLAY',36,46);
+ ctx.fillStyle='#ffffff40';ctx.fillRect(20,346,600,4);ctx.fillStyle='#f1ca6b';ctx.fillRect(20,346,600*t/5.4,4);
+ }
+ function run(from,to){cancelAnimationFrame(raf);t=from;draw(t);const st=performance.now();function tick(now){if(nextVideo!==state)return;t=Math.min(to,from+(now-st)/1000);draw(t);if(t<to){raf=requestAnimationFrame(tick);}else{opts.hidden=false;status.textContent=state.revealed?'انتهت لقطة الإجابة':'توقف المقطع — اختاروا الإجابة';}}raf=requestAnimationFrame(tick);}
+ function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;tools.appendChild(b);}
+ btn('تشغيل / إعادة اللقطة',()=>{if(!state.revealed)opts.hidden=true;status.textContent='شاهد اللقطة';run(0,state.revealed?5.4:2.4);});
+ state.reveal=()=>{status.textContent='تكملة المقطع — الإجابة';run(2.4,5.4);};
+ $('answerBox').textContent=q.answer;draw(0);
+}
+
 function renderNextVideo(q){
+  if(q.animation){renderNextAnimation(q);return;}
   if(q.youtube){renderNextYoutube(q);return;}
   clearNextVideo();
   const root=$("modalQuestion");root.textContent="";
@@ -10362,7 +11189,7 @@ function toggleAnswer() {
   if(nextVideo){
     const state=nextVideo;$("answerBox").classList.remove("hidden");
     state.revealed=true;state.opts.hidden=false;state.status.textContent='تكملة المقطع — الإجابة';
-    if(state.youtube){state.reveal();return;}state.el.play().catch(()=>{state.status.textContent='تعذر تشغيل التكملة';});return;
+    if(state.animation||state.youtube){state.reveal();return;}state.el.play().catch(()=>{state.status.textContent='تعذر تشغيل التكملة';});return;
   }
   $("answerBox").classList.toggle("hidden");
   if (current && typeof current.lieWrongIndex === "number") {
