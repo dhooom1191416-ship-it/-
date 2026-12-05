@@ -720,6 +720,7 @@ body{background:radial-gradient(ellipse at top,#fbefda,#e5cba5);color:var(--ink)
 @media(prefers-reduced-motion:no-preference){.najdi-result-panel{animation:najdi-arrive .35s ease-out}@keyframes najdi-arrive{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}}
 
 </style>
+<style>#modalQuestion{overflow-wrap:anywhere}.next-tools{flex-wrap:wrap;justify-content:center}.next-tools button{min-width:0}.memory-modal .memory-prompt{max-width:100%;overflow-wrap:anywhere}.next-modal .next-status{min-height:1.3em}</style>
 </head>
 <body>
 <header id="siteHeader" class="site-header">
@@ -9771,6 +9772,13 @@ const questionBanks = {
 }
 };
 
+
+// V64: optional offline category and enhanced memory questions.
+games.push({name:"ثلاث تلميحات",img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjI1IiBmaWxsPSIjZTlkZmNkIi8+PHBhdGggZD0iTTcwIDgwaDI2MHYxNDVINzB6IiBmaWxsPSIjMjE0OTQ3IiBzdHJva2U9IiNhOTc5NDEiIHN0cm9rZS13aWR0aD0iNiIvPjxnIGZpbGw9IiNlYmM2ODAiPjxjaXJjbGUgY3g9IjExNSIgY3k9IjExMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSIxMTUiIGN5PSIxNTAiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTE1IiBjeT0iMTkwIiByPSIxMCIvPjwvZz48ZyBzdHJva2U9IiNmOGVkZGIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTQwIDExMGgxMTBNMTQwIDE1MGgxMTBNMTQwIDE5MGgxMTAiLz48L2c+PHRleHQgeD0iMjkxIiB5PSIxNzMiIGZvbnQtc2l6ZT0iNjYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZWJjNjgwIj4/PC90ZXh0Pjwvc3ZnPg==",stock:10,weekly:true,clueQuiz:true});
+questionBanks["ثلاث تلميحات"]={"200": [["خمن الشيء من ثلاث تلميحات:\nحيوان • خرطوم • أنياب", "الفيل"], ["خمن الشيء من ثلاث تلميحات:\nقطرات • سحب • هطول", "المطر"], ["خمن الشيء من ثلاث تلميحات:\nركلات • شباك • حارس", "كرة القدم"], ["خمن الشيء من ثلاث تلميحات:\nعقارب • أرقام • وقت", "الساعة"], ["خمن الشيء من ثلاث تلميحات:\nمجمد • حليب • مخروط بسكويت", "الآيس كريم"], ["خمن الشيء من ثلاث تلميحات:\nريش • جناح • عش", "الطائر"], ["خمن الشيء من ثلاث تلميحات:\nرمل • بحر • أمواج", "الشاطئ"], ["خمن الشيء من ثلاث تلميحات:\nعدسات • إطار • نظر", "النظارة"], ["خمن الشيء من ثلاث تلميحات:\nمفاتيح • شاشة • فأرة", "الحاسوب"], ["خمن الشيء من ثلاث تلميحات:\nقلم • صفحات • غلاف", "الدفتر"], ["خمن الشيء من ثلاث تلميحات:\nصوف • حوافر • قطيع", "الخروف"], ["خمن الشيء من ثلاث تلميحات:\nثماني أرجل • خيوط • يصنع شبكة", "العنكبوت"], ["خمن الشيء من ثلاث تلميحات:\nخبز • جبن • صلصة طماطم", "البيتزا"], ["خمن الشيء من ثلاث تلميحات:\nحطب • لهب • دخان", "النار"], ["خمن الشيء من ثلاث تلميحات:\nنجم • حرارة • مركز النظام الشمسي", "الشمس"], ["خمن الشيء من ثلاث تلميحات:\nطريق • عجلات • مقود", "السيارة"], ["خمن الشيء من ثلاث تلميحات:\nأصفر • قشرة • فاكهة منحنية", "الموز"], ["خمن الشيء من ثلاث تلميحات:\nعسل • خلية • لسعة", "النحلة"], ["خمن الشيء من ثلاث تلميحات:\nسقف • مقاعد • سائق ينقل الركاب", "الحافلة"], ["خمن الشيء من ثلاث تلميحات:\nأزرار • قنوات • بطاريات", "ريموت التلفزيون"]], "400": [["خمن الشيء من ثلاث تلميحات:\nنهر • أهرامات • القاهرة", "مصر"], ["خمن الشيء من ثلاث تلميحات:\nإبرة بوصلة • قطبان • جذب الحديد", "المغناطيس"], ["خمن الشيء من ثلاث تلميحات:\nقهوة • ضغط • جرعة مركزة", "الإسبريسو"], ["خمن الشيء من ثلاث تلميحات:\nصحراء • سنام • سفينة الصحراء", "الجمل"], ["خمن الشيء من ثلاث تلميحات:\nمعين • ورق • خيط في الهواء", "الطائرة الورقية"], ["خمن الشيء من ثلاث تلميحات:\nأرض • قمر • ظل يحجب الشمس", "كسوف الشمس"], ["خمن الشيء من ثلاث تلميحات:\nزحل • جليد وصخور • تحيط بالكوكب", "حلقات زحل"], ["خمن الشيء من ثلاث تلميحات:\nخياطة • عين • رأس حاد", "الإبرة"], ["خمن الشيء من ثلاث تلميحات:\nصفحات • عناوين URL • روابط تشعبية", "شبكة الويب العالمية"], ["خمن الشيء من ثلاث تلميحات:\nأقدام كاذبة • وحيدة الخلية • تغير شكلها", "الأميبا"], ["خمن الشيء من ثلاث تلميحات:\nأسنان • خشب • قطع", "المنشار"], ["خمن الشيء من ثلاث تلميحات:\nموجات • ساحل • زلزال بحري", "تسونامي"], ["خمن الشيء من ثلاث تلميحات:\nعجلتان • دواسات • سلسلة", "الدراجة الهوائية"], ["خمن الشيء من ثلاث تلميحات:\nطائر لا يطير • سباحة • أنتاركتيكا", "البطريق"], ["خمن الشيء من ثلاث تلميحات:\nمعصم • عقارب أو شاشة • قياس الوقت", "ساعة اليد"], ["خمن الشيء من ثلاث تلميحات:\nضوء الشمس • كلوروفيل • إنتاج السكر", "البناء الضوئي"], ["خمن الشيء من ثلاث تلميحات:\nملح • ماء • إزالة الأملاح", "التحلية"], ["خمن الشيء من ثلاث تلميحات:\nأربعة أوتار • قوس • توضع تحت الذقن", "الكمان"], ["خمن الشيء من ثلاث تلميحات:\nحرارة • زئبق • قياس", "الترمومتر"], ["خمن الشيء من ثلاث تلميحات:\nرئة • أكسجين • حجاب حاجز", "التنفس"]], "600": [["خمن الشيء من ثلاث تلميحات:\nغازات نبيلة • رمز Ne • إضاءة الإعلانات", "النيون"], ["خمن الشيء من ثلاث تلميحات:\nإيطاليا • ميل • برج الجرس", "برج بيزا المائل"], ["خمن الشيء من ثلاث تلميحات:\nخط طول صفر • لندن • مرجع التوقيت", "غرينتش"], ["خمن الشيء من ثلاث تلميحات:\nنيوتن • كتلة • تسارع", "القوة"], ["خمن الشيء من ثلاث تلميحات:\nحمض نووي • حلزون مزدوج • وراثة", "DNA"], ["خمن الشيء من ثلاث تلميحات:\nراتنج متحجر • لون عسلي • حشرات محفوظة", "الكهرمان"], ["خمن الشيء من ثلاث تلميحات:\nيابان • فن • طي الورق", "الأوريغامي"], ["خمن الشيء من ثلاث تلميحات:\nصدع • بؤرة • مقياس ريختر", "الزلزال"], ["خمن الشيء من ثلاث تلميحات:\nطيف • منشور • انكسار", "تحلل الضوء الأبيض"], ["خمن الشيء من ثلاث تلميحات:\nخلايا دم • هيموغلوبين • نقل الأكسجين", "كريات الدم الحمراء"], ["خمن الشيء من ثلاث تلميحات:\nقطب جنوبي • جليد • قارة", "أنتاركتيكا"], ["خمن الشيء من ثلاث تلميحات:\nمحيط هادئ • تشيلي • جزيرة التماثيل", "جزيرة القيامة"], ["خمن الشيء من ثلاث تلميحات:\nنهر دجلة • نهر الفرات • حضارة سومر", "بلاد الرافدين"], ["خمن الشيء من ثلاث تلميحات:\nثلج جاف • صلب إلى غاز • دون المرور بالسائل", "التسامي"], ["خمن الشيء من ثلاث تلميحات:\nرومانية • حلبة • روما", "الكولوسيوم"], ["خمن الشيء من ثلاث تلميحات:\nعنصر • رمز W • فتيل المصباح التقليدي", "التنغستن"], ["خمن الشيء من ثلاث تلميحات:\nطبلة • سندان • ركاب", "الأذن الوسطى"], ["خمن الشيء من ثلاث تلميحات:\nإسبانيا • غرناطة • قصر أندلسي", "قصر الحمراء"], ["خمن الشيء من ثلاث تلميحات:\nمحيط • أعمق خندق • غرب الهادئ", "خندق ماريانا"], ["خمن الشيء من ثلاث تلميحات:\nمغناطيس • ملف • تحويل الحركة إلى كهرباء", "المولد الكهربائي"]]};
+const memoryHardDetails=[["وش كان لون الزهور في المزهرية الكبيرة؟", "أبيض"], ["وين كان الكاشير بالنسبة للثلاجات في الصورة؟", "في المقدمة يسار الصورة"], ["وش لون الكرسي الجلدي بجانب الطاولة؟", "بني"], ["وش شكل المرآة فوق الخزانة؟", "دائرية"], ["وش كان معلقًا متقاطعًا على يمين النافذة؟", "سيفان"], ["وش كان على الطاولة بجانب الكتب؟ اذكر شيئًا غير الريموت.", "مزهرية زهور أو شمعة"], ["وين كانت آلة القهوة بالنسبة للنافذة؟", "يسار النافذة"], ["كم حلقة مضيئة زرقاء ظاهرة على صندوق الكمبيوتر؟", "ثلاث حلقات"], ["وش كان في مقدمة طاولة المجلس بجانب صحن التمر؟", "نظارة سوداء"], ["كم لوحة معلقة فوق الكنبة؟", "أربع لوحات"], ["وش نوع الفاكهة في الوعاء وسط الجزيرة؟", "تفاح أحمر"], ["وش كان على رف المكتبة الأيسر وشكله كروي؟", "كرة أرضية"], ["وش لون الدفتر الذي كان عليه القلم؟", "أزرق غامق"], ["وين كانت اللوحة الصغيرة بالنسبة للنافذة؟", "يسار النافذة"], ["وش لون صندوق المناديل على الطاولة؟", "بني خشبي"], ["كم عبوة بيضاء على الرف الأوسط يسار المناشف؟", "ثلاث عبوات"], ["وش لون الوسادة الصغيرة في وسط السرير؟", "أزرق داكن"], ["كم لوحة كانت معلقة على الجدار الخلفي قبل التغيير؟", "ثلاث لوحات"], ["وين كانت النافذة بالنسبة للغسالتين؟", "على اليمين"], ["وش كان بجانب الدفتر على الكاونتر؟", "نبتة صغيرة في أصيص"]];
+questionBanks["قوة الذاكرة"]["600"].forEach((q,i)=>{q.id="memory-hard-600-"+(i+1);q.seconds=9;q.hard=true;q.detail=memoryHardDetails[i][0];q.answer=q.answer+" | "+memoryHardDetails[i][1];});
+
 let assignedQuestions = {};
 
 function shuffleArray(arr) {
@@ -9987,7 +9995,7 @@ function renderPicker() {
     btn.innerHTML = `
       <span class="check">✓</span>
       <span class="info">i</span>
-      <div class="ribbon">${g.nextQuiz ? "200 و400 و600 جاهزة · 60 مقطع" : g.riyadhQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
+      <div class="ribbon">${g.clueQuiz ? "60 سؤال · بدون إنترنت" : g.nextQuiz ? "60 مقطع · تشغيل تجريبي" : g.riyadhQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.careerQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.lieQuiz ? "200 و400 و600 جاهزة · 60 سؤال" : g.memoryQuiz ? "200 و400 و600 جاهزة" : g.priceQuiz ? "200 و400 و600 جاهزة" : "باقي " + g.stock + " لعبة"}</div>
       <div class="visual"><img src="${g.img}" alt="${g.name}"></div>
       <div class="game-name">${g.name}</div>
     `;
@@ -10168,9 +10176,18 @@ function renderMemoryQuestion(q) {
         memoryStageTimeout=setTimeout(function(){
           if(token !== memoryToken || !current) return;
           img.src=memoryImageURL(q.after); img.style.visibility="visible";
-          msg.textContent=q.question; countdown.textContent="جاوب الآن";
-          memoryViewing=false; setMemoryActionsLocked(false); startGameTimer();
-        },650);
+          if(q.hard){
+            msg.textContent="لاحظ التغيير واحفظ التفاصيل";countdown.textContent="5 ثوانٍ";
+            const secondDeadline=Date.now()+5000;
+            memoryStageInterval=setInterval(function(){
+              if(token!==memoryToken)return;
+              const left=Math.max(0,Math.ceil((secondDeadline-Date.now())/1000));countdown.textContent=left+" ثوانٍ";
+              if(left===0){clearInterval(memoryStageInterval);memoryStageInterval=null;img.style.visibility="hidden";
+                msg.textContent="وش الشيء اللي اختفى؟ + "+q.detail;countdown.textContent="جاوب من ذاكرتك — مطلوب الجوابان";
+                current.memoryHardImage=img;memoryViewing=false;setMemoryActionsLocked(false);startGameTimer();}
+            },100);
+          }else{msg.textContent=q.question; countdown.textContent="جاوب الآن";memoryViewing=false;setMemoryActionsLocked(false);startGameTimer();}
+        },q.hard?1500:650);
       }
     }
     memoryStageInterval=setInterval(tick,100);
@@ -10350,27 +10367,49 @@ function renderNextVideo(q){
   clearNextVideo();
   const root=$("modalQuestion");root.textContent="";
   const title=document.createElement('div');title.textContent=q.question;root.appendChild(title);
-  const video=document.createElement('video');video.className='next-video';video.playsInline=true;video.preload='metadata';video.disablePictureInPicture=true;video.setAttribute('webkit-playsinline','');video.src=q.video;root.appendChild(video);
+  const video=document.createElement('video');video.className='next-video';video.playsInline=true;video.muted=true;video.defaultMuted=true;video.preload='metadata';video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.setAttribute('muted','');root.appendChild(video);
   const status=document.createElement('div');status.className='next-status';status.textContent='اضغط تشغيل المقطع';root.appendChild(status);
   const tools=document.createElement('div');tools.className='next-tools';root.appendChild(tools);
-  const play=document.createElement('button');play.type='button';play.textContent='تشغيل / إعادة الجزء';tools.appendChild(play);
-  const pause=document.createElement('button');pause.type='button';pause.textContent='إيقاف الآن';tools.appendChild(pause);
-  const extend=document.createElement('button');extend.type='button';extend.textContent='ثانية إضافية';tools.appendChild(extend);
+  function addButton(label){const btn=document.createElement('button');btn.type='button';btn.textContent=label;tools.appendChild(btn);return btn;}
+  const play=addButton('تشغيل / إعادة الجزء'), pause=addButton('إيقاف الآن'), compat=addButton('جرّب نسخة أخف'), substitute=addButton('بدّل السؤال إلى ثلاث تلميحات');
   const opts=document.createElement('div');opts.className='next-options';root.appendChild(opts);opts.hidden=true;
   shuffleArray(q.options.slice()).forEach((o,i)=>{const el=document.createElement('div');el.textContent=['أ. ','ب. ','ج. '][i]+o;opts.appendChild(el);});
-  const state={el:video,stop:q.stop,revealed:false,opts,status};nextVideo=state;
-  function stop(){video.pause();opts.hidden=false;status.textContent='توقف المقطع — اختاروا الإجابة';}
-  function start(){video.play().catch(()=>{status.textContent='تعذر التشغيل. جرّب مرة أخرى أو تحقق من دعم الفيديو والاتصال.';});}
-  video.addEventListener('timeupdate',()=>{if(!state.revealed && video.currentTime>=state.stop){stop();}});
-  video.addEventListener('ended',()=>{opts.hidden=false;status.textContent='انتهى المقطع';});
-  video.addEventListener('error',()=>{status.textContent='تعذر تحميل الفيديو من المصدر. يمكن تخطي السؤال.';});
-  play.onclick=()=>{if(!state.revealed){opts.hidden=true;video.currentTime=0;status.textContent='شاهد المقطع';}else{video.currentTime=0;}start();};
-  pause.onclick=()=>{if(!state.revealed){state.stop=video.currentTime;stop();}else video.pause();};
-  extend.onclick=()=>{if(state.revealed)return;state.stop=Math.min(state.stop+1,Math.max(0,(video.duration||60)-0.25));status.textContent='شاهد المقطع';start();};
+  const state={el:video,stop:Number(q.stop),revealed:false,opts,status,playing:false,loaded:false,source:q.video,compatTried:false};nextVideo=state;
+  function valid(){return nextVideo===state;}
+  function stop(){if(!valid())return;video.pause();opts.hidden=false;status.textContent='توقف المقطع — اختاروا الإجابة';startGameTimer();}
+  function attempt(){if(!valid())return;try{const p=video.play();if(p&&p.catch)p.catch(function(){if(valid())status.textContent='تعذر التشغيل؛ جرّب نسخة أخف أو بدّل السؤال.';});}catch(e){status.textContent='تعذر التشغيل؛ بدّل السؤال.';}}
+  function choose(src){if(!valid())return;state.source=src;video.src=src;try{video.load();}catch(e){};}
+  function reset(){if(!state.revealed){opts.hidden=true;state.stop=Number(q.stop);stopGameTimer();gameTimerSeconds=0;paintGameTimer();}try{if(video.readyState>0)video.currentTime=0;}catch(e){};status.textContent='جاري تشغيل المقطع…';attempt();}
+  video.addEventListener('playing',()=>{if(valid())status.textContent=state.revealed?'تكملة المقطع — الإجابة':'شاهد المقطع';});
+  video.addEventListener('timeupdate',()=>{if(valid()&&!state.revealed && video.currentTime>=state.stop){stop();}});
+  video.addEventListener('ended',()=>{if(valid()){opts.hidden=false;status.textContent='انتهى المقطع';if(!state.revealed)startGameTimer();}});
+  video.addEventListener('error',()=>{if(valid())status.textContent='تعذر تحميل الفيديو أو أن صيغته غير مدعومة. جرّب نسخة أخف أو بدّل السؤال.';});
+  play.onclick=reset;
+  pause.onclick=()=>{if(!state.revealed && video.currentTime>0){state.stop=video.currentTime;stop();}else video.pause();};
+  compat.onclick=()=>{
+    if(!valid()||state.revealed)return;video.pause();status.textContent='جاري البحث عن نسخة متوافقة…';compat.disabled=true;
+    try{
+      const name=decodeURIComponent(q.source.split('/wiki/')[1]);
+      const url='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=videoinfo&viprop=derivatives&titles='+encodeURIComponent(name);
+      fetch(url).then(r=>r.json()).then(data=>{
+        if(!valid())return;const pages=data.query.pages;const item=pages[Object.keys(pages)[0]];const d=(item.videoinfo||[])[0];const derivatives=(d&&d.derivatives||[]).filter(x=>x.src&&/^https:\/\//.test(x.src));
+        const candidates=derivatives.filter(x=>/\.(mov|mp4|webm)(?:$|\?)/i.test(x.src)&&x.src!==q.video);
+        const prefer=candidates.find(x=>/\.(mov|mp4)(?:$|\?)/i.test(x.src)&&video.canPlayType(x.type||'video/mp4')) || candidates.filter(x=>/webm/i.test(x.src)).sort((a,b)=>(a.width||0)-(b.width||0))[0];
+        if(!prefer)throw Error('No derivative');choose(prefer.src);state.compatTried=true;status.textContent='تم اختيار نسخة بديلة — اضغط تشغيل';
+      }).catch(()=>{if(valid()){status.textContent='النسخة البديلة غير متاحة؛ تقدر تبدّل السؤال.';}}).then(()=>{if(valid())compat.disabled=false;});
+    }catch(e){status.textContent='النسخة البديلة غير متاحة؛ تقدر تبدّل السؤال.';compat.disabled=false;}
+  };
+  substitute.onclick=()=>{
+    if(!valid()||state.revealed||!current)return;const bank=questionBanks['ثلاث تلميحات'][String(current.pts)];
+    const unseen=bank.filter(x=>!nextFallbackUsed.includes(x[0]));const pair=shuffleArray(unseen.length?unseen:bank)[0];nextFallbackUsed.push(pair[0]);
+    clearNextVideo();root.textContent=pair[0];root.style.whiteSpace='pre-line';$("answerBox").textContent=pair[1];$("answerBox").classList.add('hidden');$("modalTitle").textContent='ثلاث تلميحات (بديل المقطع) — '+current.pts;startGameTimer();
+  };
+  choose(q.video);
   const box=$("answerBox");box.textContent=q.answer;
   const credit=document.createElement('a');credit.href=q.source;credit.target='_blank';credit.rel='noopener noreferrer';credit.textContent='مصدر المقطع · '+q.credit;credit.style.cssText='display:block;font-size:.65em';box.appendChild(credit);
   const license=document.createElement('a');license.href=q.license;license.target='_blank';license.rel='noopener noreferrer';license.textContent=q.licenseName;license.style.cssText='display:block;font-size:.65em';box.appendChild(license);
 }
+let nextFallbackUsed=[];
 
 function openQuestion(g, gi, qi, pts) {
   clearNextVideo();
@@ -10384,6 +10423,7 @@ function openQuestion(g, gi, qi, pts) {
   if (g.riyadhQuiz) markRiyadhSeen(pts,qData);
   if(g.nextQuiz && qData && !nextSeen.includes(qData.id)){nextSeen.push(qData.id);saveNextSeen();}
   $("modalTitle").textContent = g.name + " — " + pts;
+  $("modalQuestion").style.whiteSpace=g.clueQuiz?"pre-line":"";
 
   const modalCard = $("modal").querySelector(".modal-card");
   $("modal").classList.toggle("memory-active", Boolean(g.memoryQuiz));
@@ -10430,7 +10470,8 @@ function openQuestion(g, gi, qi, pts) {
   }
 
   $("answerBox").classList.add("hidden");
-  if (!g.memoryQuiz) startGameTimer();
+  if (!g.memoryQuiz && !g.nextQuiz) startGameTimer();
+  if(g.nextQuiz){stopGameTimer();gameTimerSeconds=0;paintGameTimer();}
   $("giveOne").textContent = "نقاط لـ " + team1;
   $("giveTwo").textContent = "نقاط لـ " + team2;
   $("modal").classList.remove("hidden");
@@ -10439,11 +10480,12 @@ function openQuestion(g, gi, qi, pts) {
 function toggleAnswer() {
   if (memoryViewing) return;
   if(nextVideo){
-    const state=nextVideo;$("answerBox").classList.remove("hidden");
+    const state=nextVideo;if(!state.animation&&!state.youtube && !state.revealed && state.opts.hidden){state.status.textContent="شغّل المقطع أولاً أو بدّل السؤال.";return;}$("answerBox").classList.remove("hidden");
     state.revealed=true;state.opts.hidden=false;state.status.textContent='تكملة المقطع — الإجابة';
     if(state.animation||state.youtube){state.reveal();return;}state.el.play().catch(()=>{state.status.textContent='تعذر تشغيل التكملة';});return;
   }
   $("answerBox").classList.toggle("hidden");
+  if(current && current.memoryHardImage){current.memoryHardImage.style.visibility=$("answerBox").classList.contains("hidden")?"hidden":"visible";}
   if (current && typeof current.lieWrongIndex === "number") {
     const options=$("modalQuestion").querySelectorAll(".lie-option");
     options.forEach((el,i)=>el.classList.toggle("lie-revealed",i===current.lieWrongIndex && !$("answerBox").classList.contains("hidden")));
