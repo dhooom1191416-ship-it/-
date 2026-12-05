@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>بيت السلوم | V59</title>
+<title>بيت السلوم | V63</title>
 <style>
 :root {
   --cream:#fff7ea;
@@ -677,6 +677,48 @@ input {
 .next-tools button{font-size:.75em;padding:6px 9px;cursor:pointer;}
 .next-options{display:grid;gap:4px;max-width:650px;margin:auto;font-size:.8em;text-align:right;}
 .next-options[hidden]{display:none;}.next-options div{background:#eee3d2;color:#3f2e1b;border-radius:8px;padding:5px 12px;}
+
+/* V63 — Najdi identity and responsive TV board */
+:root{--cream:#fff5e4;--page:#e6d0ae;--ink:#33271f;--brown:#623e2c;--gold:#b78643;--gold2:#ecd29a;--orange:#97533d;--orange2:#743b30;--dark:#183c32;--dark2:#214a3c;--red:#974a38;--najdi-band:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2220%22%20viewBox%3D%220%200%2096%2020%22%3E%3Crect%20width%3D%2296%22%20height%3D%2220%22%20fill%3D%22%23743b30%22%2F%3E%3Cpath%20d%3D%22M0%2010L12%200%2024%2010%2012%2020ZM48%2010L60%200%2072%2010%2060%2020Z%22%20fill%3D%22%23e4c18a%22%2F%3E%3Cpath%20d%3D%22M24%2010L36%200%2048%2010%2036%2020ZM72%2010L84%200%2096%2010%2084%2020Z%22%20fill%3D%22%23214a3c%22%2F%3E%3Cpath%20d%3D%22M6%2010L12%205%2018%2010%2012%2015ZM54%2010L60%205%2066%2010%2060%2015Z%22%20fill%3D%22%23743b30%22%2F%3E%3Cpath%20d%3D%22M30%2010L36%205%2042%2010%2036%2015ZM78%2010L84%205%2090%2010%2084%2015Z%22%20fill%3D%22%23e4c18a%22%2F%3E%3C%2Fsvg%3E");--sand:#e2c49a;--green:#183d32;--clay:#803f30;}
+body{background:radial-gradient(ellipse at top,#fbefda,#e5cba5);color:var(--ink)}
+.site-header,.setup-card{background:#fff7e8;border:1px solid #c6a16d;box-shadow:0 12px 32px #64401c16}
+.site-header{border-bottom:6px solid #9b6940}.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#16382e,#295141);border:1px solid #b9894a;padding-bottom:clamp(35px,5vw,56px)}
+.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:12px;background:var(--najdi-band) repeat-x center/72px 15px}
+.hero h2{color:#f5dfb5}.primary{background:linear-gradient(#285447,#163b30);color:#fff1d3;border:1px solid #b98a4f;box-shadow:0 5px 12px #15392b20}
+.secondary{background:#fff4df;color:#653d2b;border:1px solid #c5a06e}.counter,.game-name{background:linear-gradient(#914e39,#71382d);color:#fff1db}
+.weekly-section{background:#f7e8cd;border-color:#ba8e56}.category-navigation{background:#fff3dd;border-color:#c5a16d}.category-navigation a{background:#254b3c;color:#f9e5bd}
+.game-card{background:#f5e5c9;border-color:#d9b987;border-radius:18px;box-shadow:0 6px 15px #63452218}.game-card.selected{border-color:#22513e;box-shadow:0 0 0 2px #22513e55}.visual{background:radial-gradient(ellipse at top,#fff9ed,#e9d3ac)}.ribbon{background:#244d3d;color:#f8e7c4}.info{background:#936043}.game-name{font-size:1rem}
+/* A complete six-category board fits landscape screens without horizontal scrolling. */
+#gameScreen{width:100%;min-height:100vh;min-height:100dvh}
+.game-body{width:100%;min-height:100vh;min-height:100dvh;overflow:visible;background:radial-gradient(ellipse at 50% 35%,#f4dfba,#d8b78a);color:var(--ink);position:relative;isolation:isolate}
+.game-body:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.19;background-image:repeating-linear-gradient(115deg,transparent 0 5px,#9d744b28 5px 6px,transparent 6px 12px)}
+.board-stage{min-width:0;width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;padding-bottom:16px}
+.board-stage:after{content:"";height:13px;background:var(--najdi-band) repeat-x center/76px 16px;position:absolute;bottom:0;left:0;right:0;border-block:2px solid #b18a56}
+.topbar{min-width:0;width:100%;height:auto;min-height:48px;padding:6px clamp(10px,2.4vw,36px);gap:12px;background:#183d32;color:#f8e6c5;border-bottom:3px solid #bd955d;position:relative;grid-template-columns:1fr auto 1fr;flex:0 0 auto}
+.top-left,.top-right{gap:clamp(4px,1vw,14px);min-width:0}.top-btn{font-size:clamp(.7rem,1.1vw,1rem);padding:4px 3px;white-space:nowrap;color:#f9e7c8;gap:4px}.icon-square{height:24px;width:24px;background:#b68b51;color:#173c30;border-radius:5px;font-size:.95rem}
+.game-title{font-weight:900;font-size:clamp(1.1rem,2vw,2rem);color:#f4d9a4;white-space:nowrap}.logo-text{display:none}.turn-pill{background:#f1dbb0;color:#254435;padding:6px 11px;font-size:clamp(.7rem,1.1vw,1rem);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.game-timer{background:#17392e;border-color:#bd955d;color:#fff3d9;min-width:0;padding:5px 10px;font-size:clamp(.9rem,1.4vw,1.25rem);box-shadow:none}.game-timer::before{font-size:.85em;margin-right:5px}.game-timer.time-up{background:#8b1e1e;border-color:#ff5252}
+.board-wrap{width:min(94%,1580px);margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0;padding:clamp(8px,1.8vh,20px) 0 clamp(12px,2.5vh,26px);gap:clamp(8px,2vh,22px)}
+.scroll-note{display:none!important}.scorebar{width:100%;margin:0 auto;gap:clamp(8px,2vw,30px);flex:0 0 auto;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.team{min-width:0;background:linear-gradient(#fff3dc,#ead0a4);border:1px solid #ae824b;box-shadow:0 3px 0 #a57948,0 5px 10px #67451b1f;border-radius:13px;padding:clamp(5px,1vh,12px) clamp(8px,1.3vw,22px);gap:8px;color:#254435}.team h3{font-size:clamp(.85rem,1.7vw,1.5rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.team strong{font-size:clamp(1.2rem,2.8vw,2.5rem);line-height:1.05;background:#1c4537;color:#f7e2b6;padding:5px 13px;border-radius:9px;font-variant-numeric:tabular-nums}.score-actions{gap:4px;flex-shrink:0}.score-actions button{background:#a77a48;color:#fff8eb;width:clamp(24px,2.3vw,37px);height:clamp(23px,3.5vh,34px);font-size:1rem;border-radius:7px}
+.center-logo{color:#753d2b;font-size:clamp(.85rem,1.65vw,1.6rem);font-weight:1000;white-space:nowrap}.center-logo:before,.center-logo:after{content:"◆";font-size:.52em;color:#a57843;margin:0 .6em;vertical-align:middle}
+.board-grid{width:100%;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(12px,3vh,34px) clamp(14px,3vw,48px);flex:1;min-height:0;align-items:stretch}
+.activity{min-width:0;min-height:0;height:100%;grid-template-columns:minmax(0,.68fr) minmax(0,1.4fr) minmax(0,.68fr);gap:clamp(4px,.7vw,12px);align-items:stretch}.side{min-height:0;gap:clamp(4px,1vh,10px);padding:clamp(5px,1.6vh,18px) 0}
+.point-btn{min-height:0;height:auto;min-width:0;padding:0 3px;font-size:clamp(1rem,2.6vw,2.6rem);font-weight:800;line-height:1;border:1px solid #ad824c;color:#274335;background:linear-gradient(#fff2d7,#eacb98);box-shadow:0 3px 0 #b18550,0 5px 9px #6c481c22;border-radius:999px;transition:background .15s,transform .15s}.point-btn:hover,.point-btn:focus-visible{background:#244c3d;color:#fff0cf;outline:2px solid #b78a4e;outline-offset:2px}.point-btn.used{opacity:.26;box-shadow:none;filter:grayscale(.7)}
+.card{min-width:0;min-height:0;height:100%;grid-template-rows:minmax(0,1fr) auto;background:#f8e8cb;border:2px solid #b98b51;border-radius:38% 38% 12px 12px / 18% 18% 12px 12px;box-shadow:0 4px 0 #a77843,0 7px 14px #61432124;position:relative}.card-visual{min-height:0;padding:clamp(7px,1.4vh,14px) 8px 3px;background:radial-gradient(ellipse at 50% 45%,#fff8e9,#e9d0a6);position:relative}.card-visual:before{content:"◆ · ◆ · ◆";position:absolute;top:3px;color:#aa7944;font-size:clamp(6px,.8vw,12px);line-height:1}.card-visual img{width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;border-radius:8px}.card-name{background:linear-gradient(#914d38,#713a2c);color:#fff1d9;min-height:clamp(30px,5.5vh,60px);padding:5px 4px;font-size:clamp(.8rem,1.4vw,1.35rem);line-height:1.2;border-top:2px solid #c9a16a;overflow-wrap:anywhere}
+@media (orientation:landscape) and (min-width:620px){.board-stage{height:100vh;height:100dvh;min-height:0}.board-wrap{max-height:100%;overflow:hidden}.activity{max-height:100%}.card-visual img{position:absolute;inset:13px 7px 4px;width:calc(100% - 14px);height:calc(100% - 17px)}}
+@media (orientation:landscape) and (max-height:500px){.topbar{min-height:35px;padding:3px 9px;gap:5px}.top-btn{font-size:.68rem;gap:3px}.icon-square{width:18px;height:18px;font-size:.7rem}.game-title{font-size:1rem}.turn-pill{padding:3px 7px}.game-timer{padding:3px 6px;font-size:.8rem}.board-wrap{padding:6px 0 7px;gap:7px;width:96%}.board-grid{gap:8px 14px}.team{padding:4px 8px}.team strong{font-size:1.2rem;padding:3px 9px}.card-name{min-height:24px;font-size:.8rem;padding:3px}.side{padding:3px 0;gap:4px}.point-btn{font-size:clamp(.85rem,2.2vw,1.5rem)}.board-stage{padding-bottom:10px}.board-stage:after{height:9px}}
+@media (orientation:portrait), (max-width:619px){.board-stage{height:auto}.topbar{grid-template-columns:1fr 1fr;gap:6px;padding:8px;}.game-title{grid-column:1/-1;grid-row:1;text-align:center}.top-left{grid-row:2;justify-content:flex-start}.top-right{grid-row:2;justify-content:flex-end}.top-btn{font-size:.65rem}.icon-square{display:none}.turn-pill{font-size:.65rem;padding:5px}.game-timer{padding:4px 6px;font-size:.85rem}.scorebar{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.center-logo{display:none}.team{flex-wrap:wrap;justify-content:center;gap:4px}.team h3{flex:1;min-width:35px}.team strong{font-size:1.15rem;padding:5px 8px}.score-actions button{width:22px;height:22px}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(125px,25vw,220px);gap:14px 10px}.board-wrap{width:96%;padding-top:12px}.activity{grid-template-columns:minmax(0,.65fr) minmax(0,1.5fr) minmax(0,.65fr);gap:3px}.point-btn{font-size:clamp(.76rem,3vw,1.4rem)}.card-name{font-size:clamp(.65rem,2.4vw,1.05rem);min-height:30px}.card-visual img{position:absolute;inset:12px 4px 4px;width:calc(100% - 8px);height:calc(100% - 16px)}}
+/* Question panels keep media geometry and functionality. */
+.modal{background:#142e26c9}.modal-card{background:#fff4df;border:2px solid #b98b50;max-height:calc(100vh - 20px);overflow-y:auto;box-shadow:0 22px 70px #14221960}.modal-card h2{color:#234b3b}.modal-card .close{background:#e8d2af;color:#563b27}.answer-box{background:#e5eedc;border-color:#a0b49b;color:#214435}.action-btn{background:#efdfc4;color:#65432e}.action-btn.primary{background:#244f3e;color:#fff1d5}.action-btn.secondary{background:#914e39;color:#fff5e3}.action-btn.noone{background:#635342;color:#fff}.next-options div{background:#efe2c9;color:#513a29}
+/* Dedicated result screen with dynamic names and score */
+#najdiResult{z-index:60;position:fixed;inset:0;background:radial-gradient(ellipse at center,#f4dfb9,#c9a577);padding:clamp(12px,4vh,42px);display:flex;align-items:center;justify-content:center;overflow:auto;color:#234536;isolation:isolate}
+#najdiResult:before,#najdiResult:after{content:"";position:absolute;left:0;right:0;height:clamp(10px,2vh,24px);background:var(--najdi-band) repeat-x center/96px 20px;z-index:-1}#najdiResult:before{top:0}#najdiResult:after{bottom:0}
+.najdi-result-panel{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1.4vh,15px);width:min(86vw,880px);max-height:100%;overflow:auto;border:3px double #a77841;border-radius:44% 44% 22px 22px / 13% 13% 22px 22px;background:radial-gradient(ellipse at top,#fff6e3,#e9c99b);padding:clamp(12px,3vh,32px) clamp(10px,4vw,50px);box-shadow:0 8px 0 #ad8150,0 18px 45px #573b2330}
+.result-brand{background:#1d4536;border:2px solid #b98a4e;border-radius:999px;padding:5px 28px;color:#f7e1b3;font-weight:900;font-size:clamp(.9rem,2.3vh,1.6rem)}.result-cup{width:clamp(44px,13vh,125px);height:auto;flex-shrink:0;filter:drop-shadow(0 4px 4px #9f68364d)}.result-label{margin:0;font-size:clamp(1.3rem,4vh,3.2rem);line-height:1.2;color:#763e2d}.result-name{background:#1c4537;color:#ffe6b4;font-weight:1000;font-size:clamp(1.4rem,5.3vh,4.1rem);line-height:1.2;padding:8px 30px;border:3px double #dab06a;border-radius:16px;width:min(100%,620px);overflow-wrap:anywhere;box-shadow:0 5px 0 #a87c45}.result-scores{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;width:min(100%,580px)}.result-score{background:#fff0d4;border:1px solid #c69c63;padding:6px;border-radius:12px;min-width:0}.result-score span{display:block;font-weight:800;font-size:clamp(.75rem,2vh,1.1rem);overflow-wrap:anywhere}.result-score strong{font-size:clamp(1.2rem,4.2vh,2.7rem);line-height:1.2;font-variant-numeric:tabular-nums}.result-score.win{border:2px solid #32624b;background:#e4e9cf}.result-message{margin:0;color:#783f30;font-weight:900;font-size:clamp(.9rem,2.6vh,1.6rem)}.result-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.result-buttons button{font-size:clamp(.75rem,2vh,1.1rem);padding:8px 15px;border-radius:10px}.result-ornament{color:#ab7742;font-size:clamp(.65rem,2vh,1.3rem);letter-spacing:6px}.result-decor{position:absolute;top:25%;font-size:clamp(15px,4vw,50px);color:#b98942;pointer-events:none}.result-decor.right{right:5%}.result-decor.left{left:5%}
+@media(max-height:450px){.najdi-result-panel{gap:4px;padding:8px 14px}.result-brand{padding:3px 16px}.result-cup{width:46px}.result-name{padding:4px 15px;font-size:1.5rem}.result-label{font-size:1.15rem}.result-score{padding:3px}.result-buttons button{padding:5px 10px}.result-ornament{display:none}}
+@media(prefers-reduced-motion:no-preference){.najdi-result-panel{animation:najdi-arrive .35s ease-out}@keyframes najdi-arrive{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}}
+
 </style>
 </head>
 <body>
@@ -688,7 +730,7 @@ input {
       <p>مجلس التحدي والأسئلة</p>
     </div>
   </div>
-  <span class="pill">اختر 6 فعاليات · V61</span>
+  <span class="pill">اختر 6 فعاليات · V63</span>
 </header>
 
 <main id="startMain" class="start-main">
@@ -793,6 +835,20 @@ input {
       <button id="giveOne" class="action-btn primary" onclick="givePoints('one')"></button>
       <button id="giveTwo" class="action-btn secondary" onclick="givePoints('two')"></button>
     </div>
+  </div>
+</div>
+
+<div id="najdiResult" class="hidden" role="dialog" aria-modal="true" aria-labelledby="resultLabel">
+  <div class="najdi-result-panel">
+    <div class="result-brand">بيت السلوم</div>
+    <span class="result-decor right" aria-hidden="true">✦</span><span class="result-decor left" aria-hidden="true">✦</span>
+    <svg class="result-cup" viewBox="0 0 120 108" aria-hidden="true"><defs><linearGradient id="najdiCupGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe3a0"/><stop offset=".5" stop-color="#dba94f"/><stop offset="1" stop-color="#a9722d"/></linearGradient></defs><g stroke="#94602b" stroke-width="3" stroke-linejoin="round"><path fill="none" stroke="#bb853b" stroke-width="7" d="M35 19H12v11q0 26 28 30M85 19h23v11q0 26-28 30"/><path fill="url(#najdiCupGold)" d="M31 9h58v25q0 28-24 36v14h13l6 10H36l6-10h13V70Q31 62 31 34Z"/><rect x="30" y="94" width="60" height="9" rx="4" fill="#244b3a"/></g><path fill="#fff2c6" d="M60 21l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z"/></svg>
+    <h2 class="result-label" id="resultLabel">الفائز</h2>
+    <div class="result-name" id="resultName"></div>
+    <div class="result-scores"><div class="result-score" id="resultOne"><span id="resultOneName"></span><strong id="resultOneScore"></strong></div><span aria-hidden="true">◆</span><div class="result-score" id="resultTwo"><span id="resultTwoName"></span><strong id="resultTwoScore"></strong></div></div>
+    <p class="result-message" id="resultMessage"></p>
+    <div class="result-buttons"><button class="primary" id="resultNew" onclick="location.reload()">لعبة جديدة</button><button class="secondary" id="resultBack" onclick="closeResult()">العودة للوحة</button></div>
+    <div class="result-ornament" aria-hidden="true">◆ ◇ ◆ ◇ ◆</div>
   </div>
 </div>
 
@@ -10033,6 +10089,7 @@ function pointButton(g, gi, qi, pts) {
   const btn = document.createElement("button");
   btn.className = "point-btn" + (used[gi+"-"+qi] ? " used" : "");
   btn.textContent = pts;
+  if (used[gi+"-"+qi]) btn.disabled = true;
   if ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz || g.nextQuiz) && !assignedQuestions[gi+"-"+qi]) {
     btn.disabled = true;
     btn.classList.add("used");
@@ -10403,6 +10460,7 @@ function givePoints(team) {
   closeModal();
   update();
   renderBoard();
+  checkBoardFinished();
 }
 
 function noOneAnswered() {
@@ -10413,6 +10471,7 @@ function noOneAnswered() {
   closeModal();
   update();
   renderBoard();
+  checkBoardFinished();
 }
 
 function closeModal() {
@@ -10431,11 +10490,40 @@ function score(team, amount) {
   update();
 }
 
+let resultPreviousFocus = null;
 function endGame() {
+  if (!$('najdiResult').classList.contains('hidden')) return;
+  if (current) closeModal();
   stopGameTimer();
-  const result = score1 > score2 ? team1 : score2 > score1 ? team2 : "تعادل";
-  alert(result + " | النتيجة: " + score1 + " - " + score2);
+  const tie = score1 === score2;
+  resultPreviousFocus = document.activeElement;
+  $('resultLabel').textContent = tie ? 'النتيجة النهائية' : 'الفائز';
+  $('resultName').textContent = tie ? 'تعادل الفريقين' : (score1 > score2 ? team1 : team2);
+  $('resultOneName').textContent = team1;
+  $('resultTwoName').textContent = team2;
+  $('resultOneScore').textContent = score1;
+  $('resultTwoScore').textContent = score2;
+  $('resultOne').classList.toggle('win', score1 > score2);
+  $('resultTwo').classList.toggle('win', score2 > score1);
+  $('resultMessage').textContent = tie ? 'كفو بالجميع، والتحدي مستمر!' : 'كفو والله! تستاهلون الفوز';
+  $('najdiResult').classList.remove('hidden');
+  $('gameScreen').setAttribute('inert','');
+  $('resultBack').focus();
 }
+function closeResult() {
+  $('najdiResult').classList.add('hidden');
+  $('gameScreen').removeAttribute('inert');
+  if(resultPreviousFocus && resultPreviousFocus.isConnected) resultPreviousFocus.focus();
+}
+function checkBoardFinished() {
+  const buttons = Array.from($('board').querySelectorAll('.point-btn'));
+  if(buttons.length && buttons.every(b => b.classList.contains('used'))) endGame();
+}
+document.addEventListener('keydown', e => {
+  if ($('najdiResult').classList.contains('hidden')) return;
+  if (e.key === 'Escape') closeResult();
+  if(e.key === 'Tab') {e.preventDefault(); (document.activeElement === $('resultNew') ? $('resultBack') : $('resultNew')).focus();}
+});
 
 renderPicker();
 </script>
