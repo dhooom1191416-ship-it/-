@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>بيت السلوم | V80</title>
+<title>بيت السلوم | V82</title>
 <style>
 :root {
   --cream:#fff7ea;
@@ -772,16 +772,17 @@ body{background:radial-gradient(ellipse at top,#fbefda,#e5cba5);color:var(--ink)
       <p>مجلس التحدي والأسئلة</p>
     </div>
   </div>
-  <span class="pill">اختر 6 فعاليات · V80</span>
+  <span class="pill">اختر فعالياتك · V82</span>
 </header>
 
 <main id="startMain" class="start-main">
   <section id="homeScreen">
+<div id="resumePanel82" class="panel setup-card hidden"><h2>استكمال القيم</h2><p id="resumeText82"></p><div class="cup-row"><button class="primary" onclick="resume82()">استكمال القيم المحفوظ</button><button class="secondary" onclick="discard82()">حذف الحفظ</button></div></div>
     <div class="panel setup-card cup-home"><div><h2>بطولات بيت السلوم</h2><p>بطولة خروج المغلوب لأربعة أو ثمانية فرق</p></div><button class="primary" onclick="cupOpen()">🏆 نظام البطولات</button></div>
     <div id="cupContext" class="panel cup-context hidden"><strong id="cupContextText"></strong><button class="secondary" onclick="cupCancelMatch()">العودة للبطولة</button></div>
     <div class="panel hero">
       <h2>تحدي الأسئلة بهوية بيت السلوم</h2>
-      <p>اكتب أسماء الفريقين، بعدها اختر 6 فعاليات وابدأ التحدي.</p>
+      <p>اكتب أسماء الفريقين، وحدد عدد الفعاليات وابدأ التحدي.</p>
     </div>
     <div class="panel setup-card">
       <div class="team-grid">
@@ -797,11 +798,10 @@ body{background:radial-gradient(ellipse at top,#fbefda,#e5cba5);color:var(--ink)
   </section>
 
   <section id="selectPanel" class="panel setup-card">
-    <div class="category-navigation"><a href="#weeklySection">تصنيفات الأسبوع</a><a href="#regularTitle">التصنيفات الأساسية</a><span dir="ltr" class="version-label">V74</span></div>
+    <div class="category-navigation"><a href="#weeklySection">تصنيفات الأسبوع</a><a href="#regularTitle">التصنيفات الأساسية</a><span dir="ltr" class="version-label">V82</span></div>
     <div class="select-head">
       <div>
-        <h2>حدد 6 فعاليات</h2>
-        <p>اختر 6 فعاليات، بعدها اضغط ابدأ التحدي.</p>
+        <h2 id="chooseTitle82">حدد 6 فعاليات</h2><p>اختر حجم القيم، ثم حدد التصنيفات التي ترغب فيها.</p><div class="size82" role="group" aria-label="عدد التصنيفات"><button onclick="setSize82(3)" data-size82="3">3 فعاليات · 18 سؤال</button><button onclick="setSize82(6)" data-size82="6">6 فعاليات · 36 سؤال</button><button onclick="setSize82(9)" data-size82="9">9 فعاليات · 54 سؤال</button></div>
       </div>
       <div id="counter" class="counter">0 / 6</div>
     </div>
@@ -828,13 +828,13 @@ body{background:radial-gradient(ellipse at top,#fbefda,#e5cba5);color:var(--ink)
       <header class="topbar">
         <div class="top-left">
           <button class="top-btn" onclick="cupExitGame()"><span class="icon-square">↩</span>الخروج</button>
-          <button class="top-btn" onclick="backToSelect()"><span class="icon-square">▦</span>الرجوع للوحة</button>
+          <button class="top-btn" onclick="cupExitGame()"><span class="icon-square">▦</span>حفظ ورجوع</button>
           <button class="top-btn" onclick="endGame()"><span class="icon-square">➜</span>إنهاء اللعبة</button>
         </div>
         <div class="game-title">بيت السلوم</div>
         <div class="top-right">
           <div id="gameTimer" class="game-timer">00:00</div>
-          <div id="turnPill" class="turn-pill">دور فريق : Do</div>
+          <button class="top-btn" onclick="buzzOpen82()">🔔 الجرس</button><div id="turnPill" class="turn-pill">دور فريق : Do</div>
           <div class="logo-text">بيت<br>السلوم</div>
         </div>
       </header>
@@ -871,7 +871,7 @@ body{background:radial-gradient(ellipse at top,#fbefda,#e5cba5);color:var(--ink)
     <button class="close" onclick="closeModal()">×</button>
     <h2 id="modalTitle"></h2>
     <div class="modal-timer-wrap"><div id="modalGameTimer" class="game-timer">00:00</div></div>
-    <div id="modalQuestion" class="question"></div>
+    <div id="buzzStrip82" class="hidden"><span id="buzzQuestion82"></span><button type="button" onclick="buzzOpen82()">إعداد الجرس</button></div><div id="modalQuestion" class="question"></div>
     <div id="answerBox" class="answer-box hidden"></div>
     <div class="actions">
       <button class="action-btn" onclick="toggleAnswer()">إظهار الإجابة</button>
@@ -901,7 +901,7 @@ body{background:radial-gradient(ellipse at top,#fbefda,#e5cba5);color:var(--ink)
 #cupOverlay,#harvestOverlay{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at top,#f5e6ca,#d3b384);padding:clamp(12px,3vw,36px);overflow:auto;color:#254739;direction:rtl}
 #cupOverlay.hidden,#harvestOverlay.hidden,.cup-context.hidden{display:none!important}.cup-shell{max-width:1180px;margin:auto;border:2px solid #b99359;border-radius:22px;background:#fff5e1;padding:clamp(12px,2.4vw,28px);box-shadow:0 12px 36px #573e2520}.cup-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#254739;color:#f8e6bf;padding:10px 16px;border-radius:12px;flex-wrap:wrap}.cup-head h2{margin:0;font-size:clamp(20px,3vw,35px)}.cup-band{height:10px;margin:10px 0 18px;border-radius:4px;background:repeating-linear-gradient(45deg,#a35d39 0 8px,#e9d2a4 8px 16px,#254739 16px 24px,#e9d2a4 24px 32px)}.cup-shell button{border:1px solid #b99359;border-radius:9px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer}.cup-shell .primary{background:#254739;color:#fff1d3}.cup-shell .secondary{background:#f1dfba;color:#254739}.cup-shell input,.cup-shell select{width:100%;border:1px solid #b99359;border-radius:9px;background:#fffaf0;color:#254739;padding:10px;font:inherit}.cup-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:15px 0}.cup-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:680px;margin:14px auto}.cup-fields label{display:grid;gap:4px;font-weight:700}.cup-rounds{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:22px;overflow:auto;padding:6px 0;align-items:stretch}.cup-round{display:flex;flex-direction:column;gap:10px;min-width:0}.cup-round h3{margin:0;text-align:center;color:#79522f}.cup-matches{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px}.cup-match{border:1px solid #c4a46f;border-radius:10px;background:#f6e7c9;padding:8px;position:relative}.cup-match.ready{border:2px solid #254739}.cup-match.done{background:#e7ecd8}.cup-match .cup-team{display:flex;justify-content:space-between;gap:8px;padding:7px;overflow-wrap:anywhere}.cup-team.adv{background:#254739;color:#fff2d3;border-radius:6px}.cup-team+.cup-team{border-top:1px solid #c5ad84}.cup-match small{display:block;text-align:center;color:#79522f}.cup-champ{text-align:center;background:#254739;color:#f8dfaa;border:2px solid #c29b54;border-radius:14px;padding:15px;margin-top:18px;font-size:clamp(20px,3vw,32px);overflow-wrap:anywhere}.harvest-names,.harvest-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,1.6fr) minmax(0,1fr);align-items:center;text-align:center;gap:8px}.harvest-names{font-weight:900;margin-bottom:10px}.harvest-line{padding:8px 4px;border-bottom:1px solid #dfcca8}.harvest-line strong{font-size:clamp(16px,2vw,24px)}.harvest-bars{display:flex;height:7px;border-radius:6px;overflow:hidden;background:#e4d2ac;margin-top:4px}.harvest-bars i:first-child{background:#2b5945}.harvest-bars i:last-child{background:#ac6945}.harvest-meta{text-align:center;color:#79522f;font-weight:700;margin:10px 0}.harvest-cat{margin-top:18px}.harvest-cat h3{text-align:center;margin:6px 0}.harvest-cat .harvest-line{padding:5px}.harvest-line span{overflow-wrap:anywhere}@media(max-width:600px){.cup-rounds{grid-auto-flow:row;grid-auto-columns:auto;gap:18px}.cup-matches{gap:8px}.cup-fields{grid-template-columns:1fr 1fr}.cup-shell{padding:12px}.harvest-line{grid-template-columns:1fr 1.6fr 1fr}}
 </style>
-<div id="cupOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cupTitle"><div class="cup-shell"><div class="cup-head"><h2 id="cupTitle">🏆 بطولات بيت السلوم</h2><button class="secondary" onclick="cupClose()">رجوع</button></div><div class="cup-band"></div><div id="cupSetup"><div class="cup-row"><label>عدد الفرق <select id="cupSize" onchange="cupFields()"><option value="4">4 فرق</option><option value="8">8 فرق</option></select></label></div><div id="cupFields" class="cup-fields"></div><p style="text-align:center">تُجرى قرعة عشوائية، وكل مواجهة قيم عادي بين فريقين. اختر 6 فعاليات لكل مواجهة.</p><div class="cup-row"><button class="primary" onclick="cupCreate()">إجراء القرعة وبدء البطولة</button></div></div><div id="cupBracket" class="hidden"><div id="cupRounds" class="cup-rounds"></div><div id="cupChampion" class="cup-champ hidden"></div><div class="cup-row"><button id="cupPlay" class="primary" onclick="cupPrepare()">ابدأ المواجهة التالية</button><button class="secondary" onclick="cupNew()">بطولة جديدة</button></div><p class="harvest-meta">تُحفظ نتائج المواجهات المعتمدة على هذا المتصفح. المباراة غير المكتملة تُعاد من البداية.</p></div></div></div>
+<div id="cupOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cupTitle"><div class="cup-shell"><div class="cup-head"><h2 id="cupTitle">🏆 بطولات بيت السلوم</h2><button class="secondary" onclick="cupClose()">رجوع</button></div><div class="cup-band"></div><div id="cupSetup"><div class="cup-row"><label>عدد الفرق <select id="cupSize" onchange="cupFields()"><option value="4">4 فرق</option><option value="8">8 فرق</option></select></label></div><div id="cupFields" class="cup-fields"></div><p style="text-align:center">تُجرى قرعة عشوائية، وكل مواجهة قيم عادي بين فريقين. اختر 3 أو 6 أو 9 فعاليات لكل مواجهة.</p><div class="cup-row"><button class="primary" onclick="cupCreate()">إجراء القرعة وبدء البطولة</button></div></div><div id="cupBracket" class="hidden"><div id="cupRounds" class="cup-rounds"></div><div id="cupChampion" class="cup-champ hidden"></div><div class="cup-row"><button id="cupPlay" class="primary" onclick="cupPrepare()">ابدأ المواجهة التالية</button><button class="secondary" onclick="cupNew()">بطولة جديدة</button></div><p class="harvest-meta">تُحفظ نتائج المواجهات المعتمدة على هذا المتصفح. يمكن استكمال المواجهة المحفوظة من الصفحة الرئيسية.</p></div></div></div>
 <div id="harvestOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="harvestTitle"><div class="cup-shell"><div class="cup-head"><h2 id="harvestTitle">◆ حصاد المجلس ◆</h2><button class="secondary" onclick="hideHarvest()">العودة للنتيجة</button></div><div class="cup-band"></div><div id="harvestContent"></div><div class="cup-row"><button class="primary" onclick="hideHarvest()">العودة للنتيجة</button></div></div></div>
 <script>
 const games = [
@@ -8451,6 +8451,7 @@ function getQuestionData(g, gi, qi, pts) {
   return assignedQuestions[gi + "-" + qi] || ["سؤال تجريبي مؤقت لهذه الفعالية", "الإجابة التجريبية"];
 }
 
+let size82=6;
 let selected = [];
 let active = [];
 let used = {};
@@ -8525,7 +8526,7 @@ function renderPicker() {
   const weeklyBox = $("weeklyPicker");
   weeklyBox.innerHTML = "";
   $("weeklyEmpty").classList.toggle("hidden", games.some(g => g.weekly === true));
-  const limit = selected.length >= 6;
+  const limit = selected.length >= size82;
   games.forEach((g, index) => {
     const isSelected = selected.includes(index);
     const ready = categoryReady(g);
@@ -8544,9 +8545,9 @@ function renderPicker() {
     btn.onclick = () => toggleGame(index);
     (g.weekly === true ? weeklyBox : box).appendChild(btn);
   });
-  $("counter").textContent = selected.length + " / 6";
-  $("startChallengeBtn").disabled = selected.length !== 6;
-  $("startChallengeBtn").textContent = selected.length === 6 ? "ابدأ التحدي" : "اختر 6 فعاليات";
+  $("counter").textContent = selected.length + " / " + size82;
+  $("startChallengeBtn").disabled = selected.length !== size82;
+  $("startChallengeBtn").textContent = selected.length === size82 ? "ابدأ التحدي" : "اختر " + size82 + " فعاليات";
 }
 
 function toggleGame(index) {
@@ -8554,8 +8555,8 @@ function toggleGame(index) {
   if (selected.includes(index)) {
     selected = selected.filter(x => x !== index);
   } else {
-    if (selected.length >= 6) {
-      alert("ما تقدر تختار أكثر من 6 فعاليات");
+    if (selected.length >= size82) {
+      alert("ما تقدر تختار أكثر من " + size82 + " فعاليات");
       return;
     }
     selected.push(index);
@@ -8564,10 +8565,11 @@ function toggleGame(index) {
 }
 
 function startChallenge() {
-  if (selected.length !== 6) {
-    alert("لازم تختار 6 فعاليات");
+  if (selected.length !== size82) {
+    alert("لازم تختار " + size82 + " فعاليات");
     return;
   }
+  if(window.beforeStart82 && !window.beforeStart82())return;
   team1 = $("team1Input").value.trim() || "Do";
   team2 = $("team2Input").value.trim() || "Mx";
   active = selected.map(i => games[i]);
@@ -8608,11 +8610,13 @@ function update() {
   $("team1Score").textContent = score1;
   $("team2Score").textContent = score2;
   $("turnPill").textContent = "دور فريق : " + (turn === "one" ? team1 : team2);
+  if(window.save82)window.save82();
 }
 
 function renderBoard() {
   const board = $("board");
   board.innerHTML = "";
+  board.dataset.count=active.length;
   active.forEach((g, gi) => {
     const box = document.createElement("div");
     box.className = "activity";
@@ -8985,6 +8989,7 @@ function openQuestion(g, gi, qi, pts) {
   if (used[gi+"-"+qi] || ((g.priceQuiz || g.memoryQuiz || g.lieQuiz || g.careerQuiz || g.riyadhQuiz || g.nextQuiz || g.oddQuiz) && !assignedQuestions[gi+"-"+qi])) return;
   cancelMemoryStage();
   current = {gi, qi, pts, memory: Boolean(g.memoryQuiz)};
+  if(window.buzzRound82)window.buzzRound82(g);
   if(g.tabooQuiz){stopGameTimer();window.openTaboo78(getQuestionData(g,gi,qi,pts));return;}
   if(g.auctionQuiz){stopGameTimer();window.openAuctionQuestion(getQuestionData(g,gi,qi,pts));return;}
   const qData = getQuestionData(g, gi, qi, pts);
@@ -9105,6 +9110,7 @@ function noOneAnswered() {
 }
 
 function closeModal() {
+  if(window.buzzStop82)window.buzzStop82();
   if(window.closeTaboo78)window.closeTaboo78();
   clearNextVideo();
   const abandoned = current && current.memory && current.exposed && !used[current.gi+"-"+current.qi];
@@ -9127,6 +9133,7 @@ function endGame() {
   if (current) closeModal();
   stopGameTimer();
   matchStats.ended=Date.now();
+  if(window.save82)window.save82(true);
   const tie = score1 === score2;
   resultPreviousFocus = document.activeElement;
   $('resultLabel').textContent = tie ? 'النتيجة النهائية' : 'الفائز';
@@ -9179,8 +9186,8 @@ function cupNew(){if(cup&&!confirm('بدء بطولة جديدة يحذف نتا
 function cupPrepare(){const next=cupFind();if(!next)return;cupMatch=next;const g=cup.rounds[next.r][next.m];$('team1Input').value=cup.names[g.a];$('team2Input').value=cup.names[g.b];$('team1Input').readOnly=$('team2Input').readOnly=true;$('cupContextText').textContent=cupRoundName(next.r)+' · '+cup.names[g.a]+' ضد '+cup.names[g.b];$('cupContext').classList.remove('hidden');cupClose();prepareSelect();$('selectPanel').scrollIntoView({block:'start'});}
 function cupResetHome(){closeResult();stopGameTimer();current=null;$('gameScreen').classList.add('hidden');$('siteHeader').classList.remove('hidden');$('startMain').classList.remove('hidden');$('cupContext').classList.add('hidden');$('team1Input').readOnly=$('team2Input').readOnly=false;cupMatch=null;window.scrollTo(0,0);}
 function cupCancelMatch(){cupResetHome();cupOpen();}
-function cupExitGame(){if(cupMatch){if(confirm('الخروج يلغي المواجهة الحالية دون تسجيل نتيجتها. متابعة؟'))cupCancelMatch();}else location.reload();}
-function resultNext(){if(!cupMatch){location.reload();return;}if(score1===score2){closeResult();startChallenge();return;}const {r,m}=cupMatch;const g=cup.rounds[r][m];if(g.winner!==null)return;g.scores=[score1,score2];g.winner=score1>score2?g.a:g.b;if(r+1<cup.rounds.length){const n=cup.rounds[r+1][Math.floor(m/2)];n[m%2===0?'a':'b']=g.winner;}cupSave();cupResetHome();cupOpen();}
+function cupExitGame(){if(window.save82)window.save82();location.reload();}
+function resultNext(){if(!cupMatch){if(window.clear82)window.clear82();location.reload();return;}if(score1===score2){if(window.clear82)window.clear82();closeResult();startChallenge();return;}const {r,m}=cupMatch;const g=cup.rounds[r][m];if(g.winner!==null)return;g.scores=[score1,score2];g.winner=score1>score2?g.a:g.b;if(r+1<cup.rounds.length){const n=cup.rounds[r+1][Math.floor(m/2)];n[m%2===0?'a':'b']=g.winner;}cupSave();if(window.clear82)window.clear82();cupResetHome();cupOpen();}
 function hideHarvest(){$('harvestOverlay').classList.add('hidden');$('resultHarvest').focus();}
 function showHarvest(){const box=$('harvestContent');box.replaceChildren();const names=cupEl('div','harvest-names');names.append(cupEl('span','',team1),cupEl('span','','الإحصائية'),cupEl('span','',team2));box.append(names);const a=matchStats.one,b=matchStats.two;function line(target,label,x,y){const row=cupEl('div','harvest-line');const center=cupEl('div');center.append(cupEl('span','',label));if(x>=0&&y>=0&&x+y>0){const bar=cupEl('div','harvest-bars');const aa=cupEl('i'),bb=cupEl('i');aa.style.width=(100*x/(x+y))+'%';bb.style.width=(100*y/(x+y))+'%';bar.append(aa,bb);center.append(bar);}row.append(cupEl('strong','',String(x)),center,cupEl('strong','',String(y)));target.append(row);}line(box,'النقاط النهائية',score1,score2);line(box,'الإجابات الصحيحة',a.length,b.length);line(box,'أسئلة 600 نقطة',a.filter(x=>x.pts===600).length,b.filter(x=>x.pts===600).length);line(box,'انتصارات المزاد',a.filter(x=>x.auction).length,b.filter(x=>x.auction).length);line(box,'تعديلات النقاط اليدوية',score1-a.reduce((n,x)=>n+x.pts,0),score2-b.reduce((n,x)=>n+x.pts,0));box.append(cupEl('p','harvest-meta',`الأسئلة المحسومة: ${a.length+b.length+matchStats.none.length} من ${active.length*6} · بلا إجابة: ${matchStats.none.length} · مدة القيم: ${formatGameTimer(Math.max(0,Math.floor(((matchStats.ended||Date.now())-matchStats.started)/1000)))}`));const cats=cupEl('div','harvest-cat');cats.append(cupEl('h3','','الأداء حسب الفعالية (النقاط من الإجابات)'));active.forEach(g=>line(cats,g.name,a.filter(x=>x.category===g.name).reduce((n,x)=>n+x.pts,0),b.filter(x=>x.category===g.name).reduce((n,x)=>n+x.pts,0)));box.append(cats);$('harvestOverlay').classList.remove('hidden');$('harvestOverlay').querySelector('button').focus();}
 renderPicker();
@@ -12170,6 +12177,45 @@ el('tbLocal').onclick=()=>{if(round?.phase==='ready'){hide('tbLocalCard',false);
 el('tbStart').onclick=()=>{if(round?.phase!=='ready')return;round.phase='running';round.deadline=Date.now()+round.q.seconds*1000;hide('tbReady');hide('tbLocalCard');hide('tbStart');hide('tbStop',false);hide('tbViolation',false);el('tbStatus').textContent='بدأ التحدي! اشرح الكلمة دون الممنوعات.';tick=setInterval(()=>{if(!round||round.phase!=='running')return;const left=Math.max(0,Math.ceil((round.deadline-Date.now())/1000));showTime(left);if(!left)finish(true);},100);};
 el('tbStop').onclick=()=>finish();el('tbViolation').onclick=()=>{if(round?.phase==='running')noOneAnswered();};el('tbReveal').onclick=()=>{if(round?.phase==='done')hide('tbAnswer',false);};el('tbSuccess').onclick=()=>{if(round?.phase==='done')givePoints(round.side);};el('tbFail').onclick=()=>{if(round?.phase==='done')noOneAnswered();};el('tbExit').onclick=()=>{if(!round)return;if(round.phase==='ready')closeModal();else if(confirm('إنهاء التحدي بدون نقاط؟'))noOneAnswered();};
 const m=location.hash.match(/^#taboo78=(tb78-(200|400|600)-(?:[1-9]|1[0-9]|20))$/);if(m){const q=bank[m[2]].find(x=>x.id===m[1]);if(q){el('tbPhoneWord').textContent=q.word;fill('tbPhoneForbidden',q);el('tbPhoneMeta').textContent=`${m[2]} نقطة · ${format(q.seconds)}`;el('tbPhone').classList.remove('hidden');document.body.style.overflow='hidden';el('tbPhoneClose').onclick=()=>{el('tbPhoneWord').textContent='تم إخفاء البطاقة';el('tbPhoneForbidden').replaceChildren();el('tbPhoneClose').disabled=true;};}}
+})();
+</script>
+
+<style>
+.size82{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.size82 button{background:#f3e2c4;color:#244638;border:1px solid #b98b50;border-radius:10px;padding:9px 12px;font-weight:800}.size82 button[aria-pressed=true]{background:#244638;color:#fff1d5}.size82 button:disabled{opacity:.5}
+@media(orientation:landscape) and (min-width:620px){#board[data-count="3"]{grid-template-rows: minmax(0,1fr)}#board[data-count="9"]{grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(5px,1.4vh,14px) clamp(8px,2vw,26px)}#board[data-count="9"] .side{padding:2px 0;gap:3px}#board[data-count="9"] .point-btn{font-size:clamp(.85rem,2.1vw,1.85rem)}#board[data-count="9"] .card-name{min-height:20px;font-size:clamp(.7rem,1.1vw,1.1rem);padding:3px}}
+#buzz82,#buzzPhone82{position:fixed;inset:0;z-index:100100;overflow:auto;background:#efe0c4;color:#234638;padding:clamp(12px,3vw,32px);direction:rtl}#buzz82 .bzShell,#buzzPhone82 .bzShell{max-width:900px;margin:auto;background:#fff4df;border:2px solid #bb935c;padding:clamp(12px,2vw,24px);border-radius:20px;box-shadow:0 8px 32px #523a2020}#buzz82 h2,#buzzPhone82 h2{margin:0;color:#244638}#buzz82 .bzHead{display:flex;justify-content:space-between;align-items:center;gap:8px}#buzz82 button,#buzzPhone82 button,#buzzStrip82 button{background:#244638;color:#fff0cc;padding:9px 14px;border:1px solid #b98b50;border-radius:9px;font:inherit;font-weight:800}#buzz82 button:disabled,#buzzPhone82 button:disabled{opacity:.45}#buzzLinks82{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}#buzzLinks82>div{background:#f3e2c4;border-radius:12px;padding:10px;text-align:center;min-width:0}#buzzLinks82 .qr82{background:white;width:fit-content;margin:10px auto;padding:5px;max-width:100%}#buzzLinks82 input{font:inherit;font-size:12px;width:100%;direction:ltr;border:1px solid #be9d70;border-radius:6px;padding:5px;box-sizing:border-box}#buzzPhone82 .bzShell{text-align:center;max-width:540px}#buzzPhone82 #buzzPress82{width:min(100%,340px);aspect-ratio:1;border-radius:50%;background:#8d4934;font-size:clamp(25px,8vw,46px);box-shadow:0 8px 0 #593021;border:5px solid #d8b36f;touch-action:manipulation;margin:24px auto}#buzzPhone82 #buzzPress82:disabled{background:#776a58;box-shadow:none}#buzzWinner82{font-size:clamp(24px,7vw,42px);font-weight:900;color:#244638;margin:20px 0;overflow-wrap:anywhere}#buzzStrip82{background:#e9dbbc;padding:5px 8px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:clamp(.75rem,1.2vw,1rem)}#buzzStrip82 button{padding:4px 8px;font-size:.85em}#buzz82 .bzNote,#buzzPhone82 .bzNote{font-size:.85rem;color:#775634}#resumePanel82 p{overflow-wrap:anywhere}
+</style>
+<section id="buzz82" class="hidden" aria-label="إعداد الجرس"><div class="bzShell"><div class="bzHead"><h2>🔔 جرس المجلس</h2><button onclick="buzzClose82()">إغلاق</button></div><p>اربط جوال الحكم وجوالًا لكل فريق. الحكم هو من يفتح الجرس ويشاهد أول ضغطة تصل إليه.</p><div class="cup-row"><button id="buzzConnect82" onclick="buzzStart82()">إنشاء غرفة الجرس</button><button onclick="buzzResetRoom82()">إنهاء الربط</button></div><p id="buzzStatus82" aria-live="polite">لم يتم الربط</p><div id="buzzLinks82"></div><p class="bzNote">الجرس اختياري ولا يضيف النقاط تلقائيًا. يحتاج رابط HTTPS واتصال الإنترنت. لا يُستخدم في المزاد أو ممنوع تقول أو رتّبها. الأولوية لأول إشارة تصل إلى غرفة التلفزيون؛ قد تؤثر سرعة الشبكة.</p></div></section>
+<section id="buzzPhone82" class="hidden"><div class="bzShell"><h2>◆ بيت السلوم · الجرس</h2><h3 id="buzzRole82"></h3><p id="buzzPhoneStatus82" aria-live="polite">جاري الاتصال…</p><div id="buzzJudge82" class="hidden"><div id="buzzWinner82" aria-live="polite">بانتظار السؤال</div><button id="buzzArm82">فتح / إعادة فتح الجرس</button> <button id="buzzLock82">قفل الجرس</button><p id="buzzTeams82"></p></div><button id="buzzPress82" class="hidden" disabled>اضغط!</button><div><button onclick="location.reload()">إعادة الاتصال</button></div><p class="bzNote">لا تغلق الصفحة أثناء القيم.</p></div></section>
+<script>
+(function(){
+const KEY='beit-salloum-save-v82';let storageOK=true, restoring=false, suppressSave=false;
+const getSave=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+function showResume(){const v=getSave();$('resumePanel82').classList.toggle('hidden',!v);if(v)$('resumeText82').textContent=v.team1+' '+v.score1+' — '+v.score2+' '+v.team2+' · '+Object.keys(v.used||{}).length+' / '+(v.names||[]).length*6+' سؤال';}
+window.clear82=()=>{suppressSave=true;try{localStorage.removeItem(KEY)}catch(e){}showResume()};
+window.discard82=()=>{if(confirm('حذف القيم المحفوظ نهائيًا؟'))clear82()};
+window.setSize82=n=>{if(![3,6,9].includes(n))return;size82=n;if(selected.length>n)selected=selected.slice(0,n);$('chooseTitle82').textContent='حدد '+n+' فعاليات';document.querySelectorAll('[data-size82]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.size82)===n)));renderPicker();};
+window.beforeStart82=()=>{if(restoring)return true;if(getSave()&&!confirm('يوجد قيم محفوظ. بدء قيم جديد يستبدله، هل تريد المتابعة؟'))return false;clear82();suppressSave=false;if(window.buzzResetRoom82)buzzResetRoom82();return true;};
+window.save82=(finished)=>{if(suppressSave||restoring||!active.length||$('gameScreen').classList.contains('hidden'))return;try{const refs={};for(const [k,q] of Object.entries(assignedQuestions)){const [gi,qi]=k.split('-').map(Number);const p=[200,400,600][qi%3];const i=(questionBanks[active[gi].name][p]||[]).indexOf(q);if(i<0)throw Error('question ref');refs[k]=i;}const ended=finished===true||(!$('najdiResult').classList.contains('hidden'))||Object.keys(used).length===active.length*6;const v={schema:1,names:active.map(g=>g.name),refs,used:{...used},team1,team2,score1,score2,turn,stats:{...matchStats},cupMatch:cupMatch?{...cupMatch}:null,cupNames:cupMatch?cup.names.slice():null,savedAt:Date.now(),finished:ended};localStorage.setItem(KEY,JSON.stringify(v));storageOK=true;}catch(e){if(storageOK){storageOK=false;alert('تعذر حفظ القيم على هذا المتصفح. لا تغلق الصفحة.');}}};
+window.resume82=()=>{const v=getSave();if(!v)return;try{if(v.schema!==1||![3,6,9].includes(v.names.length)||!['one','two'].includes(v.turn)||!Number.isFinite(v.score1)||!Number.isFinite(v.score2))throw Error('save');const indexes=v.names.map(n=>games.findIndex(g=>g.name===n));if(indexes.some(i=>i<0))throw Error('category');const a=indexes.map(i=>games[i]);const refs={};a.forEach((g,gi)=>{for(let qi=0;qi<6;qi++){const k=gi+'-'+qi;const q=questionBanks[g.name][[200,400,600][qi%3]][v.refs[k]];if(!q)throw Error('question');refs[k]=q;}});if(v.cupMatch){const m=cup&&cup.rounds[v.cupMatch.r]?.[v.cupMatch.m];if(!m||m.winner!==null||JSON.stringify(cup.names)!==JSON.stringify(v.cupNames)||cup.names[m.a]!==v.team1||cup.names[m.b]!==v.team2)throw Error('cup');}suppressSave=false;restoring=true;selected=indexes;setSize82(a.length);active=a;assignedQuestions=refs;used=v.used;team1=v.team1;team2=v.team2;score1=v.score1;score2=v.score2;turn=v.turn;matchStats=v.stats;if(!v.finished){matchStats.started+=Math.max(0,Date.now()-v.savedAt);matchStats.ended=0;}cupMatch=v.cupMatch;current=null;$('team1Input').value=team1;$('team2Input').value=team2;$('team1Input').readOnly=$('team2Input').readOnly=!!cupMatch;if(cupMatch){$('cupContextText').textContent=cupRoundName(cupMatch.r)+' · '+team1+' ضد '+team2;$('cupContext').classList.remove('hidden');}else $('cupContext').classList.add('hidden');$('siteHeader').classList.add('hidden');$('startMain').classList.add('hidden');$('gameScreen').classList.remove('hidden');stopGameTimer();gameTimerSeconds=0;paintGameTimer();update();renderBoard();restoring=false;if(v.finished){endGame();matchStats.ended=v.stats.ended||v.savedAt;save82(true);}else save82();}catch(e){restoring=false;alert('تعذر استعادة القيم. ربما تغيرت البطولة أو البيانات المحفوظة. يمكنك حذف الحفظ وبدء قيم جديد.');}};
+// save the last settled board; an open question can be reopened, not counted until scored.
+window.addEventListener('pagehide',()=>{if(!document.getElementById('buzzPhone82').classList.contains('hidden'))return;save82()});
+setSize82(6);showResume();
+let peer=null,links={},roles={},room='',epoch=0,eligible=false,armed=false,winner=null,round=0,connected={},phone=false,phoneConn=null,phonePeer=null,phoneState=null;
+const status=t=>$('buzzStatus82').textContent=t;
+const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
+function lib(url,key){if(window[key])return Promise.resolve();return new Promise((resolve,reject)=>{const t=document.createElement('script');t.src=url;t.onload=()=>window[key]?resolve():reject(Error(key));t.onerror=reject;document.head.append(t);});}
+function snapshot(role){return {type:'state',eligible,armed,round,names:[team1,team2],online:[!!connected.one,!!connected.two],winner:role==='judge'?winner:null,locked:!!winner};}
+function broadcast(){Object.entries(connected).forEach(([role,c])=>{if(c.open)try{c.send(snapshot(role))}catch(e){}});$('buzzStrip82').classList.toggle('hidden',!peer||!eligible);$('buzzQuestion82').textContent=winner?'تم تسجيل أول ضغطة لدى الحكم':armed?'الجرس مفتوح':'بانتظار فتح الجرس من الحكم';if(peer&&peer.open)status('الحكم: '+(connected.judge?'متصل':'غير متصل')+' · '+team1+': '+(connected.one?'متصل':'غير متصل')+' · '+team2+': '+(connected.two?'متصل':'غير متصل'));}
+window.buzzRound82=g=>{eligible=!(g.auctionQuiz||g.tabooQuiz||g.orderQuiz||g.memoryQuiz);armed=false;winner=null;round++;broadcast()};
+window.buzzStop82=()=>{eligible=false;armed=false;winner=null;round++;broadcast()};
+window.buzzOpen82=()=>{$('buzz82').classList.remove('hidden');broadcast()};window.buzzClose82=()=>$('buzz82').classList.add('hidden');
+window.buzzResetRoom82=()=>{epoch++;const old=peer;peer=null;const cs=Object.values(connected);connected={};cs.forEach(c=>{try{c.close()}catch(e){}});if(old)try{old.destroy()}catch(e){}roles={};links={};armed=false;winner=null;round++;$('buzzLinks82').replaceChildren();$('buzzConnect82').disabled=false;status('لم يتم الربط');broadcast()};
+function incoming(c){let role=null;const timeout=setTimeout(()=>{if(!role)c.close()},10000);c.on('data',d=>{if(!role){if(d?.type!=='auth'||!['judge','one','two'].includes(d.role)||roles[d.role]!==d.token||connected[d.role]){c.send({type:'denied'});setTimeout(()=>c.close(),200);return;}role=d.role;clearTimeout(timeout);connected[role]=c;broadcast();return;}if(connected[role]!==c||!d)return;if(role==='judge'&&d.type==='arm'&&eligible){round++;winner=null;armed=true;broadcast();}else if(role==='judge'&&d.type==='lock'){armed=false;broadcast();}else if(role!=='judge'&&d.type==='press'&&eligible&&armed&&!winner&&d.round===round){winner=role;armed=false;broadcast();}});const lost=()=>{clearTimeout(timeout);if(role&&connected[role]===c){delete connected[role];if(role==='judge')armed=false;broadcast();}};c.on('close',lost);c.on('error',lost);}
+function drawLinks(){const box=$('buzzLinks82');box.replaceChildren();for(const role of ['judge','one','two']){const card=document.createElement('div');const title=document.createElement('strong');title.textContent=role==='judge'?'جوال الحكم':role==='one'?team1:team2;card.append(title);const qr=document.createElement('div');qr.className='qr82';card.append(qr);const url=new URL(location.href);url.hash='buzz82='+room+'.'+role+'.'+roles[role];links[role]=url.href;const inp=document.createElement('input');inp.readOnly=true;inp.value=url.href;card.append(inp);const btn=document.createElement('button');btn.textContent='نسخ الرابط';btn.onclick=async()=>{try{await navigator.clipboard.writeText(inp.value);btn.textContent='تم النسخ'}catch(e){inp.select();}};card.append(btn);box.append(card);lib('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js','QRCode').then(()=>{if(qr.isConnected)new QRCode(qr,{text:url.href,width:138,height:138});}).catch(()=>qr.textContent='استخدم الرابط');}}
+window.buzzStart82=async()=>{if(peer&&peer.open){drawLinks();return;}if(!/^https?:$/.test(location.protocol)){status('ارفع الملف على Vercel أولًا حتى تتمكن الجوالات من الاتصال.');return;}buzzResetRoom82();const e=epoch;$('buzzConnect82').disabled=true;status('جاري تجهيز الغرفة…');try{await lib('https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js','Peer');if(e!==epoch)return;room='salloum-bz-'+rnd(12);for(const r of ['judge','one','two'])roles[r]=rnd(16);const p=new Peer(room,{debug:0});peer=p;p.on('open',()=>{if(peer!==p)return;drawLinks();broadcast();$('buzzConnect82').disabled=false;});p.on('connection',incoming);p.on('error',()=>{if(peer!==p)return;status('تعذر الاتصال بخدمة الجرس. أعد المحاولة.');$('buzzConnect82').disabled=false;});p.on('disconnected',()=>{if(peer===p)status('انقطع اتصال خدمة الجرس.');});}catch(e){status('تعذر تحميل خدمة الربط.');$('buzzConnect82').disabled=false;}};
+const match=location.hash.match(/^#buzz82=(salloum-bz-[a-f0-9]{24})\.(judge|one|two)\.([a-f0-9]{32})$/);
+if(match){phone=true;const [,id,role,token]=match;$('buzzPhone82').classList.remove('hidden');document.body.style.overflow='hidden';$('buzzJudge82').classList.toggle('hidden',role!=='judge');$('buzzPress82').classList.toggle('hidden',role==='judge');const msg=t=>$('buzzPhoneStatus82').textContent=t;const send=d=>{if(phoneConn&&phoneConn.open)phoneConn.send(d)};$('buzzArm82').onclick=()=>send({type:'arm'});$('buzzLock82').onclick=()=>send({type:'lock'});$('buzzPress82').onclick=()=>{if(phoneState?.armed){$('buzzPress82').disabled=true;send({type:'press',round:phoneState.round});}};lib('https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js','Peer').then(()=>{phonePeer=new Peer({debug:0});phonePeer.on('open',()=>{const c=phonePeer.connect(id,{reliable:true});phoneConn=c;c.on('open',()=>c.send({type:'auth',role,token}));c.on('data',d=>{if(d?.type==='denied'){msg('الرابط غير صالح أو الجهاز مرتبط مسبقًا.');return;}if(d?.type!=='state')return;phoneState=d;$('buzzRole82').textContent=role==='judge'?'الحكم':d.names[role==='one'?0:1];msg(!d.eligible?'بانتظار السؤال التالي':d.armed?'الجرس مفتوح':d.locked?'تم تسجيل ضغطة':'بانتظار فتح الجرس');$('buzzPress82').disabled=!d.eligible||!d.armed;$('buzzArm82').disabled=!d.eligible;$('buzzLock82').disabled=!d.armed;$('buzzWinner82').textContent=d.winner?'الأسبق: '+d.names[d.winner==='one'?0:1]:d.armed?'بانتظار أول ضغطة':'الجرس مغلق';$('buzzTeams82').textContent=d.names.map((n,i)=>n+': '+(d.online[i]?'متصل':'غير متصل')).join(' · ');});c.on('close',()=>{msg('انقطع الاتصال. أعد الاتصال.');$('buzzPress82').disabled=$('buzzArm82').disabled=$('buzzLock82').disabled=true;});c.on('error',()=>msg('تعذر الاتصال.'));});phonePeer.on('error',()=>msg('تعذر الاتصال بالغرفة.'));}).catch(()=>msg('تعذر تحميل خدمة الجرس.'));}
 })();
 </script>
 
