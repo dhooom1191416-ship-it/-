@@ -20923,12 +20923,8 @@ function command(d,c){refresh();if(!authorized||c!==conn||!d||d.seq!==seq||!ques
  if(!['correct','wrong','none'].includes(outcome))return;
  if(outcome!=='none'&&(!['one','two'].includes(side)||attempts.some(a=>a.side===side)||(player!==null&&(!Number.isInteger(player)||player<0||player>=r108Roster(side).length)))){reply(c,'اختر فريقًا ولاعبًا صالحين.');return;}
  if(outcome==='wrong'){
-   if(!attempts.length&&questionRef.pts===600&&typeof window.r109Animation==='function'){
-     const q=questionRef,wasRunning=!!gameTimerInterval;busy=true;stopGameTimer();refresh();let finished=false;
-     const release=()=>{if(finished||current!==q)return;finished=true;attempts.push({side,player,outcome});busy=false;if(wasRunning&&gameTimerSeconds<GAME_TIMER_LIMIT){gameTimerStartedAt=Date.now()-gameTimerSeconds*1000;gameTimerInterval=setInterval(()=>{gameTimerSeconds=Math.min(GAME_TIMER_LIMIT,Math.floor((Date.now()-gameTimerStartedAt)/1000));paintGameTimer();if(gameTimerSeconds>=GAME_TIMER_LIMIT)stopGameTimer()},250);}refresh();};
-     try{window.r109Animation({outcome:'wrong',side,player,pts:q.pts,attempts:[],scores:[score1,score2],names:[team1,team2],rosters:['one','two'].map(r108Roster)},release)}catch(e){release()}return;
-   }
-   attempts.push({side,player,outcome});if(attempts.length<2){refresh();return;}
+   attempts.push({side,player,outcome});
+   if(attempts.length<2){refresh();return;}
  }
  const q=questionRef;busy=true;stopGameTimer();refresh();
  const payload={outcome:outcome==='correct'?'correct':'none',side:outcome==='none'?null:side,player:outcome==='none'?null:player,pts:q.pts,attempts:attempts.map(a=>({...a})),scores:[score1,score2],names:[team1,team2],rosters:[...['one','two'].map(r108Roster)]};
@@ -21096,8 +21092,8 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  }catch(e){console.warn('R111 fallback',e);finish();return true;}
 }
 window.r110Busy=()=>!!running;
-window.r109Animation=(payload,commit)=>{if(!r108Active()||payload.pts!==600){commit();return;}if(running)return;E('r110Actors').replaceChildren();scene(payload,commit);};
-window.r110Local=(outcome,side,player,commit)=>{if(running)return true;if(!r108Active()||!current||current.pts!==600)return false;stopGameTimer();window.r109Animation({outcome,side,player,pts:600,attempts:[],names:[team1,team2],scores:[score1,score2],rosters:[r108Roster('one'),r108Roster('two')]},commit);return true;};
+window.r109Animation=(payload,commit)=>{if(!r108Active()||payload.pts!==600||payload.outcome!=='correct'){commit();return;}if(running)return;E('r110Actors').replaceChildren();scene(payload,commit);};
+window.r110Local=(outcome,side,player,commit)=>{if(running)return true;if(!r108Active()||!current||current.pts!==600)return false;stopGameTimer();if(outcome!=='correct'){commit();return true;}window.r109Animation({outcome,side,player,pts:600,attempts:attempts.map(a=>({...a})),names:[team1,team2],scores:[score1,score2],rosters:[r108Roster('one'),r108Roster('two')]},commit);return true;};
 })();
 </script>
 <style>#r112Sound[hidden]{display:none!important}</style>
