@@ -21353,22 +21353,22 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  // Store the one-use marker in the match statistics, including when skipping the scene.
  if(isVar){matchStats.r111Var=true;}
  const soundButton=E('r112Sound');soundButton.hidden=true;
- let lastVisual=0,source=null,audioStart=0,started=false,starting=false,ctx=null;
+ let lastVisual=0,source=null,audioStart=0,started=false,starting=false,ctx=null, silent=false, lastAudio=0, lastAdvance=0;
  const step=now=>{if(done)return;try{
  let ms=Math.max(0,now-start);
- if(sound){const raw=Math.max(0,(ctx.currentTime-audioStart)*1000);ms=raw+((equal15||equal14||equal13||lead12Sound||tikiSound||lead9Sound||comfortSound)?0:R112_VISUAL_LEAD)*smooth(raw/400)*(1-smooth((raw-(reveal-2200))/2200));if(ctx.state!=='running'){soundButton.textContent='استكمال صوت التعليق';soundButton.hidden=false;}}
+ if(sound&&!silent){const raw=Math.max(0,(ctx.currentTime-audioStart)*1000);ms=raw+((equal15||equal14||equal13||lead12Sound||tikiSound||lead9Sound||comfortSound)?0:R112_VISUAL_LEAD)*smooth(raw/400)*(1-smooth((raw-(reveal-2200))/2200));if(raw>lastAudio+5){lastAudio=raw;lastAdvance=now;}else if(now-lastAdvance>1800){silent=true;start=now-lastVisual;ms=lastVisual;try{source.stop()}catch(e){}soundButton.hidden=true;}}
  lastVisual=Math.max(lastVisual,Math.min(ms,duration));render(lastVisual);if(lastVisual>=duration)finish();else raf=requestAnimationFrame(step);
  }catch(e){console.warn('R121 frame',e);finish()}};
- const begin=()=>{if(done||started)return;started=true;start=performance.now();lastVisual=0;render(0);raf=requestAnimationFrame(step);if(!sound)watch=setTimeout(finish,duration+10000);};
- if(sound){render(0);soundButton.textContent='تشغيل صوت التعليق';let readyTimer=0;
+ const begin=()=>{if(done||started)return;started=true;start=performance.now();lastVisual=0;lastAdvance=start;render(0);raf=requestAnimationFrame(step);watch=setTimeout(finish,duration+10000);};
+ if(sound){render(0);soundButton.textContent='تشغيل صوت التعليق';let readyTimer=0, fallbackTimer=0; const fallback=()=>{if(done||started)return;silent=true;soundButton.hidden=true;begin();};
  const showRetry=()=>{if(done)return;soundButton.hidden=false;};
- cleanupAudio=()=>{clearTimeout(readyTimer);soundButton.onclick=null;if(source){try{source.stop()}catch(e){}try{source.disconnect()}catch(e){}source=null;}};
+ cleanupAudio=()=>{clearTimeout(readyTimer);clearTimeout(fallbackTimer);soundButton.onclick=null;if(source){try{source.stop()}catch(e){}try{source.disconnect()}catch(e){}source=null;}};
  const launch=async()=>{if(done)return;if(started){try{await ctx.resume();if(!done&&ctx.state==='running')soundButton.hidden=true;}catch(e){showRetry()}return;}if(starting)return;starting=true;
- try{ctx=r121AudioContext();const resume=r121Unlock();const buffer=await r121Decode(sound);await resume;if(done)return;if(ctx.state!=='running'){showRetry();return;}source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);audioStart=ctx.currentTime+.075;source.start(audioStart,0,Math.min(buffer.duration,duration/1000));clearTimeout(readyTimer);soundButton.hidden=true;begin();}
- catch(e){console.warn('R121 audio not ready',e);showRetry();}finally{starting=false;}};
+ try{ctx=r121AudioContext();const resume=r121Unlock();const buffer=await r121Decode(sound);await resume;if(done||started)return;if(ctx.state!=='running'){showRetry();return;}source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);audioStart=ctx.currentTime+.075;source.start(audioStart,0,Math.min(buffer.duration,duration/1000));clearTimeout(readyTimer);clearTimeout(fallbackTimer);soundButton.hidden=true;begin();}
+ catch(e){console.warn('R121 audio not ready',e);fallback();}finally{starting=false;}};
  // A blocked autoplay never starts a silent goal; the host can enable sound or skip explicitly.
  soundButton.onclick=()=>{if(done)return;if(starting&&!started){try{r121Unlock().catch(()=>{});}catch(e){}return;}launch();};
- readyTimer=setTimeout(showRetry,900);launch();
+ readyTimer=setTimeout(showRetry,900);fallbackTimer=setTimeout(fallback,3500);launch();
  }else begin();return true;
  }catch(e){console.warn('R111 fallback',e);finish();return true;}
 }
