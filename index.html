@@ -21022,7 +21022,7 @@ const R123_SCENES=[
  {id:'tie-05',group:'special',type:'cross',requiresTie:true,cue:R127_TIE},
  {id:'lead-06',group:'special',type:'long',requiresLead:true,cue:R128_LEAD},
  {id:'lead-08',group:'special',type:'long',requiresLead:true,cue:R131_LEAD},
- {id:'lead-12',group:'special',type:'counter',requiresLead:true,cue:R135_LEAD},
+ {id:'lead-12',group:'special',type:'counter',requiresAhead:true,cue:R135_LEAD},
  {id:'lead-09',group:'special',type:'long',requiresLead:true,cue:R132_LEAD},
  {id:'tiki-11',group:'special',type:'long',minGap:1200,requiresComfort:true,cue:R134_TIKI},
  {id:'gap-10',group:'special',type:'cross',minGap:1400,requiresComfort:true,cue:R133_GAP},
@@ -21031,18 +21031,18 @@ const R123_SCENES=[
 ];
 const R123_HISTORY_KEY='beit-roshn-attack-rotation-v1';
 let r123History={};try{const v=JSON.parse(localStorage.getItem(R123_HISTORY_KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))r123History=v;}catch(e){}
-function r123Choose(group,entries=R123_SCENES,history=r123History,random=Math.random,gap=0,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false){
+function r123Choose(group,entries=R123_SCENES,history=r123History,random=Math.random,gap=0,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false,ahead=false){
  // The special scene is shared across both ordinary and rebound cases; it is never eligible below its threshold.
- const pool=entries.filter(e=>(e.group===group||(group!=='decisive'&&e.group==='special'))&&(!e.requiresVar||varAllowed)&&gap>=(e.minGap||0)&&(!e.requiresComfort||comfort)&&(!e.requiresComeback||comeback)&&(!e.requiresTie||(tied&&gap===0))&&(!e.requiresLead||lead));if(!pool.length)return null;
+ const pool=entries.filter(e=>(e.group===group||(group!=='decisive'&&e.group==='special'))&&(!e.requiresVar||varAllowed)&&gap>=(e.minGap||0)&&(!e.requiresComfort||comfort)&&(!e.requiresComeback||comeback)&&(!e.requiresTie||(tied&&gap===0))&&(!e.requiresLead||lead)&&(!e.requiresAhead||ahead));if(!pool.length)return null;
  const ids=new Set(entries.map(e=>e.id));const old=history.rotation||{};
  let used=Array.isArray(old.used)?[...new Set(old.used.filter(id=>ids.has(id)))]:[...new Set(Object.values(history).flatMap(v=>Array.isArray(v?.used)?v.used:[]).filter(id=>ids.has(id)))];
  const last=typeof old.last==='string'?old.last:history[group]?.last;
- let available=pool.filter(e=>!used.includes(e.id));
+ let available=pool.filter(e=>!used.includes(e.id)&&e.id!==last);
  if(!available.length){const eligible=new Set(pool.map(e=>e.id));used=used.filter(id=>!eligible.has(id));available=pool.filter(e=>e.id!==last);if(!available.length)available=pool;}
  const preferred=available.filter(e=>(tied&&e.requiresTie)||(lead&&e.requiresLead)||(comeback&&e.requiresComeback));const choices=group==='decisive'&&available.some(e=>e.id==='winner-07')?available.filter(e=>e.id==='winner-07'):preferred.length?preferred:available;const entry=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];
  history.rotation={used:[...used,entry.id],last:entry.id};return entry;
 }
-function r123Pick(group,gap,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false){const entry=r123Choose(group,R123_SCENES,r123History,Math.random,gap,comeback,tied,lead,varAllowed,comfort);if(entry){try{localStorage.setItem(R123_HISTORY_KEY,JSON.stringify(r123History));}catch(e){}}return entry;}
+function r123Pick(group,gap,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false,ahead=false){const entry=r123Choose(group,R123_SCENES,r123History,Math.random,gap,comeback,tied,lead,varAllowed,comfort,ahead);if(entry){try{localStorage.setItem(R123_HISTORY_KEY,JSON.stringify(r123History));}catch(e){}}return entry;}
 // Independent long transition: opposition attack, misplaced pass, turnover, wing run, cut inside, low shot.
 const R124_ATTACK_PATHS=[
  [[0,180,235],[1500,195,225],[2900,238,220],[4400,315,180],[6200,435,165],[8000,535,145],[10500,645,165],[13700,700,190]],
@@ -21218,7 +21218,7 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  const decisive=r111Decisive({...payload,scores},idx),selected=selectNames(rosters[idx],payload.player),defending=Array.isArray(rosters[other])?rosters[other]:[];
  const isCounter=attempts.some(a=>a.side!==side&&a.outcome==='wrong');
  const gap=Math.abs(Number(scores[0])-Number(scores[1]));
- const entry=decisive?r123Pick('decisive',gap,false,false,false,!matchStats.r111Var):r123Pick(isCounter?'counter':'direct',Number.isFinite(gap)?gap:0,r125Closing(scores,idx),Number.isFinite(gap)&&gap===0,r128Lead(scores,idx),true,correct&&Number(scores[idx])-Number(scores[other])>=1200);
+ const entry=decisive?r123Pick('decisive',gap,false,false,false,!matchStats.r111Var):r123Pick(isCounter?'counter':'direct',Number.isFinite(gap)?gap:0,r125Closing(scores,idx),Number.isFinite(gap)&&gap===0,correct&&(r128Lead(scores,idx)||Number(scores[idx])>Number(scores[other])),true,correct&&Number(scores[idx])-Number(scores[other])>=1200,correct&&Number(scores[idx])>Number(scores[other]));
  const isVar=entry?.id==='var-confirm';
  let type=R111_TYPES.find(t=>t.id===(entry?.type||(isVar?'post':isCounter?'counter':'long')));
  const sound=entry?.cue||null;
