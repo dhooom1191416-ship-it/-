@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>بيت السلوم | V121</title>
+<title>بيت السلوم | V123</title>
 <style>
 :root {
   --cream:#fff7ea;
@@ -20930,12 +20930,12 @@ function command(d,c){refresh();if(!authorized||c!==conn||!d||d.seq!==seq||!ques
  const payload={outcome:outcome==='correct'?'correct':'none',side:outcome==='none'?null:side,player:outcome==='none'?null:player,pts:q.pts,attempts:attempts.map(a=>({...a})),scores:[score1,score2],names:[team1,team2],rosters:[...['one','two'].map(r108Roster)]};
  let committed=false;const commit=()=>{if(committed||current!==q)return;committed=true;try{if(payload.outcome==='correct')givePoints(side,player,true);else noOneAnswered(true)}finally{busy=false;refresh()}};
  // V110 may supply animation hook; V109 resolves immediately.
- if(typeof window.r109Animation==='function'&&q.pts===600){try{window.r109Animation(payload,commit)}catch(e){commit()}}else commit();
+ if(payload.outcome==='correct'&&typeof window.r109Animation==='function'&&q.pts===600){try{window.r109Animation(payload,commit)}catch(e){commit()}}else commit();
 }
 function incoming(c){if(conn||pending||authFailures>=12){c.on('open',()=>{c.send({type:'denied',message:'الغرفة مشغولة أو يلزم إعادة إنشاء الرابط'});setTimeout(()=>c.close(),250)});return;}pending=c;const timer=setTimeout(()=>{if(pending===c){pending=null;c.close()}},12000);c.on('data',d=>{if(pending===c){clearTimeout(timer);pending=null;if(d?.type!=='auth'||String(d.pin)!==pin){authFailures++;c.send({type:'denied',message:'رمز الدخول غير صحيح'});setTimeout(()=>c.close(),300);return;}conn=c;authorized=true;remoteMode=true;lastSent='';c.send({type:'accepted'});text('r109PairStatus','تم الربط بنجاح');show('r109Pair',false);r108CancelPick(false);if(current&&!el('answerBox').classList.contains('hidden'))toggleAnswer(true);refresh();return;}command(d,c)});const lost=()=>{clearTimeout(timer);if(pending===c)pending=null;if(conn===c){conn=null;authorized=false;lastSent='';text('r109PairStatus','انقطع اتصال الحكم. يمكنه إعادة الدخول بنفس الرابط.');refresh()}};c.on('close',lost);c.on('error',lost);}
 async function host(newRoom=false){if(!isCup())return;show('r109Pair',true);if(!newRoom&&peer?.open&&el('r109Link').value)return;closeNet();cupRef=cup;authFailures=0;const e=epoch;el('r109Link').value='';text('r109Pin','—');text('r109Qr','');if(!/^https?:$/.test(location.protocol)){text('r109PairStatus','ارفع الملف على Vercel وافتح رابط الموقع على الشاشة، ثم امسح الباركود.');return;}try{text('r109PairStatus','جاري تجهيز غرفة الحكم…');room='rsl-'+secure(12);pin=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);await peerLib();if(e!==epoch)return;const p=new Peer(room,{debug:0});peer=p;p.on('open',()=>{if(peer!==p)return;const u=new URL(location.href);u.hash='roshnjudge109='+room;el('r109Link').value=u.href;text('r109Pin',pin);text('r109PairStatus','امسح الباركود ثم أدخل رمز الدخول');load('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js','QRCode').then(()=>{if(peer===p){el('r109Qr').replaceChildren();new QRCode(el('r109Qr'),{text:u.href,width:180,height:180})}}).catch(()=>text('r109Qr','استخدم الرابط المباشر'));});p.on('connection',incoming);p.on('error',()=>{if(peer===p)text('r109PairStatus','تعذر الاتصال بخدمة الربط. اضغط إنشاء رابط جديد.');});p.on('disconnected',()=>{if(peer===p){text('r109PairStatus','انقطع اتصال خدمة الربط.');try{p.reconnect()}catch(e){}}});}catch(e){text('r109PairStatus','تعذر تحميل خدمة الربط. تحقق من الإنترنت.');}}
 function local(){if(!confirm('إنهاء التحكم بالجوال والعودة للتحكم من الشاشة؟'))return;closeNet();remoteMode=false;cupRef=null;show('r109Pair',false);refresh();}
-window.r109Locked=()=>remoteMode&&live();window.r109Open=()=>host();window.r109New=()=>host(true);window.r109Local=local;
+window.r109Attempts=()=>current&&current===questionRef?attempts.map(a=>({...a})):[];window.r109Locked=()=>remoteMode&&live();window.r109Open=()=>host();window.r109New=()=>host(true);window.r109Local=local;
 function send(d){if(phoneReady&&conn?.open&&phoneState?.active){try{conn.send({...d,seq:phoneState.seq});return true}catch(e){}}return false;}
 function phoneRender(s){const changed=phoneState?.seq!==s.seq||JSON.stringify(phoneState?.attempts)!==JSON.stringify(s.attempts);phoneState=s;if(changed){chosenSide=s.attempts.length?(s.attempts[0].side==='one'?'two':'one'):s.turn;chosenPlayer='';phoneBusy=false;}
  text('r109PhoneStatus',s.active?'متصل · '+s.stage:'متصل · بانتظار السؤال');show('r109PhoneQuestion',s.active);if(!s.active){phoneBusy=false;return;}text('r109PhoneTitle',s.title);text('r109PhoneText',s.question);text('r109PhoneAnswer',s.answer);text('r109PhoneTimer',formatGameTimer(s.timer));text('r109PhoneScores',s.names[0]+' '+s.scores[0]+' — '+s.scores[1]+' '+s.names[1]);text('r109PhoneAttempts',s.attempts.length?'تم تسجيل محاولة خاطئة؛ الفرصة للفريق الآخر.':'اختر الفريق واللاعب الذي أجاب.');
@@ -20980,7 +20980,7 @@ const R120_COUNTER={id:'counter-02',duration:27000,shot:7200,goal:7950,src:'data
 const R112_VISUAL_LEAD=380;let r121Context=null;const r121Buffers=new Map();
 function r121AudioContext(){if(!r121Context){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('AudioContext unavailable');r121Context=new AC();}return r121Context;}
 function r121Decode(cue){if(r121Buffers.has(cue.id))return r121Buffers.get(cue.id);const ctx=r121AudioContext();const promise=Promise.resolve().then(()=>{const raw=atob(cue.src.split(',')[1].trim());const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new Promise((resolve,reject)=>{const p=ctx.decodeAudioData(bytes.buffer,resolve,reject);if(p?.catch)p.catch(reject);});});r121Buffers.set(cue.id,promise);promise.catch(()=>{if(r121Buffers.get(cue.id)===promise)r121Buffers.delete(cue.id);});return promise;}
-function r121Unlock(){const ctx=r121AudioContext();const ready=ctx.state==='running'?Promise.resolve():ctx.resume();for(const cue of [R112_AUDIO,R120_COUNTER])r121Decode(cue).catch(()=>{});return ready;}
+function r121Unlock(){const ctx=r121AudioContext();const ready=ctx.state==='running'?Promise.resolve():ctx.resume();for(const entry of R123_SCENES)if(entry.cue)r121Decode(entry.cue).catch(()=>{});return ready;}
 document.addEventListener('click',()=>{if(running||!r108Active())return;try{r121Unlock().catch(()=>{});}catch(e){}},true);
 const R111_TYPES=[
  {id:'tiki',title:'تيكي تاكا',a0:[[230,330],[360,130],[500,340],[640,215]],a1:[[470,310],[590,140],[700,325],[796,250]],passes:[[0,0],[1900,1],[3700,0],[5500,2],[7400,1],[9600,3]],labels:[[0,'بناء الهجمة'],[1900,'تمريرات قصيرة'],[5500,'تبادل سريع للكرة'],[8200,'تمريرة بينية']]},
@@ -21002,12 +21002,24 @@ function r111Decisive(payload,idx){
  }
  return diff+600>remaining && diff<=remaining+600 && !matchStats.r111Var;
 }
-let r111Last='';
-function r111Select(payload,idx){
- const counter=payload.attempts?.some(a=>a.side!==payload.side&&a.outcome==='wrong');
- if(counter)return R111_TYPES[5];
- const pool=R111_TYPES.slice(0,5).filter(t=>t.id!==r111Last);const t=pool[Math.floor(Math.random()*pool.length)];r111Last=t.id;return t;
+// V123: each registered scene binds one unique choreography to one matching commentary.
+// Register only approved, ready-to-play scenes. The shuffle bag persists across matches/reloads.
+const R123_SCENES=[
+ {id:'direct-01',group:'direct',type:'long',cue:R112_AUDIO},
+ {id:'counter-02',group:'counter',type:'counter',cue:R120_COUNTER}
+];
+const R123_HISTORY_KEY='beit-roshn-attack-rotation-v1';
+let r123History={};try{const v=JSON.parse(localStorage.getItem(R123_HISTORY_KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))r123History=v;}catch(e){}
+function r123Choose(group,entries=R123_SCENES,history=r123History,random=Math.random){
+ const pool=entries.filter(e=>e.group===group),ids=new Set(pool.map(e=>e.id));if(!pool.length)return null;
+ const prior=history[group]||{},last=typeof prior.last==='string'?prior.last:null;
+ let used=Array.isArray(prior.used)?[...new Set(prior.used.filter(id=>ids.has(id)))]:[];
+ let available=pool.filter(e=>!used.includes(e.id));
+ if(!available.length){used=[];available=pool.filter(e=>e.id!==last);if(!available.length)available=pool;}
+ const entry=available[Math.min(available.length-1,Math.floor(random()*available.length))];
+ history[group]={used:[...used,entry.id],last:entry.id};return entry;
 }
+function r123Pick(group){const entry=r123Choose(group);if(entry){try{localStorage.setItem(R123_HISTORY_KEY,JSON.stringify(r123History));}catch(e){}}return entry;}
 function selectNames(roster,player){const all=Array.isArray(roster)?roster:[];const fin=Number.isInteger(player)&&all[player]!=null?all[player]:null;const rest=all.filter((_,i)=>i!==player);return {names:[rest[0]||'',rest[1]||'',rest[2]||'',fin||''],fin};}
 function scene(payload,commit){if(running)return false;const overlay=E('r110Attack'),oldFocus=document.activeElement;let raf=0,watch=0,done=false,cleanupAudio=()=>{};const state={finish:null};running=state;const locked=[];
  const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);clearTimeout(watch);cleanupAudio();E('r112Sound').hidden=true;overlay.hidden=true;document.body.classList.remove('r110-playing');E('r117Camera').classList.remove('r119-cheering');for(const [e,was] of locked){if(!was)e.removeAttribute('inert')}running=null;try{commit()}finally{if(oldFocus?.isConnected&&!oldFocus.closest('[hidden],.hidden'))oldFocus.focus();}};state.finish=finish;
@@ -21016,14 +21028,15 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  const names=payload.names||[team1,team2],scores=payload.scores||[score1,score2],rosters=payload.rosters||[[],[]],attempts=payload.attempts||[];
  const side=payload.side||(attempts.length?attempts[attempts.length-1].side:turn),idx=side==='two'?1:0,other=1-idx,correct=payload.outcome==='correct',wrong=payload.outcome==='wrong';
  const isVar=r111Decisive({...payload,scores},idx),selected=selectNames(rosters[idx],payload.player),defending=Array.isArray(rosters[other])?rosters[other]:[];
- let type=r111Select(payload,idx);
- // Until more commentary arrives, every ordinary goal uses the voiced direct scene.
- if(correct&&!isVar&&type.id!=='counter'){type=R111_TYPES.find(t=>t.id==='long');r111Last='long';}
- const sound=correct&&!isVar?(type.id==='counter'?R120_COUNTER:type.id==='long'?R112_AUDIO:null):null;
- const counterSound=sound===R120_COUNTER;
+ const isCounter=attempts.some(a=>a.side!==side&&a.outcome==='wrong');
+ const entry=isVar?null:r123Pick(isCounter?'counter':'direct');
+ let type=R111_TYPES.find(t=>t.id===(entry?.type||(isVar?'post':isCounter?'counter':'long')));
+ const sound=entry?.cue||null;
+ const counterSound=!!sound&&entry?.group==='counter';
  const duration=sound?sound.duration:R111_DURATION,shot=sound?sound.shot:R111_SHOT,reveal=sound?sound.goal:R111_REVEAL;
  if(sound===R112_AUDIO)type={...type,a0:[[250,275],[385,105],[445,370],[520,205]],a1:[[400,282],[505,118],[602,334],[735,240]],passes:[[0,0],[850,1],[1750,0],[2700,2],[3600,1],[4550,2],[5600,3],[shot,3]],labels:[[0,'بداية منظمة'],[850,'مناولة سريعة'],[1750,'لعب من لمسة واحدة'],[2700,'تدوير نظيف للكرة'],[4550,'اختراق بين الخطوط'],[6100,'اللمسة الأخيرة قبل التسديد']]};
- if(counterSound)type={...type,a0:[[230,265],[285,135],[330,365],[390,245]],a1:[[535,280],[682,110],[725,355],[805,248]],passes:[[0,0],[750,0],[1750,1],[2600,0],[3600,2],[4750,3],[shot,3]],labels:[[0,'افتكاك الكرة من الخصم'],[750,'تحول سريع من الدفاع للهجوم'],[1750,'مناولة من لمسة واحدة'],[3600,'انطلاق على الطرف'],[4750,'تمريرة في العمق'],[6100,'مواجهة الحارس'],[6900,'التسديدة!']]};
+ if(sound===R120_COUNTER)type={...type,a0:[[230,265],[285,135],[330,365],[390,245]],a1:[[535,280],[682,110],[725,355],[805,248]],passes:[[0,0],[750,0],[1750,1],[2600,0],[3600,2],[4750,3],[shot,3]],labels:[[0,'افتكاك الكرة من الخصم'],[750,'تحول سريع من الدفاع للهجوم'],[1750,'مناولة من لمسة واحدة'],[3600,'انطلاق على الطرف'],[4750,'تمريرة في العمق'],[6100,'مواجهة الحارس'],[6900,'التسديدة!']]};
+ if(entry?.choreography)type={...type,...entry.choreography};
  const attackColor=idx===0?'#9bbeb1':'#d0b17c',defColor=idx===0?'#d0b17c':'#9bbeb1';
  const attackers=selected.names.map(n=>actor(n,attackColor)),defenders=[0,1,2,3].map(i=>actor(defending[i]||'',defColor)),keeper=actor('', '#a2a8bd',true);
  const mirror=x=>idx===0?x:960-x,place=(e,x,y)=>{const v=`translate(${mirror(x).toFixed(1)} ${y.toFixed(1)})`;if(e._r117pos!==v){e.setAttribute('transform',v);e._r117pos=v;}};
@@ -21093,7 +21106,7 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
 }
 window.r110Busy=()=>!!running;
 window.r109Animation=(payload,commit)=>{if(!r108Active()||payload.pts!==600||payload.outcome!=='correct'){commit();return;}if(running)return;E('r110Actors').replaceChildren();scene(payload,commit);};
-window.r110Local=(outcome,side,player,commit)=>{if(running)return true;if(!r108Active()||!current||current.pts!==600)return false;stopGameTimer();if(outcome!=='correct'){commit();return true;}window.r109Animation({outcome,side,player,pts:600,attempts:attempts.map(a=>({...a})),names:[team1,team2],scores:[score1,score2],rosters:[r108Roster('one'),r108Roster('two')]},commit);return true;};
+window.r110Local=(outcome,side,player,commit)=>{if(running)return true;if(!r108Active()||!current||current.pts!==600)return false;stopGameTimer();if(outcome!=='correct'){commit();return true;}window.r109Animation({outcome,side,player,pts:600,attempts:window.r109Attempts?.()||[],names:[team1,team2],scores:[score1,score2],rosters:[r108Roster('one'),r108Roster('two')]},commit);return true;};
 })();
 </script>
 <style>#r112Sound[hidden]{display:none!important}</style>
