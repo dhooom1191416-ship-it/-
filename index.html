@@ -15936,6 +15936,7 @@ function givePoints(team,player108,remote109=false) {
   if (!current || memoryViewing || current.riyadhLoading || used[current.gi+'-'+current.qi]) return;
   if(r108Active()&&player108===undefined){r108PickPlayer(team);return;}
   if(r108Active()&&player108!==null&&(!Number.isInteger(player108)||player108<0||player108>=r108Roster(team).length))return;
+  if(!remote109&&window.r110Local?.("correct",team,player108,()=>givePoints(team,player108,true)))return;
   stopGameTimer();
   recordMatchAnswer(team,player108);
   if (team === "one") score1 += current.pts;
@@ -15951,6 +15952,7 @@ function givePoints(team,player108,remote109=false) {
 function noOneAnswered(remote109=false) {
   if(window.r109Locked?.()&&!remote109)return;
   if (!current || memoryViewing || current.riyadhLoading) return;
+  if(!remote109&&window.r110Local?.("none",null,null,()=>noOneAnswered(true)))return;
   recordMatchAnswer("none");
   stopGameTimer();
   used[current.gi + "-" + current.qi] = true;
@@ -15962,6 +15964,7 @@ function noOneAnswered(remote109=false) {
 }
 
 function closeModal() {
+  if(window.r110Busy?.())return;
   r108CancelPick(false);
   if(window.buzzStop82)window.buzzStop82();
   if(window.closeTaboo78)window.closeTaboo78();
@@ -15983,6 +15986,7 @@ function score(team, amount) {
 
 let resultPreviousFocus = null;
 function endGame() {
+  if(window.r110Busy?.())return;
   if (!$('najdiResult').classList.contains('hidden')) return;
   if (current) closeModal();
   stopGameTimer();
@@ -20918,9 +20922,16 @@ function command(d,c){refresh();if(!authorized||c!==conn||!d||d.seq!==seq||!ques
  const side=d.side,player=d.player,outcome=d.outcome;
  if(!['correct','wrong','none'].includes(outcome))return;
  if(outcome!=='none'&&(!['one','two'].includes(side)||attempts.some(a=>a.side===side)||(player!==null&&(!Number.isInteger(player)||player<0||player>=r108Roster(side).length)))){reply(c,'اختر فريقًا ولاعبًا صالحين.');return;}
- if(outcome==='wrong'){attempts.push({side,player,outcome});if(attempts.length<2){refresh();return;}}
+ if(outcome==='wrong'){
+   if(!attempts.length&&questionRef.pts===600&&typeof window.r109Animation==='function'){
+     const q=questionRef,wasRunning=!!gameTimerInterval;busy=true;stopGameTimer();refresh();let finished=false;
+     const release=()=>{if(finished||current!==q)return;finished=true;attempts.push({side,player,outcome});busy=false;if(wasRunning&&gameTimerSeconds<GAME_TIMER_LIMIT){gameTimerStartedAt=Date.now()-gameTimerSeconds*1000;gameTimerInterval=setInterval(()=>{gameTimerSeconds=Math.min(GAME_TIMER_LIMIT,Math.floor((Date.now()-gameTimerStartedAt)/1000));paintGameTimer();if(gameTimerSeconds>=GAME_TIMER_LIMIT)stopGameTimer()},250);}refresh();};
+     try{window.r109Animation({outcome:'wrong',side,player,pts:q.pts,attempts:[],scores:[score1,score2],names:[team1,team2],rosters:['one','two'].map(r108Roster)},release)}catch(e){release()}return;
+   }
+   attempts.push({side,player,outcome});if(attempts.length<2){refresh();return;}
+ }
  const q=questionRef;busy=true;stopGameTimer();refresh();
- const payload={outcome:outcome==='correct'?'correct':'none',side:outcome==='correct'?side:null,player:outcome==='correct'?player:null,pts:q.pts,attempts:attempts.map(a=>({...a})),scores:[score1,score2],names:[team1,team2],rosters:[...['one','two'].map(r108Roster)]};
+ const payload={outcome:outcome==='correct'?'correct':'none',side:outcome==='none'?null:side,player:outcome==='none'?null:player,pts:q.pts,attempts:attempts.map(a=>({...a})),scores:[score1,score2],names:[team1,team2],rosters:[...['one','two'].map(r108Roster)]};
  let committed=false;const commit=()=>{if(committed||current!==q)return;committed=true;try{if(payload.outcome==='correct')givePoints(side,player,true);else noOneAnswered(true)}finally{busy=false;refresh()}};
  // V110 may supply animation hook; V109 resolves immediately.
  if(typeof window.r109Animation==='function'&&q.pts===600){try{window.r109Animation(payload,commit)}catch(e){commit()}}else commit();
@@ -20941,6 +20952,49 @@ if(match){show('r109Phone',true);document.body.style.overflow='hidden';for(const
 else{el('r109Copy').onclick=async()=>{const i=el('r109Link');if(!i.value)return;try{await navigator.clipboard.writeText(i.value);text('r109PairStatus','تم نسخ الرابط')}catch(e){i.select();text('r109PairStatus','انسخ الرابط المحدد')}};setInterval(refresh,350);refresh();}
 })();
 
+</script>
+
+<style>#r110Attack{position:fixed;inset:0;z-index:2147483100;background:radial-gradient(ellipse at 50% 15%,#34483d 0,#15251e 48%,#0a1510 100%);color:#f0eee5;display:flex;align-items:center;justify-content:center;overflow:auto;padding:clamp(8px,2vw,28px);box-sizing:border-box;font-family:var(--r107-font,Tahoma,Arial,sans-serif);direction:rtl}
+#r110Attack[hidden]{display:none!important}#r110Attack *{box-sizing:border-box}.r110-shell{width:min(1240px,100%);display:grid;gap:clamp(6px,1.4vh,15px)}.r110-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#cbb68e;font-size:clamp(12px,1.5vw,21px);font-weight:700}.r110-scoreboard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#14231c;border:1px solid #526253;border-radius:15px;padding:clamp(8px,1.4vw,18px);gap:clamp(8px,2vw,25px);text-align:center;box-shadow:0 10px 35px #0003}.r110-team{min-width:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:clamp(14px,2.1vw,30px);font-weight:700}.r110-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r110-team b{font-size:clamp(20px,3vw,44px);font-variant-numeric:tabular-nums;color:#f1ede0;min-width:2ch}.r110-dot{width:12px;height:12px;border-radius:50%;flex:none;background:#a8bbaf}.r110-team:last-child .r110-dot{background:#c7aa75}.r110-chip{color:#cbb68e;font-size:clamp(11px,1.5vw,20px);border:1px solid #615e4e;padding:5px 12px;border-radius:30px;white-space:nowrap}.r110-field{position:relative;background:#15291f;border:1px solid #647260;border-radius:18px;overflow:hidden;box-shadow:0 12px 44px #0005}.r110-field svg{width:100%;height:auto;max-height:58vh;display:block;margin:auto;direction:ltr}.r110-caption{position:absolute;top:9px;left:50%;transform:translateX(-50%);background:#101e18e8;border:1px solid #7b8066;border-radius:30px;color:#eee7d5;padding:5px 17px;font-size:clamp(11px,1.5vw,18px);white-space:nowrap}.r110-result{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse,#10251be8 0,#0a1711c9 40%,#0a17114a 100%);padding:14px;gap:5px}.r110-result strong{font-size:clamp(32px,6vw,88px);line-height:1.12;color:#e1c89a;text-shadow:0 4px 25px #0009}.r110-result span{font-size:clamp(15px,3vw,38px);color:#f2eee3;font-weight:700}.r110-result small{font-size:clamp(12px,2vw,25px);color:#bdcbbd}.r110-bottom{display:flex;align-items:center;gap:12px;justify-content:space-between;color:#d5d9ce;font-size:clamp(11px,1.5vw,17px)}.r110-progress{flex:1;height:4px;border-radius:10px;background:#526052;overflow:hidden}.r110-progress i{height:100%;display:block;width:0;background:#cbb68e}.r110-bottom button{background:#293c30;color:#f0ede1;border:1px solid #657465;padding:8px 17px;border-radius:9px;font:inherit;cursor:pointer}.r110-bottom button:focus-visible{outline:2px solid #d7bf8e;outline-offset:3px}@media(max-width:600px){.r110-team{gap:5px;flex-wrap:wrap}.r110-chip{padding:4px 7px}.r110-field{border-radius:10px}.r110-top{font-size:12px}.r110-dot{width:8px;height:8px}.r110-caption{top:3px;padding:3px 8px}}
+</style>
+<section id="r110Attack" hidden role="dialog" aria-modal="true" aria-label="هجمة الـ600" tabindex="-1"><div class="r110-shell">
+<div class="r110-top"><span>دوري روشن · بيت السلوم</span><span id="r110Stage">هجمة الـ600</span></div>
+<div class="r110-scoreboard"><div class="r110-team"><i class="r110-dot"></i><span id="r110Team1"></span><b id="r110Score1"></b></div><div class="r110-chip">600 نقطة</div><div class="r110-team"><i class="r110-dot"></i><span id="r110Team2"></span><b id="r110Score2"></b></div></div>
+<div class="r110-field"><svg id="r110Pitch" viewBox="0 0 960 500" role="img" aria-label="ملعب كرة قدم متحرك"><defs><linearGradient id="r110Grass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#41654a"/><stop offset="1" stop-color="#294a35"/></linearGradient><pattern id="r110Stripe" width="128" height="500" patternUnits="userSpaceOnUse"><rect width="64" height="500" fill="#e4e8cd" opacity=".045"/></pattern><pattern id="r110Net" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H9V9" fill="none" stroke="#dfdfd0" stroke-width=".7" opacity=".55"/></pattern></defs><rect width="960" height="500" fill="#16291e"/><rect x="35" y="31" width="890" height="438" rx="5" fill="url(#r110Grass)"/><rect x="35" y="31" width="890" height="438" fill="url(#r110Stripe)"/><g stroke="#d7e2ca" stroke-width="2" opacity=".75" fill="none"><rect x="49" y="43" width="862" height="414"/><path d="M480 43V457M49 124H199V376H49M49 196H105V304H49M911 124H761V376H911M911 196H855V304H911"/><circle cx="480" cy="250" r="64"/><path d="M199 200Q248 250 199 300M761 200Q712 250 761 300"/><circle cx="480" cy="250" r="2" fill="#d7e2ca"/><circle cx="143" cy="250" r="2" fill="#d7e2ca"/><circle cx="817" cy="250" r="2" fill="#d7e2ca"/></g><g fill="url(#r110Net)" stroke="#e4e6d8" stroke-width="2"><rect x="25" y="215" width="24" height="70"/><rect x="911" y="215" width="24" height="70"/></g><g id="r110Actors"></g><g id="r110Ball"><ellipse cy="5" rx="7" ry="3" fill="#111" opacity=".4"/><circle r="6.5" fill="#f7f5e7" stroke="#213128" stroke-width="1"/><path d="M0 -3L3 -1L2 3H-2L-3 -1Z" fill="#28372c"/></g></svg><div class="r110-caption" id="r110Caption">هجمة في الطريق...</div><div class="r110-result" id="r110Result" hidden aria-live="polite"><strong id="r110ResultTitle"></strong><span id="r110ResultName"></span><small id="r110ResultDetail"></small></div></div>
+<div class="r110-bottom"><span>عرض الهجمة</span><div class="r110-progress"><i id="r110Progress"></i></div><button type="button" id="r110Skip">تخطي اللقطة</button></div></div></section>
+
+<script>(()=>{
+'use strict';
+const E=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';let running=null;
+const put=(id,value)=>E(id).textContent=String(value??'');
+const clamp=(x)=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
+const svg=(tag,attrs)=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
+const short=s=>Array.from(String(s||'')).slice(0,18).join('');
+function actor(name,color,goalie=false){const g=svg('g',{});g.append(svg('ellipse',{cy:9,rx:14,ry:6,fill:'#101e16',opacity:'.36'}),svg('circle',{r:12,fill:color,stroke:'#e8e6d8','stroke-width':1.8}),svg('circle',{cy:-3,r:3.4,fill:'#e9e3cd',opacity:'.9'}));const tag=svg('rect',{x:-62,y:17,width:124,height:24,rx:6,fill:'#14251d',opacity:'.96'}),label=svg('text',{x:0,y:34,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#f3eee2',direction:'rtl'});label.textContent=short(name);if(name)g.append(tag,label);E('r110Actors').append(g);return g;}
+function selectNames(roster,player){const all=Array.isArray(roster)?roster:[];const fin=Number.isInteger(player)&&all[player]!=null?all[player]:null;const rest=all.filter((_,i)=>i!==player);const names=[];for(let i=0;i<3;i++)names.push(rest[i%Math.max(1,rest.length)]||fin||'');names.push(fin||rest[3%Math.max(1,rest.length)]||'');return {names,fin};}
+function scene(payload,commit){if(running)return false;const overlay=E('r110Attack'),oldFocus=document.activeElement;let raf=0,watch=0,done=false;const state={finish:null};running=state;
+ const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);clearTimeout(watch);overlay.hidden=true;document.body.classList.remove('r110-playing');for(const [e,was] of locked){if(!was)e.removeAttribute('inert')}running=null;try{commit()}finally{if(oldFocus?.isConnected&&!oldFocus.closest('[hidden],.hidden'))oldFocus.focus();}};state.finish=finish;
+ const locked=[];for(const el of document.body.children){if(el!==overlay&&!['SCRIPT','STYLE','LINK'].includes(el.tagName)){locked.push([el,el.hasAttribute('inert')]);el.setAttribute('inert','');}}
+ try{
+ const names=payload.names||[team1,team2],scores=payload.scores||[score1,score2],rosters=payload.rosters||[[],[]],attempts=payload.attempts||[];
+ const side=payload.side|| (attempts.length?attempts[attempts.length-1].side:turn),idx=side==='two'?1:0,other=1-idx,correct=payload.outcome==='correct',wrong=payload.outcome==='wrong',none=!correct&&!wrong;
+ const selected=selectNames(rosters[idx],payload.player);const defending=Array.isArray(rosters[other])?rosters[other]:[];const attackColor=idx===0?'#8ea99f':'#c7aa75',defColor=idx===0?'#c7aa75':'#8ea99f';
+ const attackers=selected.names.map(n=>actor(n,attackColor)),defenders=[0,1,2,3].map(i=>actor(defending[i]||'',defColor)),keeper=actor('', '#a2a8bd',true); // clear old actors before creating new scene, below by removing previous children
+ const mirror=x=>idx===0?x:960-x;const place=(e,x,y)=>e.setAttribute('transform',`translate(${mirror(x)} ${y})`);
+ put('r110Team1',names[0]);put('r110Team2',names[1]);put('r110Score1',scores[0]);put('r110Score2',scores[1]);put('r110Stage','هجمة الـ600 · '+cupRoundName(cupMatch.r));put('r110Caption','بناء الهجمة');E('r110Result').hidden=true;E('r110Progress').style.width='0%';overlay.hidden=false;document.body.classList.add('r110-playing');E('r110Skip').onclick=finish;E('r110Skip').focus();
+ const a0=[[290,307],[411,143],[533,343],[651,235]],a1=[[410,307],[529,155],[646,320],[795,250]],d0=[[478,205],[598,108],[675,344],[754,224]],d1=[[540,248],[657,177],[735,322],[836,285]];
+ const total=6500,shot=4050,reveal=4700;let start=performance.now(),shown=false;
+ const render=ms=>{const move=smooth(ms/shot),pos=a0.map((p,i)=>[lerp(p[0],a1[i][0],move),lerp(p[1],a1[i][1],move)]);attackers.forEach((e,i)=>place(e,...pos[i]));defenders.forEach((e,i)=>place(e,lerp(d0[i][0],d1[i][0],move),lerp(d0[i][1],d1[i][1],move)));const dive=smooth((ms-shot)/600);place(keeper,885,250+(correct?46:-30)*dive);
+ let bx,by;const segments=[0,1250,2600,shot];if(ms<shot){let n=ms<segments[1]?0:ms<segments[2]?1:2;let f=smooth((ms-segments[n])/(segments[n+1]-segments[n]));const from=pos[n],to=pos[n+1];bx=lerp(from[0]+13,to[0]+13,f);by=lerp(from[1]-6,to[1]-6,f)-14*Math.sin(Math.PI*f);}else{const f=clamp((ms-shot)/650),end=correct?[924,229]:[919,167];bx=lerp(a1[3][0]+13,end[0],f);by=lerp(a1[3][1]-6,end[1],f)-18*Math.sin(Math.PI*f);}place(E('r110Ball'),bx,by);E('r110Progress').style.width=100*clamp(ms/total)+'%';if(ms>=shot)put('r110Caption','التسديدة...');else if(ms>=2600)put('r110Caption','فرصة أمام المرمى');else if(ms>=1250)put('r110Caption','تمريرات متبادلة');
+ if(ms>=reveal&&!shown){shown=true;put('r110ResultTitle',correct?'هدف!':'ضاعت الفرصة');put('r110ResultName',correct?(selected.fin||names[idx]):wrong?names[idx]:'لا أحد');put('r110ResultDetail',correct?names[idx]+' · +600 نقطة':wrong?'الفرصة للفريق الآخر':'لا تُحتسب نقاط');if(correct)put(idx===0?'r110Score1':'r110Score2',Number(scores[idx])+600);E('r110Result').hidden=false;}
+ };
+ const step=now=>{if(done)return;try{let ms=Math.max(0,now-start);render(Math.min(ms,total));if(ms>=total)finish();else raf=requestAnimationFrame(step)}catch(e){console.warn('R110 frame',e);finish()}};render(0);raf=requestAnimationFrame(step);watch=setTimeout(finish,total+1800);return true;
+ }catch(e){console.warn('R110 fallback',e);finish();return true;}
+}
+window.r110Busy=()=>!!running;
+window.r109Animation=(payload,commit)=>{if(!r108Active()||payload.pts!==600){commit();return;}if(running)return;E('r110Actors').replaceChildren();scene(payload,commit);};
+window.r110Local=(outcome,side,player,commit)=>{if(running)return true;if(!r108Active()||!current||current.pts!==600)return false;stopGameTimer();window.r109Animation({outcome,side,player,pts:600,attempts:[],names:[team1,team2],scores:[score1,score2],rosters:[r108Roster('one'),r108Roster('two')]},commit);return true;};
+})();
 </script>
 </body>
 </html>
