@@ -20974,14 +20974,14 @@ function actor(name,color,goalie=false){const g=svg('g',{});g.append(svg('ellips
 // V111: independent scene choreography, 15 seconds from start to commit.
 const R111_DURATION=15000,R111_SHOT=9600,R111_REVEAL=11200;
 // V112: replaceable sound cue with its own timing, only for successful direct attacks.
-const R112_AUDIO={id:'long-01',duration:25000,shot:7150,goal:7900,src:'roshn_attack_01.mp3 '};
+const R112_AUDIO={id:'long-01',duration:25000,shot:7150,goal:7900,src:'roshn_attack_01.mp3'};
 const R120_COUNTER={id:'counter-02',duration:27000,shot:7200,goal:7950,src:'roshn_attack_02.mp3'};
 // V121: decode each independent commentary once and unlock audio on the HOST only.
 const R112_VISUAL_LEAD=380;let r121Context=null;const r121Buffers=new Map();
 function r121AudioContext(){if(!r121Context){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('AudioContext unavailable');r121Context=new AC();}return r121Context;}
 function r121Decode(cue){if(r121Buffers.has(cue.id))return r121Buffers.get(cue.id);const ctx=r121AudioContext();const promise=Promise.resolve().then(async()=>{let bytes;if(cue.src.startsWith('data:')){const raw=atob(cue.src.split(',')[1].trim());const data=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);bytes=data.buffer;}else{const response=await fetch(new URL(cue.src,document.baseURI));if(!response.ok)throw Error('Audio HTTP '+response.status);bytes=await response.arrayBuffer();}return new Promise((resolve,reject)=>{const p=ctx.decodeAudioData(bytes,resolve,reject);if(p?.catch)p.catch(reject);});});r121Buffers.set(cue.id,promise);promise.catch(()=>{if(r121Buffers.get(cue.id)===promise)r121Buffers.delete(cue.id);});return promise;}
 function r121Unlock(){const ctx=r121AudioContext();const ready=ctx.state==='running'?Promise.resolve():ctx.resume();for(const entry of R123_SCENES)if(entry.cue)r121Decode(entry.cue).catch(()=>{});return ready;}
-document.addEventListener('click',()=>{if(running||!r108Active())return;try{r121Unlock().catch(()=>{});}catch(e){}},true);
+
 const R111_TYPES=[
  {id:'tiki',title:'تيكي تاكا',a0:[[230,330],[360,130],[500,340],[640,215]],a1:[[470,310],[590,140],[700,325],[796,250]],passes:[[0,0],[1900,1],[3700,0],[5500,2],[7400,1],[9600,3]],labels:[[0,'بناء الهجمة'],[1900,'تمريرات قصيرة'],[5500,'تبادل سريع للكرة'],[8200,'تمريرة بينية']]},
  {id:'solo',title:'انفراد',a0:[[270,315],[360,130],[460,350],[520,250]],a1:[[470,310],[580,110],[660,355],[817,250]],passes:[[0,0],[2800,1],[5400,3],[9600,3]],labels:[[0,'بناء الهجمة'],[2800,'تمريرة في العمق'],[5400,'انطلاق نحو المرمى'],[8200,'مواجهة الحارس']]},
@@ -21353,22 +21353,23 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  // Store the one-use marker in the match statistics, including when skipping the scene.
  if(isVar){matchStats.r111Var=true;}
  const soundButton=E('r112Sound');soundButton.hidden=true;
- let lastVisual=0,source=null,audioStart=0,started=false,starting=false,ctx=null, silent=false, lastAudio=0, lastAdvance=0;
+ let lastVisual=0,started=false,silent=false,lastAudio=0,lastAdvance=0,media=null;
  const step=now=>{if(done)return;try{
  let ms=Math.max(0,now-start);
- if(sound&&!silent){const raw=Math.max(0,(ctx.currentTime-audioStart)*1000);ms=raw+((equal15||equal14||equal13||lead12Sound||tikiSound||lead9Sound||comfortSound)?0:R112_VISUAL_LEAD)*smooth(raw/400)*(1-smooth((raw-(reveal-2200))/2200));if(raw>lastAudio+5){lastAudio=raw;lastAdvance=now;}else if(now-lastAdvance>1800){silent=true;start=now-lastVisual;ms=lastVisual;try{source.stop()}catch(e){}soundButton.hidden=true;}}
+ if(media&&!silent){const raw=media.currentTime*1000;ms=raw;if(raw>lastAudio+5){lastAudio=raw;lastAdvance=now;}else if(media.ended||now-lastAdvance>1800){silent=true;start=now-lastVisual;ms=lastVisual;media.pause();soundButton.hidden=false;}}
  lastVisual=Math.max(lastVisual,Math.min(ms,duration));render(lastVisual);if(lastVisual>=duration)finish();else raf=requestAnimationFrame(step);
- }catch(e){console.warn('R121 frame',e);finish()}};
+ }catch(e){console.warn('audio frame',e);finish()}};
  const begin=()=>{if(done||started)return;started=true;start=performance.now();lastVisual=0;lastAdvance=start;render(0);raf=requestAnimationFrame(step);watch=setTimeout(finish,duration+10000);};
- if(sound){render(0);soundButton.textContent='تشغيل صوت التعليق';let readyTimer=0, fallbackTimer=0; const fallback=()=>{if(done||started)return;silent=true;soundButton.hidden=true;begin();};
- const showRetry=()=>{if(done)return;soundButton.hidden=false;};
- cleanupAudio=()=>{clearTimeout(readyTimer);clearTimeout(fallbackTimer);soundButton.onclick=null;if(source){try{source.stop()}catch(e){}try{source.disconnect()}catch(e){}source=null;}};
- const launch=async()=>{if(done)return;if(started){try{await ctx.resume();if(!done&&ctx.state==='running')soundButton.hidden=true;}catch(e){showRetry()}return;}if(starting)return;starting=true;
- try{ctx=r121AudioContext();const resume=r121Unlock();const buffer=await r121Decode(sound);await resume;if(done||started)return;if(ctx.state!=='running'){showRetry();return;}source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);audioStart=ctx.currentTime+.075;source.start(audioStart,0,Math.min(buffer.duration,duration/1000));clearTimeout(readyTimer);clearTimeout(fallbackTimer);soundButton.hidden=true;begin();}
- catch(e){console.warn('R121 audio not ready',e);fallback();}finally{starting=false;}};
- // A blocked autoplay never starts a silent goal; the host can enable sound or skip explicitly.
- soundButton.onclick=()=>{if(done)return;if(starting&&!started){try{r121Unlock().catch(()=>{});}catch(e){}return;}launch();};
- readyTimer=setTimeout(showRetry,900);fallbackTimer=setTimeout(fallback,3500);launch();
+ if(sound){render(0);soundButton.textContent='تشغيل صوت التعليق';soundButton.hidden=false;
+ media=new Audio(sound.src.trim());media.preload='auto';media.volume=1;media.muted=false;
+ let timer=0,attempt=0;
+ const fallback=()=>{if(done||started)return;silent=true;media.pause();begin();soundButton.hidden=false;};
+ const launch=()=>{if(done)return;const token=++attempt;clearTimeout(timer);if(started){try{media.currentTime=lastVisual/1000;}catch(e){}}else{timer=setTimeout(fallback,3500);}
+ try{const p=media.play();if(p&&p.catch)p.catch(e=>{if(token!==attempt||done)return;console.warn('commentary playback',e);fallback();soundButton.hidden=false;});}catch(e){fallback();}};
+ media.addEventListener('playing',()=>{if(done){media.pause();return;}clearTimeout(timer);if(started&&silent){try{media.currentTime=lastVisual/1000;}catch(e){}}silent=false;lastAdvance=performance.now();soundButton.hidden=true;begin();});
+ media.addEventListener('error',()=>{fallback();soundButton.hidden=false;});
+ cleanupAudio=()=>{clearTimeout(timer);soundButton.onclick=null;media.pause();media.removeAttribute('src');media.load();};
+ soundButton.onclick=launch;launch();
  }else begin();return true;
  }catch(e){console.warn('R111 fallback',e);finish();return true;}
 }
