@@ -21022,8 +21022,8 @@ const R142_COMEBACK={id:'comeback-19',duration:29033,shot:5660,goal:6500,src:'ro
 const R141_COMEBACK={id:'comeback-18',duration:46700,shot:3250,goal:3750,src:'roshn_attack_18.mp3'};
 const R140_EQUAL={id:'equal-17',duration:35900,shot:7200,goal:8250,src:'roshn_attack_17.mp3'};
 const R123_SCENES=[
- {id:'comeback-19',group:'special',type:'cross',requiresComeback:true,minGap:1200,cue:R142_COMEBACK},
- {id:'comeback-18',group:'special',type:'cross',requiresComeback:true,minGap:1200,cue:R141_COMEBACK},
+ {id:'comeback-19',group:'special',type:'cross',requiresComeback:true,minGap:601,cue:R142_COMEBACK},
+ {id:'comeback-18',group:'special',type:'cross',requiresComeback:true,minGap:601,cue:R141_COMEBACK},
  {id:'equal-17',group:'special',type:'long',requiresEqual:true,cue:R140_EQUAL},
  {id:'equal-16',group:'special',type:'long',requiresEqual:true,cue:R139_EQUAL},
  {id:'equal-15',group:'special',type:'long',requiresEqual:true,cue:R138_EQUAL},
@@ -21049,7 +21049,8 @@ function r123Choose(group,entries=R123_SCENES,history=r123History,random=Math.ra
  // The special scene is shared across both ordinary and rebound cases; it is never eligible below its threshold.
  let pool=entries.filter(e=>(e.group===group||(group!=='decisive'&&e.group==='special'))&&(!e.requiresVar||varAllowed)&&gap>=(e.minGap||0)&&(!e.requiresComfort||comfort)&&(!e.requiresComeback||comeback)&&(e.id!=='comeback-18'||gap>600)&&(!e.requiresTie||(tied&&gap===0))&&(!e.requiresLead||lead)&&(!e.requiresAhead||ahead)&&(!e.requiresEqual||equal));if(!pool.length)return null;
  if(comeback&&group!=='decisive'){
-  const dedicated=pool.filter(e=>e.requiresComeback);
+  const newer=pool.filter(e=>e.id==='comeback-18'||e.id==='comeback-19');
+  const dedicated=newer.length?newer:pool.filter(e=>e.requiresComeback);
   if(dedicated.length)pool=dedicated;
  }
  const ids=new Set(entries.map(e=>e.id));const old=history.rotation||{};
