@@ -21022,8 +21022,8 @@ const R142_COMEBACK={id:'comeback-19',duration:29033,shot:4050,goal:4650,src:'ro
 const R141_COMEBACK={id:'comeback-18',duration:46700,shot:3250,goal:3750,src:'roshn_attack_18.mp3'};
 const R140_EQUAL={id:'equal-17',duration:35900,shot:7200,goal:8250,src:'roshn_attack_17.mp3'};
 const R123_SCENES=[
- {id:'comeback-19',group:'special',type:'cross',requiresComeback:true,cue:R142_COMEBACK},
- {id:'comeback-18',group:'special',type:'cross',requiresComeback:true,cue:R141_COMEBACK},
+ {id:'comeback-19',group:'special',type:'cross',requiresComeback:true,minGap:1200,cue:R142_COMEBACK},
+ {id:'comeback-18',group:'special',type:'cross',requiresComeback:true,minGap:1200,cue:R141_COMEBACK},
  {id:'equal-17',group:'special',type:'long',requiresEqual:true,cue:R140_EQUAL},
  {id:'equal-16',group:'special',type:'long',requiresEqual:true,cue:R139_EQUAL},
  {id:'equal-15',group:'special',type:'long',requiresEqual:true,cue:R138_EQUAL},
@@ -21047,7 +21047,11 @@ const R123_HISTORY_KEY='beit-roshn-attack-rotation-v1';
 let r123History={};try{const v=JSON.parse(localStorage.getItem(R123_HISTORY_KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))r123History=v;}catch(e){}
 function r123Choose(group,entries=R123_SCENES,history=r123History,random=Math.random,gap=0,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false,ahead=false,equal=false){
  // The special scene is shared across both ordinary and rebound cases; it is never eligible below its threshold.
- const pool=entries.filter(e=>(e.group===group||(group!=='decisive'&&e.group==='special'))&&(!e.requiresVar||varAllowed)&&gap>=(e.minGap||0)&&(!e.requiresComfort||comfort)&&(!e.requiresComeback||comeback)&&(e.id!=='comeback-18'||gap>600)&&(!e.requiresTie||(tied&&gap===0))&&(!e.requiresLead||lead)&&(!e.requiresAhead||ahead)&&(!e.requiresEqual||equal));if(!pool.length)return null;
+ let pool=entries.filter(e=>(e.group===group||(group!=='decisive'&&e.group==='special'))&&(!e.requiresVar||varAllowed)&&gap>=(e.minGap||0)&&(!e.requiresComfort||comfort)&&(!e.requiresComeback||comeback)&&(e.id!=='comeback-18'||gap>600)&&(!e.requiresTie||(tied&&gap===0))&&(!e.requiresLead||lead)&&(!e.requiresAhead||ahead)&&(!e.requiresEqual||equal));if(!pool.length)return null;
+ if(comeback&&group!=='decisive'){
+  const dedicated=pool.filter(e=>e.requiresComeback);
+  if(dedicated.length)pool=dedicated;
+ }
  const ids=new Set(entries.map(e=>e.id));const old=history.rotation||{};
  let used=Array.isArray(old.used)?[...new Set(old.used.filter(id=>ids.has(id)))]:[...new Set(Object.values(history).flatMap(v=>Array.isArray(v?.used)?v.used:[]).filter(id=>ids.has(id)))];
  const last=typeof old.last==='string'?old.last:history[group]?.last;
@@ -21256,7 +21260,7 @@ const R132_A=[[[0,350,240],[1800,405,245],[3500,480,250],[5500,610,255],[8200,77
 const R132_D=[[[0,475,105],[4000,680,115],[6500,795,120],[7200,800,140],[7700,790,155],[8750,825,190]],[[0,510,230],[4000,680,230],[8200,840,235]],[[0,530,330],[4000,700,330],[8200,865,300]],[[0,550,170],[4000,710,180],[8200,850,190]]];
 function r132Moment(t){if(t<11000)return Math.min(t,8750);if(t<17000)return Math.min(8750,4000+(t-11000)*.85);if(t<27000)return Math.min(8750,6500+(t-17000)*.45);return Math.min(8750,5500+(t-27000)*.48);}
 function r132Ball(t){const foot=(i,m)=>{const p=r124At(R132_A[i],m);return [p[0]+13,p[1]-6]};const fly=(a,b,u,v,arc=0)=>{const f=clamp((t-u)/(v-u));return [lerp(a[0],b[0],f),lerp(a[1],b[1],f)-arc*Math.sin(Math.PI*f)]};if(t<2200)return foot(0,t);if(t<4200)return fly(foot(0,2200),foot(3,4200),2200,4200,35);if(t<8200)return foot(3,t);return fly(foot(3,8200),[924,285],8200,8750,18);}
-function r125Closing(scores,idx){const gap=Number(scores[1-idx])-Number(scores[idx]);return Number.isFinite(gap)&&gap>=600&&gap<=1200;}
+function r125Closing(scores,idx){const gap=Number(scores[1-idx])-Number(scores[idx]);return Number.isFinite(gap)&&gap>600;}
 function selectNames(roster,player){const all=Array.isArray(roster)?roster:[];const fin=Number.isInteger(player)&&all[player]!=null?all[player]:null;const rest=all.filter((_,i)=>i!==player);return {names:[rest[0]||'',rest[1]||'',rest[2]||'',fin||''],fin};}
 function scene(payload,commit){if(running)return false;const overlay=E('r110Attack'),oldFocus=document.activeElement;let raf=0,watch=0,done=false,cleanupAudio=()=>{};const state={finish:null};running=state;const locked=[];
  const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);clearTimeout(watch);cleanupAudio();E('r112Sound').hidden=true;overlay.hidden=true;document.body.classList.remove('r110-playing');E('r117Camera').classList.remove('r119-cheering');for(const [e,was] of locked){if(!was)e.removeAttribute('inert')}running=null;try{commit()}finally{if(oldFocus?.isConnected&&!oldFocus.closest('[hidden],.hidden'))oldFocus.focus();}};state.finish=finish;
@@ -21267,7 +21271,7 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  const decisive=r111Decisive({...payload,scores},idx),selected=selectNames(rosters[idx],payload.player),defending=Array.isArray(rosters[other])?rosters[other]:[];
  const isCounter=attempts.some(a=>a.side!==side&&a.outcome==='wrong');
  const gap=Math.abs(Number(scores[0])-Number(scores[1]));
- const entry=decisive?r123Pick('decisive',gap,false,false,false,!matchStats.r111Var):r123Pick(isCounter?'counter':'direct',Number.isFinite(gap)?gap:0,r125Closing(scores,idx),Number.isFinite(gap)&&gap===0,correct&&(r128Lead(scores,idx)||Number(scores[idx])>Number(scores[other])),true,correct&&Number(scores[idx])-Number(scores[other])>=1200,correct&&Number(scores[idx])>Number(scores[other]),correct&&Number(scores[other])-Number(scores[idx])===600);
+ const entry=decisive?r123Pick('decisive',gap,false,false,false,!matchStats.r111Var):r123Pick(isCounter?'counter':'direct',Number.isFinite(gap)?gap:0,correct&&r125Closing(scores,idx),Number.isFinite(gap)&&gap===0,correct&&(r128Lead(scores,idx)||Number(scores[idx])>Number(scores[other])),true,correct&&Number(scores[idx])-Number(scores[other])>=1200,correct&&Number(scores[idx])>Number(scores[other]),correct&&Number(scores[other])-Number(scores[idx])===600);
  const isVar=entry?.id==='var-confirm';
  let type=R111_TYPES.find(t=>t.id===(entry?.type||(isVar?'post':isCounter?'counter':'long')));
  const sound=entry?.cue||null;
