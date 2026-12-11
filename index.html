@@ -21746,5 +21746,29 @@ window.r110Local=(outcome,side,player,commit)=>{if(running)return true;if(!r108A
 #football105Menu .football105-menu-shell{max-width:1050px!important;margin:auto!important;padding:clamp(16px,3vw,36px)!important}
 #football105Menu .football105-menu-head h2{color:#f6f3ea!important}#football105Menu .football105-menu-head p{color:#d2d8ce!important}#football105Menu .football105-kicker{color:#c8d2b8!important}#football105Menu .football105-menu-head button{background:#e9eadf!important;color:#25332a!important;border:0!important;box-shadow:none!important}
 #football105Menu .r84intro{padding:22px 0 16px!important;text-align:center!important;background:none!important;border:0!important;box-shadow:none!important}#football105Menu .r84intro b{color:#f4f0df!important;text-shadow:0 2px 12px #0006!important}#football105Menu .r84intro span,#football105Menu .r84intro small,#football105Menu .r82section{color:#d5ddce!important}#football105Menu .football105-cards{gap:12px!important}#football105Menu .football105-card{box-shadow:0 7px 20px #0005!important;border-radius:18px!important;backdrop-filter:none!important}#football105Menu .football105-card strong{text-shadow:none!important}#football105Menu .football105-enter{opacity:.95!important}
+</style><style id="r97-bracket">
+#cupOverlay #cupBracket{--route-bg:#202923;--route-line:#526055;--route-accent:#c8d5a7;color:#f3f3e9}
+#cupOverlay[data-mode105] .cup-shell:has(#cupBracket:not(.hidden)){background:#151e19!important;border-color:#435146!important;color:#f3f3e9!important}
+#cupOverlay #cupRounds{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:30px!important;overflow:visible!important;padding:16px 0!important;align-items:stretch}
+#cupOverlay #cupRounds .cup-round{display:flex;flex-direction:column;min-width:0;position:relative;background:none!important;border:0!important;padding:0!important}
+#cupOverlay #cupRounds .cup-round h3{color:#e9eadd!important;font-size:clamp(16px,1.8vw,24px);text-align:center;margin:5px 0 18px;padding:12px 4px;border-bottom:1px solid var(--route-line)}
+#cupOverlay #cupRounds .r106-stage-number{color:#a9b5a6!important;text-align:center;font-size:11px;letter-spacing:1px}
+#cupOverlay #cupRounds .cup-matches{display:flex;flex:1;flex-direction:column;justify-content:space-around;gap:22px}
+#cupOverlay #cupRounds .cup-match{background:var(--route-bg)!important;border:1px solid var(--route-line)!important;border-radius:15px!important;padding:10px!important;box-shadow:0 5px 15px #0002!important;position:relative;color:#f3f3e9!important}
+#cupOverlay #cupRounds .cup-match.ready{border:1px solid var(--route-accent)!important;box-shadow:0 0 0 3px #c8d5a719!important}
+#cupOverlay #cupRounds .cup-team{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px!important;color:#eef0e7!important;background:transparent!important;border-radius:8px;font-size:clamp(14px,1.3vw,19px)!important}
+#cupOverlay #cupRounds .cup-team+.cup-team{border-top:1px solid #ffffff12!important}
+#cupOverlay #cupRounds .cup-team.adv{background:#3b5140!important;color:#e5f1ce!important;font-weight:800!important}
+#cupOverlay #cupRounds .done .cup-team:not(.adv){opacity:.48}
+#cupOverlay #cupRounds .r106-team-name{flex:1;min-width:0;overflow-wrap:anywhere}
+#cupOverlay #cupRounds .cup-team strong{margin-inline-start:auto;font-variant-numeric:tabular-nums;background:#101914;border-radius:6px;padding:3px 8px;color:#fff!important}
+#cupOverlay #cupRounds .cup-match small{color:#aeb9ad!important;font-size:12px!important;text-align:center;margin-top:8px}
+#cupOverlay #cupRounds .cup-match.ready small{color:var(--route-accent)!important;font-weight:800}
+#cupOverlay #cupRounds .r106-fixture-tag{color:#aeb9ad!important;font-size:11px!important;margin-bottom:5px}
+#cupOverlay #cupRounds .cup-round:not(:last-child) .cup-match:after{content:"";position:absolute;left:-31px;top:50%;width:30px;height:1px;background:var(--route-line)!important}
+#cupOverlay #cupRounds .cup-round:last-child h3:before{content:"🏆 ";}
+#cupOverlay #cupPlay{background:#c8d5a7!important;color:#182219!important;border:0!important;min-height:50px;border-radius:12px!important}
+#cupOverlay #cupPlay:disabled{opacity:.5}
+@media(max-width:700px){#cupOverlay #cupRounds{grid-auto-flow:row!important;grid-auto-columns:minmax(0,1fr)!important;gap:24px!important}#cupOverlay #cupRounds .cup-round:not(:last-child) .cup-match:after{display:none!important}#cupOverlay #cupRounds .cup-round:not(:last-child):after{content:"↓";text-align:center;color:#a8b69e;font-size:22px;margin-top:10px}#cupOverlay #cupRounds .cup-matches{gap:10px}#cupOverlay #cupRounds .cup-round h3{margin-bottom:10px}}
 </style></body>
 </html>
