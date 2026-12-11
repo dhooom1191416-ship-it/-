@@ -15400,7 +15400,7 @@ function startChallenge() {
   team1 = $("team1Input").value.trim() || "Do";
   team2 = $("team2Input").value.trim() || "Mx";
   active = selected.map(i => games[i]);
-  matchStats={one:[],two:[],none:[],started:Date.now(),ended:0};
+  matchStats={one:[],two:[],none:[],started:Date.now(),ended:0};r110MatchClock();
   used = {};
   current = null;
   score1 = 0;
@@ -16039,7 +16039,7 @@ function endGame() {
   if (!$('najdiResult').classList.contains('hidden')) return;
   if (current) closeModal();
   stopGameTimer();
-  matchStats.ended=Date.now();
+  matchStats.ended=matchStats.ended||Date.now();r110MatchClock();
   if(window.save82)window.save82(true);
   const tie = score1 === score2;
   resultPreviousFocus = document.activeElement;
@@ -21840,7 +21840,7 @@ body[data-football105="roshn"] #gameScreen .scorebar .center-logo:before,body[da
 let r102Pending=false;
 function r102ResetAnswer(){r102Pending=false;const b=document.getElementById('r102Continue');if(b)b.remove();const a=document.querySelector('#modal .modal-card > .actions');if(a)a.hidden=false;}
 function r102RevealResolved(){if(!current||!r108Active()||$('modal').classList.contains('hidden'))return false;const g=active[current.gi];if(g.auctionQuiz||g.tabooQuiz)return false;r108CancelPick(false);if($('answerBox').classList.contains('hidden'))toggleAnswer(true);$('answerBox').classList.remove('hidden');r102Pending=true;const a=document.querySelector('#modal .modal-card > .actions');a.hidden=true;const b=document.createElement('button');b.id='r102Continue';b.type='button';b.className='action-btn primary';b.textContent='متابعة إلى اللوحة';b.onclick=()=>closeModal();a.after(b);return true;}
-setInterval(()=>{const e=document.getElementById('gameTimer');if(!e||!matchStats.started||$('gameScreen').classList.contains('hidden'))return;const n=Math.max(0,Math.floor(((matchStats.ended||Date.now())-matchStats.started)/1000));e.textContent=formatGameTimer(n);const logo=document.getElementById('centerLogo106');if(logo)logo.setAttribute('data-match-clock',e.textContent);e.classList.remove('time-up');},250);
+function r110MatchClock(){if(!matchStats.started)return;const n=Math.max(0,Math.floor(((matchStats.ended||Date.now())-matchStats.started)/1000));const text=formatGameTimer(n);const e=$('gameTimer');if(e){e.textContent=text;e.classList.remove('time-up');}const logo=$('centerLogo106');if(logo)logo.setAttribute('data-match-clock',text);}setInterval(r110MatchClock,100);document.addEventListener('visibilitychange',r110MatchClock);window.addEventListener('pageshow',r110MatchClock);
 </script><style>
 body[data-football105="roshn"] #gameScreen .scorebar{width:min(100%,860px)!important;max-width:86%!important;margin:12px auto!important;grid-template-columns:minmax(0,1fr) clamp(58px,9vw,105px) minmax(0,1fr)!important;min-height:76px!important;overflow:visible!important}
 body[data-football105="roshn"] #gameScreen .scorebar .center-logo{height:clamp(58px,9vw,105px)!important;filter:drop-shadow(0 1px 5px #ffffff55);background-color:#ffffff12!important;border-radius:14px!important}
@@ -21883,7 +21883,7 @@ function r108BroadcastResult(){
  const panel=root.querySelector('.najdi-result-panel'),g=r81Match(),wrap=cupEl('section','r108-final'),bar=cupEl('div','r108-final-bar');
  for(const [side,id,name,score] of [['one',g.a,team1,score1],['two',g.b,team2,score2]]){
  const tile=cupEl('div','r108-final-team '+side);tile.append(r81Badge(id,'r108-final-badge'),cupEl('span','r108-final-name',name),cupEl('strong','r108-final-score',String(score)));bar.append(tile);
- const list=cupEl('div','r108-final-goals '+side);const roster=r108Roster(side);const grouped=new Map();for(const a of matchStats[side]){if(a.pts!==600)continue;const name=roster[a.player108]||'غير منسوب';if(!grouped.has(name))grouped.set(name,[]);grouped.get(name).push(Number.isFinite(a.goalSecond)?'د'+Math.max(1,Math.ceil(a.goalSecond/60)):'—');}for(const [name,times] of grouped){const line=cupEl('div','r108-final-goal');line.append(cupEl('span','',name),cupEl('b','',times.join('، ')));list.append(line);}if(!grouped.size)list.append(cupEl('span','r108-final-empty','لا أهداف مسجلة'));wrap.append(list);
+ const list=cupEl('div','r108-final-goals '+side);const roster=r108Roster(side);const goals=matchStats[side].filter(a=>Number(a.pts)===600);for(const a of goals){const name=roster[a.player108]||'غير منسوب';const sec=a.goalSecond;const time=Number.isFinite(sec)?'د'+Math.max(1,Math.ceil(sec/60))+' · '+formatGameTimer(sec):'وقت غير محفوظ';const line=cupEl('div','r108-final-goal');line.append(cupEl('span','',name),cupEl('b','',time));list.append(line);}if(!goals.length)list.append(cupEl('span','r108-final-empty','لا أهداف مسجلة'));wrap.append(list);
  }
  const center=cupEl('div','r108-final-center');const logo=cupEl('div','r108-final-logo');logo.style.backgroundImage=getComputedStyle($('centerLogo106')).backgroundImage;center.append(logo,cupEl('strong','','نهاية المباراة'),cupEl('span','',formatGameTimer(Math.max(0,Math.floor((matchStats.ended-matchStats.started)/1000)))));bar.insertBefore(center,bar.lastChild);wrap.prepend(bar);panel.insertBefore(wrap,$('resultMessage'));
 }
