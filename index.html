@@ -16080,7 +16080,7 @@ document.addEventListener('keydown', e => {
 });
 
 let matchStats={one:[],two:[],none:[],started:0};
-function recordMatchAnswer(side,player108){if(!current||used[current.gi+'-'+current.qi])return;const g=active[current.gi];const answer={category:g.name,pts:current.pts,auction:!!g.auctionQuiz};if(r108Active()&&side!=='none')answer.player108=Number.isInteger(player108)?player108:null;if(side!=="none"&&Number(current.pts)===600)answer.goalSecond=Number.isFinite(current.r108GoalSecond)?current.r108GoalSecond:r111Elapsed();matchStats[side].push(answer);}
+function recordMatchAnswer(side,player108){if(!current||used[current.gi+'-'+current.qi])return;const g=active[current.gi];const answer={category:g.name,pts:current.pts,auction:!!g.auctionQuiz};if(r108Active()&&side!=='none')answer.player108=Number.isInteger(player108)?player108:null;if(side!=="none")answer.goalSecond=Number.isFinite(current.r108GoalSecond)?current.r108GoalSecond:r111Elapsed();matchStats[side].push(answer);}
 const cupKey='beit-salloum-cup-v74';
 let cup=null,cupMatch=null,cupMode105='classic';
 function football105Key(mode){return mode==='classic'?cupKey:'beit-salloum-cup-v105-'+mode;}
@@ -21885,7 +21885,7 @@ function r108BroadcastResult(){
  const panel=root.querySelector('.najdi-result-panel'),g=r81Match(),wrap=cupEl('section','r108-final'),bar=cupEl('div','r108-final-bar');
  for(const [side,id,name,score] of [['one',g.a,team1,score1],['two',g.b,team2,score2]]){
  const tile=cupEl('div','r108-final-team '+side);tile.append(r81Badge(id,'r108-final-badge'),cupEl('span','r108-final-name',name),cupEl('strong','r108-final-score',String(score)));bar.append(tile);
- const list=cupEl('div','r108-final-goals '+side);const roster=r108Roster(side);const goals=matchStats[side].filter(a=>Number(a.pts)===600);for(const a of goals){const name=roster[a.player108]||'غير منسوب';const sec=a.goalSecond;const time=Number.isFinite(sec)?'د'+Math.max(1,Math.ceil(sec/60))+' · '+formatGameTimer(sec):'وقت غير محفوظ';const line=cupEl('div','r108-final-goal');line.append(cupEl('span','',name),cupEl('b','',time));list.append(line);}if(!goals.length)list.append(cupEl('span','r108-final-empty','لا أهداف مسجلة'));wrap.append(list);
+ const list=cupEl('div','r108-final-goals '+side);const roster=r108Roster(side);const goals=matchStats[side].filter(a=>Number(a.pts)>0);for(const a of goals){const name=roster[a.player108]||'غير منسوب';const sec=a.goalSecond;const time=Number.isFinite(sec)?'د'+Math.max(1,Math.ceil(sec/60))+' · '+formatGameTimer(sec):'وقت غير محفوظ';const line=cupEl('div','r108-final-goal');line.append(cupEl('span','',name+' · '+a.pts+' نقطة'),cupEl('b','',time));list.append(line);}if(!goals.length)list.append(cupEl('span','r108-final-empty','لا إجابات صحيحة مسجلة'));wrap.append(list);
  }
  const center=cupEl('div','r108-final-center');const logo=cupEl('div','r108-final-logo');logo.style.backgroundImage=getComputedStyle($('centerLogo106')).backgroundImage;center.append(logo,cupEl('strong','','نهاية المباراة'),cupEl('span','',formatGameTimer(Math.max(0,Math.floor((matchStats.ended-matchStats.started)/1000)))));bar.insertBefore(center,bar.lastChild);wrap.prepend(bar);panel.insertBefore(wrap,$('resultMessage'));
 }
