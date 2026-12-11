@@ -15980,7 +15980,7 @@ function givePoints(team,player108,remote109=false) {
   if (!current || memoryViewing || current.riyadhLoading || used[current.gi+'-'+current.qi]) return;
   if(r108Active()&&player108===undefined){r108PickPlayer(team);return;}
   if(r108Active()&&player108!==null&&(!Number.isInteger(player108)||player108<0||player108>=r108Roster(team).length))return;
-  if(!Number.isFinite(current.r108GoalSecond))current.r108GoalSecond=Math.max(0,Math.floor((Date.now()-matchStats.started)/1000));
+  if(!Number.isFinite(current.r108GoalSecond))current.r108GoalSecond=r111Elapsed();
   if(!remote109&&window.r110Local?.("correct",team,player108,()=>givePoints(team,player108,true)))return;
   stopGameTimer();
   recordMatchAnswer(team,player108);
@@ -16080,7 +16080,7 @@ document.addEventListener('keydown', e => {
 });
 
 let matchStats={one:[],two:[],none:[],started:0};
-function recordMatchAnswer(side,player108){if(!current||used[current.gi+'-'+current.qi])return;const g=active[current.gi];const answer={category:g.name,pts:current.pts,auction:!!g.auctionQuiz};if(r108Active()&&side!=='none')answer.player108=Number.isInteger(player108)?player108:null;if(side!=="none")answer.goalSecond=Number.isFinite(current.r108GoalSecond)?current.r108GoalSecond:Math.max(0,Math.floor((Date.now()-matchStats.started)/1000));matchStats[side].push(answer);}
+function recordMatchAnswer(side,player108){if(!current||used[current.gi+'-'+current.qi])return;const g=active[current.gi];const answer={category:g.name,pts:current.pts,auction:!!g.auctionQuiz};if(r108Active()&&side!=='none')answer.player108=Number.isInteger(player108)?player108:null;if(side!=="none"&&Number(current.pts)===600)answer.goalSecond=Number.isFinite(current.r108GoalSecond)?current.r108GoalSecond:r111Elapsed();matchStats[side].push(answer);}
 const cupKey='beit-salloum-cup-v74';
 let cup=null,cupMatch=null,cupMode105='classic';
 function football105Key(mode){return mode==='classic'?cupKey:'beit-salloum-cup-v105-'+mode;}
@@ -16093,7 +16093,7 @@ function football105PickerUI(){const themed=!!cupMatch&&cupMode105!=='classic';d
 function football105OpenMenu(){if(cupMatch){if(!confirm('إلغاء اختيار المواجهة الحالية والعودة إلى قائمة البطولات؟'))return;cupResetHome();}$('football105Menu').classList.remove('hidden');}
 function football105CloseMenu(){$('football105Menu').classList.add('hidden');}
 function football105OpenMode(mode){if(!football105Meta[mode])return;if(cupMatch){if(!confirm('إلغاء المواجهة الحالية؟'))return;cupResetHome();}cupMode105=mode;cup=football105Load(mode);$('cupFields').replaceChildren();$('football105CustomName').value='';football105CloseMenu();cupOpen();}
-function roshn106Board(){r80Board();const on=!!cupMatch&&cupMode105==='roshn'&&!!cup;const strip=$('roshnMatch106');strip.hidden=!on;$('centerLogo106').textContent=on?'ROSHN\nدوري روشن':'بيت السلوم';if(on){$('roshnRound106').textContent=cupRoundName(cupMatch.r)+' · مواجهة '+(cupMatch.m+1);$('roshnProgress106').textContent=(Object.keys(used||{}).length)+' / '+(active.length*6)+' سؤال';}}
+function roshn106Board(){r80Board();const on=!!cupMatch&&cupMode105==='roshn'&&!!cup;const strip=$('roshnMatch106');strip.hidden=!on;const logo=$('centerLogo106'),label=on?'ROSHN\nدوري روشن':'بيت السلوم';if(logo.dataset.r111Label!==label){logo.textContent=label;logo.dataset.r111Label=label;}r110MatchClock();if(on){$('roshnRound106').textContent=cupRoundName(cupMatch.r)+' · مواجهة '+(cupMatch.m+1);$('roshnProgress106').textContent=(Object.keys(used||{}).length)+' / '+(active.length*6)+' سؤال';}}
 function roshn106Route(next){if(cupMode105!=='roshn'||!cup)return;const total=cup.size-1;const done=cup.rounds.flat().filter(g=>g.winner!==null).length;$('roshnRouteCount106').textContent=done+' / '+total+' مواجهات';$('roshnRouteBar106').style.width=(100*done/total)+'%';$('roshnRouteStatus106').textContent=next?'المواجهة القادمة: '+cupRoundName(next.r)+' · '+cup.names[cup.rounds[next.r][next.m].a]+' ضد '+cup.names[cup.rounds[next.r][next.m].b]:'اكتملت جميع المواجهات';}
 function cupEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function cupRoundName(i){return ['ربع النهائي','نصف النهائي','النهائي'][3-cup.rounds.length+i];}
@@ -20991,7 +20991,7 @@ function command(d,c){refresh();if(!authorized||c!==conn||!d||d.seq!==seq||!ques
    attempts.push({side,player,outcome});
    if(attempts.length<2){refresh();return;}
  }
- const q=questionRef;if(outcome==='correct'&&!Number.isFinite(q.r108GoalSecond))q.r108GoalSecond=Math.max(0,Math.floor((Date.now()-matchStats.started)/1000));busy=true;stopGameTimer();refresh();
+ const q=questionRef;if(outcome==='correct'&&!Number.isFinite(q.r108GoalSecond))q.r108GoalSecond=r111Elapsed();busy=true;stopGameTimer();refresh();
  const payload={outcome:outcome==='correct'?'correct':'none',side:outcome==='none'?null:side,player:outcome==='none'?null:player,pts:q.pts,attempts:attempts.map(a=>({...a})),scores:[score1,score2],names:[team1,team2],rosters:[...['one','two'].map(r108Roster)]};
  let committed=false;const commit=()=>{if(committed||current!==q)return;committed=true;try{if(payload.outcome==='correct')givePoints(side,player,true);else noOneAnswered(true)}finally{busy=false;refresh()}};
  // V110 may supply animation hook; V109 resolves immediately.
@@ -21840,7 +21840,9 @@ body[data-football105="roshn"] #gameScreen .scorebar .center-logo:before,body[da
 let r102Pending=false;
 function r102ResetAnswer(){r102Pending=false;const b=document.getElementById('r102Continue');if(b)b.remove();const a=document.querySelector('#modal .modal-card > .actions');if(a)a.hidden=false;}
 function r102RevealResolved(){if(!current||!r108Active()||$('modal').classList.contains('hidden'))return false;const g=active[current.gi];if(g.auctionQuiz||g.tabooQuiz)return false;r108CancelPick(false);if($('answerBox').classList.contains('hidden'))toggleAnswer(true);$('answerBox').classList.remove('hidden');r102Pending=true;const a=document.querySelector('#modal .modal-card > .actions');a.hidden=true;const b=document.createElement('button');b.id='r102Continue';b.type='button';b.className='action-btn primary';b.textContent='متابعة إلى اللوحة';b.onclick=()=>closeModal();a.after(b);return true;}
-function r110MatchClock(){if(!matchStats.started)return;const n=Math.max(0,Math.floor(((matchStats.ended||Date.now())-matchStats.started)/1000));const text=formatGameTimer(n);const e=$('gameTimer');if(e){e.textContent=text;e.classList.remove('time-up');}const logo=$('centerLogo106');if(logo)logo.setAttribute('data-match-clock',text);}setInterval(r110MatchClock,100);document.addEventListener('visibilitychange',r110MatchClock);window.addEventListener('pageshow',r110MatchClock);
+function r111Elapsed(){return matchStats.started?Math.max(0,Math.floor(((matchStats.ended||Date.now())-matchStats.started)/1000)):0;}
+function r110MatchClock(){const text=formatGameTimer(r111Elapsed());const e=$('gameTimer');if(e){e.textContent=text;e.classList.remove('time-up');}const logo=$('centerLogo106');if(logo){let clock=$('r111IndependentClock');if(!clock){clock=document.createElement('span');clock.id='r111IndependentClock';logo.append(clock);}if(clock.textContent!==text)clock.textContent=text;}}
+setInterval(r110MatchClock,100);document.addEventListener('visibilitychange',r110MatchClock);window.addEventListener('pageshow',r110MatchClock);
 </script><style>
 body[data-football105="roshn"] #gameScreen .scorebar{width:min(100%,860px)!important;max-width:86%!important;margin:12px auto!important;grid-template-columns:minmax(0,1fr) clamp(58px,9vw,105px) minmax(0,1fr)!important;min-height:76px!important;overflow:visible!important}
 body[data-football105="roshn"] #gameScreen .scorebar .center-logo{height:clamp(58px,9vw,105px)!important;filter:drop-shadow(0 1px 5px #ffffff55);background-color:#ffffff12!important;border-radius:14px!important}
@@ -21893,5 +21895,9 @@ body[data-football105="roshn"] #najdiResult .najdi-result-panel{width:min(96vw,1
 body[data-football105="roshn"] #najdiResult .result-cup,body[data-football105="roshn"] #najdiResult .result-decor,body[data-football105="roshn"] #najdiResult .result-scores,body[data-football105="roshn"] #najdiResult .r81winner,body[data-football105="roshn"] #najdiResult .result-ornament{display:none!important}
 body[data-football105="roshn"] #najdiResult .result-name,body[data-football105="roshn"] #najdiResult .result-label,body[data-football105="roshn"] #najdiResult .result-message{color:#f1f5fa!important}
 .r108-final{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;background:#101b28;border-radius:16px;padding:12px;direction:rtl;color:#fff;text-align:center}.r108-final-bar{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,15%) minmax(0,1fr);align-items:center;gap:8px;background:linear-gradient(110deg,#31495e,#152333);border-radius:12px;padding:12px 6px}.r108-final-team{display:flex;align-items:center;justify-content:space-around;gap:6px;min-width:0}.r108-final-team.two{flex-direction:row-reverse}.r108-final-name{font-weight:800;font-size:clamp(12px,2.4vw,28px);overflow-wrap:anywhere}.r108-final-score{font-size:clamp(22px,5vw,64px);font-weight:900;color:#fff;line-height:1}.r108-final .r108-final-badge{width:clamp(30px,8vw,100px)!important;height:clamp(30px,8vw,100px)!important;object-fit:contain!important;flex-shrink:0}.r108-final-center{display:grid;justify-items:center;gap:4px;font-size:clamp(10px,1.5vw,17px)}.r108-final-logo{width:clamp(45px,8vw,90px);aspect-ratio:1;background-position:center;background-repeat:no-repeat;background-size:contain}.r108-final-goals{padding:6px 10px;min-width:0}.r108-final-goal{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff18;font-size:clamp(12px,1.8vw,19px)}.r108-final-goal b{direction:ltr;color:#c4dce9}.r108-final-empty{color:#aabac8;font-size:12px}@media(max-width:600px){.r108-final-team,.r108-final-team.two{flex-direction:column}.r108-final-bar{gap:3px}.r108-final{padding:6px;gap:6px}}
-</style><style>body[data-football105="roshn"] #najdiResult .r81winner:not([hidden]){display:block!important;width:clamp(80px,16vh,150px)!important;height:clamp(80px,16vh,150px)!important;object-fit:contain!important;margin:8px auto!important}body[data-football105="roshn"] #najdiResult #resultName.r109-winner-logo-only{display:none!important}.r108-final-goal b{direction:rtl!important;white-space:nowrap}</style></body>
+</style><style>body[data-football105="roshn"] #najdiResult .r81winner:not([hidden]){display:block!important;width:clamp(80px,16vh,150px)!important;height:clamp(80px,16vh,150px)!important;object-fit:contain!important;margin:8px auto!important}body[data-football105="roshn"] #najdiResult #resultName.r109-winner-logo-only{display:none!important}.r108-final-goal b{direction:rtl!important;white-space:nowrap}</style><style id="r111-independent-clock">
+body[data-football105="roshn"] #gameScreen .scorebar .center-logo::after{content:none!important;display:none!important}
+#r111IndependentClock{display:none}
+body[data-football105="roshn"] #gameScreen #r111IndependentClock{display:block!important;position:absolute!important;top:100%!important;left:calc(50% - 3px)!important;transform:translateX(-50%)!important;color:#fff!important;font-size:clamp(12px,1.7vw,19px)!important;font-weight:800!important;font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;line-height:22px!important;background:none!important;text-shadow:none!important;}
+</style></body>
 </html>
