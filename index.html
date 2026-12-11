@@ -21100,7 +21100,7 @@ const R153_JUDE={id:"direct-30",duration:46133,shot:12700,goal:13400,src:"roshn_
 const R154_FREE={id:"direct-31",duration:44500,shot:5650,goal:6450,src:"roshn_attack_31.mp3"};
 const R155_COUNTER={id:"direct-32",duration:55733,shot:18350,goal:18750,src:"roshn_attack_32.mp3"};
 const R156_COUNTER={id:"lead-33",duration:19300,shot:9700,goal:10100,src:"roshn_attack_33.mp3"};
-const R157_ERROR={id:"lead-34",duration:30000,shot:13700,goal:14500,src:"roshn_attack_34.mp3"};
+const R157_ERROR={id:"lead-34",duration:30000,shot:13400,goal:14500,src:"roshn_attack_34.mp3"};
 const R123_SCENES=[
  {id:"lead-34",group:"special",type:"counter",requiresAhead:true,cue:R157_ERROR},
  {id:"lead-33",group:"special",type:"counter",requiresAhead:true,cue:R156_COUNTER},
@@ -21554,18 +21554,18 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  if(equal13){[bx,by]=r136Ball(ms);for(const [t,c] of type.labels)if(ms>=t)label=c;if(ms>=reveal)label=ms<14500?'هدف التعادل! · احتفال صاحب الهدف':'زملاؤه يشاركونه الفرحة';attackers.forEach((e,i)=>{if(i!==3)return;let a=e.querySelector('.r136-arms');if(!a){a=svg('path',{class:'r136-arms',d:'M-10 -7 L7 3 M10 -7 L-7 3',fill:'none',stroke:attackColor,'stroke-width':5,'stroke-linecap':'round'});e.append(a);}a.setAttribute('opacity',ms>=11000&&ms<17000?'1':'0');});}
   if(return22){const t=t22;const f=clamp((t-shot)/(reveal-shot));if(p22===1||p22===2||p22===6){bx=lerp(924,480,smooth((ms-12500)/6500));by=lerp(229,250,smooth((ms-12500)/6500));label=p22===1?'لا وقت للاحتفال · العودة سريعاً':p22===2?'الجمهور · ترقب العودة':'الاستعداد لاستئناف المباراة';}else if(t>=shot){bx=lerp(type.a1[3][0]+13,924,f);by=lerp(type.a1[3][1]-6,229,f)-12*Math.sin(Math.PI*f);label=t>=reveal?'صاروخ في الشباك!':'تسديدة من خارج المنطقة';}else{const points=type.passes;let n=0;while(n<points.length-2&&t>=points[n+1][0])n++;const [a,i]=points[n],[b,j]=points[n+1];const q=clamp((t-a)/(b-a));bx=lerp(pos[i][0]+13,pos[j][0]+13,q);by=lerp(pos[i][1]-6,pos[j][1]-6,q);label='بناء الهجمة';}if(p22>=3&&p22<=5)label='إعادة · '+label;result.hidden=!(ms>=10200&&ms<12500);}
 if(error34){
- const G=14500,S=13700,t=Math.min(ms,G);
- const runner=[[0,480,330],[3500,525,330],[5500,580,315],[6500,600,310],[7500,650,310],[9000,700,325],[10500,730,300],[11500,715,265],[12500,750,240],[13700,760,235],[14500,770,235]];
+ const G=14500,S=13400,t=Math.min(ms,G);
+ const runner=[[0,480,330],[3500,525,330],[5500,580,315],[6500,600,310],[7600,635,310],[8500,650,325],[9400,680,350],[10200,705,320],[11000,720,280],[11900,745,250],[12800,770,230],[13400,780,230],[14500,790,230]];
  const passer=[[0,175,280],[1800,185,280],[3500,320,270],[5000,465,260],[5500,490,260],[6500,500,260],[14500,650,260]];
  const p=r124At(runner,t), A=[[65,250],[170,100],[180,200],[175,300],[165,410],[310,110],[300,385],[350,245],[430,135],[460,245],[480,330]];
  squad29.forEach((e,i)=>{let [x,y]=A[i];if(i===10){[x,y]=p;}else if(i===7){[x,y]=r124At(passer,t);}else if(i===8||i===9){const f=smooth(t/5500);x=lerp(x,i===8?590:565,f);y=lerp(y,i===8?180:235,f);x+=170*smooth((t-6500)/8000);}else if(i>0){const f=smooth((t-2500)/12000);x+=Math.min(220,620-x)*f;y+=Math.sin(i*2)*22*f;}if(ms>G&&i>0){const f=smooth((ms-G-i*110)/4800);x=lerp(x,820+Math.cos(i*2.4)*35,f);y=lerp(y,85+Math.sin(i*2.4)*35,f);}place(e,x,y);});
  const D=[[650,330],[650,260],[650,160],[650,405],[410,120],[400,390],[350,180],[320,340],[470,90],[450,440]];
- const routes={0:[[0,650,330],[5500,560,285],[6500,570,285],[9000,690,310],[10500,715,320],[11500,710,310],[14500,690,330]],1:[[0,650,260],[5500,630,245],[9000,720,260],[11500,740,255],[12500,735,275],[14500,725,280]],2:[[0,650,160],[5500,650,170],[14500,800,170]],3:[[0,650,405],[5500,650,390],[14500,790,390]]};
+ const routes={0:[[0,650,330],[5500,690,330],[7600,710,330],[9400,735,310],[11000,740,275],[11900,735,285],[14500,720,300]],1:[[0,650,260],[5500,690,245],[9000,730,210],[14500,815,190]],2:[[0,650,160],[5500,690,160],[14500,810,150]],3:[[0,650,405],[5500,690,405],[14500,810,390]],4:[[0,410,120],[3500,510,230],[5500,560,285],[6500,575,295],[7600,630,285],[8500,665,310],[9400,665,320],[10200,675,335],[14500,690,350]]};
  opp29.forEach((e,i)=>{let [x,y]=routes[i]?r124At(routes[i],t):[D[i][0]+130*smooth(t/14500),D[i][1]+Math.sin(i)*18*smooth(t/9000)];if(ms>G){x-=20*smooth((ms-G)/4000);y+=12*Math.sin(i)*smooth((ms-G)/4000);}place(e,x,y);});
  place(keeper,890-8*smooth(t/9000),250-35*smooth((t-S)/(G-S)));
  const ballPath=[[0,73,250],[1800,193,280],[3500,328,270],[5000,473,260],[5500,560,285],[6500,608,310]];
- let q;if(t<6500)q=r124At(ballPath,t);else if(t<S)q=[p[0]+8,p[1]+3*Math.sin(t/120)];else{const f=clamp((t-S)/(G-S));q=[lerp(768,925,f),lerp(235,220,f)];}[bx,by]=q;
- label=ms>=G?'احتفال صاحب الهدف والزملاء':t<1800?'حارس الفريق المسجل يبدأ اللعب':t<5000?'استلام والتقدم نحو منتصف الملعب':t<5500?'مناولة خاطئة':t<6500?'الكرة تصطدم بالمدافع وترتد للزميل':t<10500?'كسر خط الدفاع':t<11500?'المراوغة الأولى':t<S?'المراوغة الثانية · خط منطقة الجزاء':'تسديدة قوية!';result.hidden=!(ms>=G&&ms<G+2400);
+ let q;if(t<6500)q=r124At(ballPath,t);else if(t<S)q=[p[0]+8,p[1]+3*Math.sin(t/120)];else{const f=clamp((t-S)/(G-S));q=[lerp(788,925,f),lerp(230,220,f)];}[bx,by]=q;
+ label=ms>=G?'احتفال صاحب الهدف والزملاء':t<1800?'حارس الفريق المسجل يبدأ اللعب':t<5000?'استلام والتقدم نحو منتصف الملعب':t<5500?'مناولة خاطئة':t<6500?'الكرة تصطدم بالمدافع وترتد للزميل':t<7600?'المدافع الخامس يعود للضغط':t<10200?'مراوغة المدافع الخامس':t<11900?'مراوغة أحد المدافعين الأربعة':t<S?'الاقتراب من خط منطقة الجزاء':'تسديدة قوية!';result.hidden=!(ms>=G&&ms<G+2400);
  }
  if(counter33){
  const G=10100,S=9700,t=Math.min(ms,G),times=[0,3500,7000,9700,10100];
