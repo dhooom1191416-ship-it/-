@@ -1,0 +1,7 @@
+
+#r117Camera{width:min(100%,99.87vh);aspect-ratio:960/596;background:#14261e}
+#r117Camera .r117-stadium{inset:auto;left:0;top:8.05369%;width:100%;height:83.89262%}
+.r119-stand{position:absolute;left:0;width:100%;height:12.24832%;overflow:hidden;pointer-events:none;background:#182b22}.r119-top{top:0}.r119-bottom{bottom:0;transform:rotate(180deg)}
+.r119-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}.r119-pose1,.r119-pose2{opacity:0}.r119-cheering .r119-pose1{opacity:1}.r119-cheering .r119-pose2{animation:r119Cheer .56s steps(1,end) infinite;will-change:opacity}@keyframes r119Cheer{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+#r110Attack .r110-result.r113-goal:not(.r116-final){background:linear-gradient(0deg,#07140dba 0%,#07140d20 22%,transparent 40%);padding:5px 12px}
+@media(prefers-reduced-motion:reduce){.r119-cheering .r119-pose2{animation:none!important;opacity:0}}

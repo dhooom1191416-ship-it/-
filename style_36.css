@@ -1,0 +1,16 @@
+
+#r110Attack.r129-winner .r110-field{border-color:#b59b68;box-shadow:0 0 0 1px #b59b6844,0 12px 38px #0008}
+#r110Attack.r129-winner .r110-chip{background:linear-gradient(160deg,#514328,#18241b);color:#f4d69b}
+#r110Attack.r129-winner .r110-caption{border-color:#cbb17a}
+#r110Attack.r129-impact .r110-field{animation:r129Impact .8s ease-out both}
+@keyframes r129Impact{0%{box-shadow:0 0 0 2px #e8d49a,0 0 38px #e0c77a80}100%{box-shadow:0 0 0 1px #b59b6844,0 12px 38px #0008}}
+#r110Attack.r129-winner #r113Sparks i{width:7px;height:16px;animation-duration:3.1s}
+#r110Attack.r129-winner #r113Sparks i:nth-child(3n+1){background:#f3dfad}
+#r110Attack.r129-winner #r113Sparks i:nth-child(3n+2){background:#f6f4e7}
+#r110Attack.r129-crowd #r110Pitch{opacity:.14;transition:opacity .3s}
+#r110Attack.r129-crowd .r119-top{height:65%;z-index:1;transform:scale(1.15);transform-origin:top center}
+#r110Attack.r129-replay .r116-shot{background:#beab7d;color:#16231a}
+#r110Attack.r129-finale .r110-result.r113-goal{place-content:center;background:#091710c7}
+#r110Attack.r129-finale .r110-result.r113-goal .r113-result-card{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;min-width:min(65vw,420px);padding:25px;gap:7px;border:2px solid #e4cd9b;box-shadow:0 0 35px #ccb47830}
+#r110Attack.r129-finale .r110-result.r113-goal strong{grid-row:auto;font-size:clamp(30px,5.5vw,76px);color:#f5dfac}
+@media(prefers-reduced-motion:reduce){#r110Attack.r129-impact .r110-field{animation:none}}

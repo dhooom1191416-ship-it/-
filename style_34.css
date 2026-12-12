@@ -1,0 +1,9 @@
+
+#r117Camera{position:relative;width:min(100%,119.04vh);aspect-ratio:960/500;margin:auto;transform-origin:center center;will-change:transform;overflow:hidden;direction:ltr;contain:layout paint}
+#r117Camera .r117-stadium{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+#r117Camera #r110Pitch{position:relative;display:block;width:100%;height:100%;max-height:none!important;direction:ltr;overflow:hidden}
+#r110Attack .r116-vignette{box-shadow:none;background:linear-gradient(0deg,#07140e15,transparent 14%,transparent 86%,#07140e15)}
+#r110Attack .r110-progress i{width:100%;transform-origin:left center;will-change:transform}
+#r110Attack .r110-field{contain:layout paint;box-shadow:0 8px 22px #0005}
+#r110Attack .r113-result-card{box-shadow:0 8px 24px #0006}
+@media(prefers-reduced-motion:reduce){#r117Camera{transition:none!important;transform:none!important}}

@@ -1,0 +1,15 @@
+
+#r110Attack .r110-field{border-color:#637669;background:#0c1712;isolation:isolate;box-shadow:0 16px 38px #0007}
+.r116-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 60px 10px #07140e38;border-radius:inherit}
+.r116-shot{position:absolute;top:12px;right:14px;z-index:2;background:#0d1d17e8;color:#d9d2b8;border-inline-start:2px solid #c5ad7c;padding:5px 10px;font-size:clamp(10px,1.1vw,15px);font-weight:700;border-radius:4px}
+#r110Attack .r110-caption{z-index:2;background:#0b1a13e6;border-color:#6b806d}
+#r110Attack .r110-result.r113-goal:not(.r116-final){place-content:end center;background:linear-gradient(0deg,#07140de8 0%,#07140d38 28%,transparent 50%);padding:clamp(8px,1.4vw,20px);pointer-events:none}
+#r110Attack .r110-result.r113-goal:not(.r116-final) .r113-result-card{min-width:0;max-width:90vw;width:min(650px,82vw);grid-template-columns:auto minmax(0,1fr);gap:3px 18px;align-items:center;justify-items:start;text-align:right;padding:clamp(8px,1.1vw,16px) clamp(15px,2vw,28px);border-radius:10px;border-inline-start:4px solid #cbb58b;background:linear-gradient(115deg,#254434f5,#0d2017f8);box-shadow:0 6px 22px #0007}
+#r110Attack .r110-result.r113-goal:not(.r116-final) .r113-result-kicker{grid-column:1/-1;font-size:clamp(8px,.9vw,12px);letter-spacing:1.5px;color:#d6c39b}
+#r110Attack .r110-result.r113-goal:not(.r116-final) .r113-rule{display:none}
+#r110Attack .r110-result.r113-goal:not(.r116-final) strong{font-size:clamp(22px,3vw,42px);grid-row:2/4;white-space:nowrap}
+#r110Attack .r110-result.r113-goal:not(.r116-final) span{font-size:clamp(17px,2.1vw,30px);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#r110Attack .r110-result.r113-goal:not(.r116-final) small{font-size:clamp(10px,1.15vw,16px);line-height:1.3}
+#r110Attack .r110-result.r116-final .r113-result-card{animation:none}
+#r110Attack .r110-team b{min-width:3ch}
+@media(max-width:600px){.r116-shot{top:auto;bottom:5px;right:5px;padding:3px 5px;font-size:9px}.r116-vignette{box-shadow:inset 0 0 26px #07140e33}#r110Attack .r110-result.r113-goal:not(.r116-final) .r113-result-card{gap:2px 8px;padding:5px 9px;width:min(88vw,400px)}#r110Attack .r110-result.r113-goal:not(.r116-final) .r113-result-kicker{font-size:7px}}

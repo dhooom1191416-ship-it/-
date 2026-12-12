@@ -1,0 +1,13 @@
+
+#r108ResultStats .r113-trophy{height:clamp(105px,19vh,190px)!important;max-width:35%!important}
+body[data-football105="roshn"] #harvestOverlay{background:#08121eed!important;color:#f5f7fa!important}
+body[data-football105="roshn"] #harvestOverlay .cup-shell{background:linear-gradient(145deg,#263d50,#101b29 70%)!important;color:#f5f7fa!important;border:1px solid #536a7d!important;max-width:1100px}
+body[data-football105="roshn"] #harvestOverlay .cup-head{background:#152535!important;color:#fff!important;border-color:#526779!important}
+body[data-football105="roshn"] #harvestOverlay .cup-band{background:linear-gradient(90deg,#e3b34d,#2c8b83,#755b9b,#547ba5)!important;height:4px}
+#harvestContent .r114-broadcast{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;justify-items:center;background:linear-gradient(110deg,#31495e,#152333);padding:14px;border-radius:12px}
+#harvestContent .r114-broadcast .r81badge{width:clamp(56px,10vw,115px)!important;height:clamp(56px,10vw,115px)!important;object-fit:contain;background:transparent!important;border:0!important;padding:0!important}
+body[data-football105="roshn"] #harvestContent .harvest-line{border-color:#ffffff20!important;padding:12px 5px;color:#fff!important;grid-template-columns:1fr 3fr 1fr}
+body[data-football105="roshn"] #harvestContent .harvest-bars{height:9px;background:#ffffff15;gap:2px}
+body[data-football105="roshn"] #harvestContent .harvest-bars i:first-child{background:#6ca8d3}body[data-football105="roshn"] #harvestContent .harvest-bars i:last-child{background:#e7c17a}
+body[data-football105="roshn"] #harvestContent .harvest-meta,body[data-football105="roshn"] #harvestContent .r108-note{color:#c5d5e2!important}
+body[data-football105="roshn"] #harvestContent .r108-table td:nth-child(2){font-size:0!important}body[data-football105="roshn"] #harvestContent .r108-table td:nth-child(2) .r81badge{width:36px!important;height:36px!important}

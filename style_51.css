@@ -1,0 +1,8 @@
+
+body[data-football105="roshn"] #gameScreen .scorebar{width:min(100%,860px)!important;max-width:86%!important;margin:12px auto!important;grid-template-columns:minmax(0,1fr) clamp(58px,9vw,105px) minmax(0,1fr)!important;min-height:76px!important;overflow:visible!important}
+body[data-football105="roshn"] #gameScreen .scorebar .center-logo{height:clamp(58px,9vw,105px)!important;filter:drop-shadow(0 1px 5px #ffffff55);background-color:#ffffff12!important;border-radius:14px!important}
+body[data-football105="roshn"] #gameScreen .scorebar .team strong{font-size:clamp(25px,5vw,65px)!important}
+body[data-football105="roshn"] #gameScreen .scorebar .team h3{font-size:clamp(12px,2vw,26px)!important}
+body[data-football105="roshn"] #gameScreen .scorebar .r80scorebadge{width:clamp(32px,6vw,72px)!important;height:clamp(32px,6vw,72px)!important}
+@media(max-width:600px){body[data-football105="roshn"] #gameScreen .scorebar{max-width:100%!important}}
+#r102Continue{display:block;margin:14px auto;min-width:180px}
