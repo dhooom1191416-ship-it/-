@@ -1,0 +1,9 @@
+
+.odd-modal{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 24px);overflow-y:auto;box-sizing:border-box;}
+.odd-prompt{font-size:clamp(1rem,2.5vw,1.8rem);margin:4px 0 12px;color:#27483a;}
+.odd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);direction:rtl;}
+.odd-item{display:flex;align-items:center;justify-content:center;position:relative;min-height:clamp(58px,13vh,110px);padding:12px 40px 12px 12px;box-sizing:border-box;border:2px solid #c2a16e;border-radius:16px;background:#f6e6ca;color:#254739;line-height:1.4;font-size:clamp(1rem,2.6vw,1.8rem);box-shadow:0 3px 0 #a88658;text-align:center;overflow-wrap:anywhere;}
+.odd-num{position:absolute;right:8px;top:8px;border-radius:50%;background:#254739;color:#fff1d8;font-size:.6em;width:1.8em;height:1.8em;display:grid;place-items:center;}
+.odd-item.odd-revealed{background:#ecd0b4;border-color:#a34729;color:#842d18;box-shadow:0 3px 0 #a34729;}.odd-item.odd-revealed .odd-num{background:#a34729;}
+.odd-modal .answer-box{font-size:clamp(.95rem,1.8vw,1.3rem);line-height:1.5;margin:10px 0;padding:10px;}
+@media(max-height:500px){.odd-modal{padding:10px 14px}.odd-prompt{margin:2px 0 6px}.odd-item{min-height:45px;padding-top:5px;padding-bottom:5px}.odd-modal .answer-box{margin:4px 0;padding:4px}.odd-modal .actions{gap:4px}}

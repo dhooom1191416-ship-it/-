@@ -1,0 +1,7 @@
+
+let r102Pending=false;
+function r102ResetAnswer(){r102Pending=false;const b=document.getElementById('r102Continue');if(b)b.remove();const a=document.querySelector('#modal .modal-card > .actions');if(a)a.hidden=false;}
+function r102RevealResolved(){if(!current||!r108Active()||$('modal').classList.contains('hidden'))return false;const g=active[current.gi];if(g.auctionQuiz||g.tabooQuiz)return false;r108CancelPick(false);if($('answerBox').classList.contains('hidden'))toggleAnswer(true);$('answerBox').classList.remove('hidden');r102Pending=true;const a=document.querySelector('#modal .modal-card > .actions');a.hidden=true;const b=document.createElement('button');b.id='r102Continue';b.type='button';b.className='action-btn primary';b.textContent='متابعة إلى اللوحة';b.onclick=()=>closeModal();a.after(b);return true;}
+function r111Elapsed(){return matchStats.started?Math.max(0,Math.floor(((matchStats.ended||Date.now())-matchStats.started)/1000)):0;}
+function r110MatchClock(){const text=formatGameTimer(r111Elapsed());const e=$('gameTimer');if(e){e.textContent=text;e.classList.remove('time-up');}const logo=$('centerLogo106');if(logo){let clock=$('r111IndependentClock');if(!clock){clock=document.createElement('span');clock.id='r111IndependentClock';logo.append(clock);}if(clock.textContent!==text)clock.textContent=text;}}
+setInterval(r110MatchClock,100);document.addEventListener('visibilitychange',r110MatchClock);window.addEventListener('pageshow',r110MatchClock);

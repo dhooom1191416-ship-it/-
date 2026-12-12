@@ -1,0 +1,1 @@
+(()=>{const b=document.getElementById('r168Replay');function sync(){try{b.hidden=!r108Active()||document.getElementById('gameScreen').classList.contains('hidden');}catch(e){b.hidden=true}}b.onclick=()=>window.r165Entrance(true);setInterval(sync,500);sync();})();
