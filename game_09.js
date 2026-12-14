@@ -82,7 +82,7 @@ const R164_AGUERO={id:"winner-41",duration:46767,shot:19800,goal:20200,src:"rosh
 const R165_INIESTA={id:"winner-42",duration:42867,shot:8250,goal:8650,src:"roshn_attack_42.mp3"};
 const R166_DOUE={id:"direct-43",duration:44167,shot:11000,goal:12500,src:"roshn_attack_43.mp3"};
 const R123_SCENES=[
- {id:"direct-43",group:"direct",type:"long",cue:R166_DOUE},
+ {id:"direct-43",group:"direct",type:"long",excludeFinal:true,cue:R166_DOUE},
  {id:"winner-42",group:"decisive",type:"long",cue:R165_INIESTA},
  {id:"winner-41",group:"decisive",type:"long",cue:R164_AGUERO},
  {id:"winner-40",group:"decisive",type:"long",cue:R163_ROBERTO},
@@ -129,9 +129,9 @@ const R123_SCENES=[
 ];
 const R123_HISTORY_KEY='beit-roshn-attack-rotation-v1';
 let r123History={};try{const v=JSON.parse(localStorage.getItem(R123_HISTORY_KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))r123History=v;}catch(e){}
-function r123Choose(group,entries=R123_SCENES,history=r123History,random=Math.random,gap=0,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false,ahead=false,equal=false){
+function r123Choose(group,entries=R123_SCENES,history=r123History,random=Math.random,gap=0,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false,ahead=false,equal=false,finalRound=false){
  // The special scene is shared across both ordinary and rebound cases; it is never eligible below its threshold.
- let pool=entries.filter(e=>(e.group===group||(group!=='decisive'&&e.group==='special'))&&(!e.requiresVar||varAllowed)&&gap>=(e.minGap||0)&&(!e.requiresComfort||comfort)&&(!e.requiresComeback||comeback)&&(e.id!=='comeback-18'||gap>600)&&(!e.requiresTie||(tied&&gap===0))&&(!e.requiresLead||lead)&&(!['lead-23','lead-24','lead-25','lead-26'].includes(e.id)||(lead&&tied&&gap===0))&&(!e.requiresAhead||ahead)&&(!e.requiresEqual||equal));if(!pool.length)return null;
+ let pool=entries.filter(e=>(!finalRound||!e.excludeFinal)&&(e.group===group||(group!=='decisive'&&e.group==='special'))&&(!e.requiresVar||varAllowed)&&gap>=(e.minGap||0)&&(!e.requiresComfort||comfort)&&(!e.requiresComeback||comeback)&&(e.id!=='comeback-18'||gap>600)&&(!e.requiresTie||(tied&&gap===0))&&(!e.requiresLead||lead)&&(!['lead-23','lead-24','lead-25','lead-26'].includes(e.id)||(lead&&tied&&gap===0))&&(!e.requiresAhead||ahead)&&(!e.requiresEqual||equal));if(!pool.length)return null;
  if(comeback&&group!=='decisive'){
   const newer=pool.filter(e=>e.id==='comeback-18'||e.id==='comeback-19'||e.id==='comeback-20'||e.id==='comeback-21'||e.id==='comeback-22');
   const dedicated=newer.length?newer:pool.filter(e=>e.requiresComeback);
@@ -145,7 +145,9 @@ function r123Choose(group,entries=R123_SCENES,history=r123History,random=Math.ra
  const preferred=available.filter(e=>(equal&&e.requiresEqual)||(tied&&e.requiresTie)||(lead&&e.requiresLead)||(comeback&&e.requiresComeback));const choices=group==='decisive'&&available.some(e=>e.id==='winner-07')?available.filter(e=>e.id==='winner-07'):preferred.length?preferred:available;const entry=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];
  history.rotation={used:[...used,entry.id],last:entry.id};return entry;
 }
-function r123Pick(group,gap,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false,ahead=false,equal=false){const entry=r123Choose(group,R123_SCENES,r123History,Math.random,gap,comeback,tied,lead,varAllowed,comfort,ahead,equal);if(entry){try{localStorage.setItem(R123_HISTORY_KEY,JSON.stringify(r123History));}catch(e){}}return entry;}
+// V191: the final is the last round for both four- and eight-team brackets. Tests bypass selection.
+function r191IsFinal(){return typeof cup!=='undefined'&&typeof cupMatch!=='undefined'&&!!cupMatch&&Array.isArray(cup?.rounds)&&cup.rounds.length>0&&Number(cupMatch.r)===cup.rounds.length-1;}
+function r123Pick(group,gap,comeback=false,tied=false,lead=false,varAllowed=true,comfort=false,ahead=false,equal=false){const entry=r123Choose(group,R123_SCENES,r123History,Math.random,gap,comeback,tied,lead,varAllowed,comfort,ahead,equal,r191IsFinal());if(entry){try{localStorage.setItem(R123_HISTORY_KEY,JSON.stringify(r123History));}catch(e){}}return entry;}
 // Independent long transition: opposition attack, misplaced pass, turnover, wing run, cut inside, low shot.
 const R124_ATTACK_PATHS=[
  [[0,180,235],[1500,195,225],[2900,238,220],[4400,315,180],[6200,435,165],[8000,535,145],[10500,645,165],[13700,700,190]],
