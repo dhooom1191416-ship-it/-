@@ -419,7 +419,7 @@ const R176_D=[
  [[0,450,280],[1900,520,280],[6500,580,288]],
  [[0,470,425],[1900,550,415],[6500,600,400]]
 ];
-const R176_K=[[0,891,250],[1850,878,250],[2800,844,248],[3500,818,245],[3900,819,245],[4300,834,244],[4550,844,244],[4850,846,245],[5300,847,247],[6100,838,249],[6500,843,249],[8500,854,249],[11000,885,249],[25000,889,249],[48667,884,250]];
+const R176_K=[[0,891,250],[1850,878,250],[2800,844,248],[3500,818,245],[3900,819,245],[4300,834,244],[4550,844,244],[4850,846,245],[5300,847,247],[6100,838,249],[6500,843,249],[8500,843,249],[11000,845,249],[16000,851,251],[22000,866,253],[28500,875,252],[48667,884,250]];
 function r176Time(ms){return ms<48667?ms:ms<53667?lerp(2750,7300,clamp((ms-48667)/5000)):lerp(4150,7100,clamp((ms-53667)/5000));}
 function r176Frame(t){
  const S=R176_BENZEMA.shot,G=R176_BENZEMA.goal,at=(p,u=t)=>r124At(p,u),foot=(i,u)=>{const [x,y]=at(R176_A[i],u);return [x+9,y+5]},hand=u=>{const [x,y]=at(R176_K,u);return [x-11,y-5]},hit=[823,243],fly=(a,b,u,v)=>{const f=clamp((t-u)/(v-u));return [lerp(a[0],b[0],f),lerp(a[1],b[1],f)];};
@@ -429,7 +429,29 @@ function r176Frame(t){
  if(t<700)ball=foot(7,t);else if(t<1250)ball=fly(foot(7,700),foot(5,1250),700,1250);else if(t<1850)ball=foot(5,t);else if(t<3500)ball=fly(foot(5,1850),hand(3500),1850,3500);else if(t<4550)ball=hand(t);else if(t<S)ball=fly(hand(4550),hit,4550,S);else if(t<G)ball=fly(hit,[916,219],S,G);else ball=[lerp(916,928,smooth((t-G)/500)),219+3*smooth((t-G)/500)];
  const label=t<1850?'ريال مدريد يبني الهجمة من الوسط':t<3500?'تمريرة طويلة وبنزيما يلاحقها':t<4550?'كاريوس يلتقط الكرة وبنزيما يواصل الضغط':t<S?'كاريوس يحاول توزيع الكرة بيده':t<G?'بنزيما يعترض الرمية بقدمه! الكرة تتدحرج نحو المرمى':t<8000?'هدف! الكرة تدخل المرمى الخالي':t<12000?'بنزيما يركض ويقفز فرحًا':t<22000?'احتفال جماعي مع الزملاء والدكة':t<28500?'ذهول الحارس واعتراض لاعبي الخصم':t<33000?'اللاعبون يعودون بعد الاحتفال':t<39000?'فرحة الجماهير وصدمة الخصم':'عودة اللاعبين إلى منتصف الملعب';return {A,D,k,ball,label};
 }
-function r176Pose(e,t,side,color,goalie=false){const body=e.querySelector('.r56-body');if(!body)return;const sign=side===0?1:-1;const q=goalie?(t>=4350&&t<4950?Math.sin(Math.PI*clamp((t-4350)/600)):0):(t>=4600&&t<5250?Math.sin(Math.PI*clamp((t-4600)/650)):0);body.setAttribute('transform',`rotate(${sign*(goalie?-17:23)*q})`);let pose=e.querySelector('.r176-pose');if(!pose){pose=svg('g',{class:'r176-pose'});pose.append(svg('path',{class:'r176-limb',fill:'none',stroke:goalie?'#eee':color,'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'}));e.append(pose);}const limb=pose.querySelector('.r176-limb');const celebrating=!goalie&&t>=7900&&t<20000;const upset=goalie&&t>=6800&&t<28500;const motion=q>.05||celebrating||upset;pose.setAttribute('display',motion?'inline':'none');pose.setAttribute('transform',`scale(${sign} 1)`);limb.setAttribute('d',goalie?(q>.05?'M-8 -7 L-16 -1 L-11 -5': 'M-8 -8 L-21 -16 M8 -8 L21 -16'):(q>.05?'M5 8 L10 10 L12 -5': 'M-8 -7 L-22 -14 M8 -7 L22 -14'));if(!goalie&&t>=10300&&t<11200){const jump=Math.sin(Math.PI*clamp((t-10300)/900))*12;body.setAttribute('transform',`translate(0 ${-jump})`);}}
+function r176Pose(e,t,side,color,goalie=false){const body=e.querySelector('.r56-body');if(!body)return;
+ // Goal 53 only: the defending keeper reacts in disbelief, never celebrates.
+ if(goalie){
+  const sign=side===0?1:-1,G=R176_BENZEMA.goal;
+  const throwing=t>=4350&&t<4950,upset=t>=G&&t<28500;
+  const q=throwing?Math.sin(Math.PI*clamp((t-4350)/600)):0;
+  const shock=smooth((t-G)/550)*(1-smooth((t-11200)/1500));
+  const bow=smooth((t-11200)/1500)*(1-smooth((t-27000)/1500));
+  const active=throwing||upset;
+  const parts=body.children,arm=parts[4],glove=parts[11];
+  if(arm)arm.setAttribute('visibility',active?'hidden':'visible');
+  if(glove)glove.setAttribute('visibility',active?'hidden':'visible');
+  body.setAttribute('transform',`rotate(${sign*(-17*q+7*bow)})`);
+  for(const i of [8,9,10])if(parts[i])parts[i].setAttribute('transform',`translate(${sign*2*bow} ${3.8*bow})`);
+  let pose=body.querySelector('.r176-keeper-regret');
+  if(!pose){pose=svg('g',{class:'r176-keeper-regret'});pose.append(svg('path',{class:'r176-regret-arms',fill:'none',stroke:arm?.getAttribute('stroke')||'#dba37b','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'}),svg('path',{class:'r176-regret-gloves',fill:'none',stroke:'#eee','stroke-width':4.5,'stroke-linecap':'round'}));body.append(pose);}
+  pose.setAttribute('display',active?'inline':'none');
+  const arms=pose.querySelector('.r176-regret-arms'),hands=pose.querySelector('.r176-regret-gloves');
+  if(throwing){pose.setAttribute('transform',`scale(${sign} 1)`);arms.setAttribute('d',`M-9 -8 L-14 -2 L${-13-8*q} ${5-8*q} M9 -8 L14 0 L13 5`);hands.setAttribute('d',`M${-13-8*q} ${5-8*q} h-3 M13 5 h2`);}
+  else{pose.setAttribute('transform','');const elbowX=lerp(14,15,shock),elbowY=lerp(2,-10,shock),hx=lerp(10,5,shock),hy=lerp(10,-18,shock);arms.setAttribute('d',`M-9 -8 L${-elbowX} ${elbowY} L${-hx} ${hy} M9 -8 L${elbowX} ${elbowY} L${hx} ${hy}`);hands.setAttribute('d',`M${-hx} ${hy} l-1 -2 M${hx} ${hy} l1 -2`);}
+  return;
+ }
+const sign=side===0?1:-1;const q=goalie?(t>=4350&&t<4950?Math.sin(Math.PI*clamp((t-4350)/600)):0):(t>=4600&&t<5250?Math.sin(Math.PI*clamp((t-4600)/650)):0);body.setAttribute('transform',`rotate(${sign*(goalie?-17:23)*q})`);let pose=e.querySelector('.r176-pose');if(!pose){pose=svg('g',{class:'r176-pose'});pose.append(svg('path',{class:'r176-limb',fill:'none',stroke:goalie?'#eee':color,'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'}));e.append(pose);}const limb=pose.querySelector('.r176-limb');const celebrating=!goalie&&t>=7900&&t<20000;const upset=goalie&&t>=6800&&t<28500;const motion=q>.05||celebrating||upset;pose.setAttribute('display',motion?'inline':'none');pose.setAttribute('transform',`scale(${sign} 1)`);limb.setAttribute('d',goalie?(q>.05?'M-8 -7 L-16 -1 L-11 -5': 'M-8 -8 L-21 -16 M8 -8 L21 -16'):(q>.05?'M5 8 L10 10 L12 -5': 'M-8 -7 L-22 -14 M8 -7 L22 -14'));if(!goalie&&t>=10300&&t<11200){const jump=Math.sin(Math.PI*clamp((t-10300)/900))*12;body.setAttribute('transform',`translate(0 ${-jump})`);}}
 
 const R175_A0=[[65,250],[425,125],[480,310],[625,410],[682,155],[740,288],[820,194],[845,247],[854,293],[792,240],[888,45]];
 const R175_D0=[[870,200],[862,226],[871,254],[872,281],[866,306],[825,217],[822,268],[791,290],[760,170],[688,323]];
