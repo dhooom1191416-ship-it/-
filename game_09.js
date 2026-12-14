@@ -80,7 +80,9 @@ const R162_CHADLI={id:"winner-39",duration:46600,shot:21500,goal:22000,src:"rosh
 const R163_ROBERTO={id:"winner-40",duration:46733,shot:19800,goal:20400,src:"roshn_attack_40.mp3"};
 const R164_AGUERO={id:"winner-41",duration:46767,shot:19800,goal:20200,src:"roshn_attack_41.mp3"};
 const R165_INIESTA={id:"winner-42",duration:42867,shot:8250,goal:8650,src:"roshn_attack_42.mp3"};
+const R166_DOUE={id:"direct-43",duration:44167,shot:12150,goal:12600,src:"roshn_attack_43.mp3"};
 const R123_SCENES=[
+ {id:"direct-43",group:"direct",type:"long",cue:R166_DOUE},
  {id:"winner-42",group:"decisive",type:"long",cue:R165_INIESTA},
  {id:"winner-41",group:"decisive",type:"long",cue:R164_AGUERO},
  {id:"winner-40",group:"decisive",type:"long",cue:R163_ROBERTO},
@@ -210,6 +212,26 @@ function r127Ball(ms,pos){
  if(ms<11480)return fly(at(2,10850),[914,250],10850,11480,18);
  if(ms<12150)return fly([914,250],at(3,12150),11480,12150,6);
  return fly(at(3,12150),[924,222],12150,12600,4);
+}
+const R166_ATTACK_PATHS=[
+ [[0,190,245],[1800,290,245],[4200,430,242],[6600,565,240],[8600,680,236],[10200,760,230],[11250,808,225],[12150,850,220]],
+ [[0,225,130],[2000,315,128],[4200,460,125],[6600,610,122],[8800,730,120],[12150,825,126]],
+ [[0,230,350],[2200,340,352],[4500,500,350],[7000,645,342],[9000,760,338],[12150,852,332]],
+ [[0,255,290],[1800,360,288],[4200,495,286],[6600,620,282],[8800,735,274],[12150,830,266]]
+];
+const R166_DEFENCE_PATHS=[
+ [[0,250,215],[2000,340,220],[4300,470,220],[6600,610,218],[9000,735,215],[12150,815,210]],
+ [[0,290,265],[2000,380,265],[4300,520,263],[6600,650,260],[9000,770,255],[12150,845,248]],
+ [[0,270,315],[2400,365,312],[4800,505,305],[7200,640,298],[9600,760,286],[12150,835,278]],
+ [[0,320,180],[2600,425,185],[5200,565,190],[7800,690,192],[10500,800,196],[12150,875,200]]
+];
+function r166Ball(ms,pos){
+ const at=(i,t)=>{const p=r124At(R166_ATTACK_PATHS[i],t);return [p[0]+13,p[1]-6];};
+ const fly=(from,to,t,u,arc=0)=>{const f=clamp((ms-t)/(u-t));return [lerp(from[0],to[0],f),lerp(from[1],to[1],f)-arc*Math.sin(Math.PI*f)];};
+ const foot=i=>[pos[i][0]+13,pos[i][1]-6];
+ if(ms<10900)return foot(0);
+ if(ms<12150)return fly(at(0,10900),[906,188],10900,12150,62);
+ return fly([906,188],[924,224],12150,12600,6);
 }
 // Sixth clip: diagonal pass, right-wing one-on-one, cut inside and curling shot.
 const R128_A=[
@@ -378,12 +400,13 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  const isVar=entry?.id==='var-confirm';
  let type=R111_TYPES.find(t=>t.id===(entry?.type||(isVar?'post':isCounter?'counter':'long')));
  const sound=entry?.cue||null;
- const gapSound=sound===R124_GAP,comebackSound=sound===R125_COMEBACK,tieSound=sound===R127_TIE,leadSound=sound===R128_LEAD,winSound=sound===R129_WIN,lead8Sound=sound===R131_LEAD,lead9Sound=sound===R132_LEAD,comfortSound=sound===R133_GAP,tikiSound=sound===R134_TIKI,lead12Sound=sound===R135_LEAD,mainoo01=sound===R112_AUDIO,iniesta42=sound===R165_INIESTA,aguero41=sound===R164_AGUERO,roberto40=sound===R163_ROBERTO,chadli39=sound===R162_CHADLI,moura38=sound===R161_MOURA,mbappe37=sound===R160_MBAPPE,malcom36=sound===R159_MALCOM,vardy35=sound===R158_VARDY,error34=sound===R157_ERROR,counter33=sound===R156_COUNTER,counter32=sound===R155_COUNTER,free31=sound===R154_FREE,jude30=sound===R153_JUDE,tiki29=sound===R152_TIKI,long28=sound===R151_LONG,header27=sound===R150_HEADER,counter26=sound===R149_COUNTER,ron25=sound===R148_RON,bike24=sound===R147_BIKE,header23=sound===R146_HEADER,return22=sound===R145_RETURN,return21=sound===R144_RETURN,free20=sound===R143_FREE,return19=sound===R142_COMEBACK,return18=sound===R141_COMEBACK,equal17=sound===R140_EQUAL,equal16=sound===R139_EQUAL,equal15=sound===R138_EQUAL,equal14=sound===R137_EQUAL,equal13=sound===R136_EQUAL;
+ const gapSound=sound===R124_GAP,comebackSound=sound===R125_COMEBACK,tieSound=sound===R127_TIE,leadSound=sound===R128_LEAD,winSound=sound===R129_WIN,lead8Sound=sound===R131_LEAD,lead9Sound=sound===R132_LEAD,comfortSound=sound===R133_GAP,tikiSound=sound===R134_TIKI,lead12Sound=sound===R135_LEAD,mainoo01=sound===R112_AUDIO,iniesta42=sound===R165_INIESTA,aguero41=sound===R164_AGUERO,roberto40=sound===R163_ROBERTO,chadli39=sound===R162_CHADLI,moura38=sound===R161_MOURA,mbappe37=sound===R160_MBAPPE,malcom36=sound===R159_MALCOM,vardy35=sound===R158_VARDY,error34=sound===R157_ERROR,counter33=sound===R156_COUNTER,counter32=sound===R155_COUNTER,free31=sound===R154_FREE,jude30=sound===R153_JUDE,tiki29=sound===R152_TIKI,long28=sound===R151_LONG,header27=sound===R150_HEADER,counter26=sound===R149_COUNTER,ron25=sound===R148_RON,bike24=sound===R147_BIKE,header23=sound===R146_HEADER,return22=sound===R145_RETURN,return21=sound===R144_RETURN,free20=sound===R143_FREE,return19=sound===R142_COMEBACK,return18=sound===R141_COMEBACK,equal17=sound===R140_EQUAL,equal16=sound===R139_EQUAL,equal15=sound===R138_EQUAL,equal14=sound===R137_EQUAL,equal13=sound===R136_EQUAL,doue43=sound===R166_DOUE;
  if(header23)type={...type,title:'هدف التقدم · رأسية من ركلة حرة',a0:[[570,385],[750,180],[740,285],[765,245]],a1:[[590,380],[840,190],[830,300],[845,245]],passes:[[0,0],[2550,3]],labels:[[0,'ركلة حرة عرضية'],[1100,'انطلاق داخل المنطقة'],[2550,'ارتقاء ورأسية!']]};
  if(return22)type={...type,title:'تقليص الفارق · تسديدة تحت الضغط',a0:[[340,100],[410,245],[470,390],[490,150]],a1:[[785,105],[760,260],[755,370],[665,205]],passes:[[0,0],[3000,1],[5300,0],[7600,3],[9700,3]],labels:[[0,'بناء الهجمة'],[3000,'تقدم نحو المنطقة'],[5300,'الدفاع يتراجع'],[7600,'استلام تحت الضغط'],[9700,'التسديدة!']]};
  const counterSound=!!sound&&entry?.group==='counter';
  const duration=sound?sound.duration:R111_DURATION,shot=sound?sound.shot:R111_SHOT,reveal=sound?sound.goal:R111_REVEAL;
  if(sound===R112_AUDIO)type={...type,a0:[[250,275],[385,105],[445,370],[520,205]],a1:[[400,282],[505,118],[602,334],[735,240]],passes:[[0,0],[850,1],[1750,0],[2700,2],[3600,1],[4550,2],[5600,3],[shot,3]],labels:[[0,'بداية منظمة'],[850,'مناولة سريعة'],[1750,'لعب من لمسة واحدة'],[2700,'تدوير نظيف للكرة'],[4550,'اختراق بين الخطوط'],[6100,'اللمسة الأخيرة قبل التسديد']]};
+ if(doue43)type={...type,title:'هدف عادي · انطلاقة فردية وساقطة',a0:R166_ATTACK_PATHS.map(p=>p[0].slice(1)),a1:R166_ATTACK_PATHS.map(p=>p.at(-1).slice(1)),passes:[[0,0],[shot,0]],labels:[[0,'إبعاد الكرة من منطقة الجزاء'],[1800,'دوي ينطلق من نصف ملعبه'],[4800,'مطاردة من المدافعين في المرتدة'],[8200,'دخول الثلث الأخير بسرعة'],[10400,'الحارس يخرج لمواجهته'],[12150,'ساقطة فوق الحارس!']]};
  if(sound===R120_COUNTER)type={...type,a0:[[230,265],[285,135],[330,365],[390,245]],a1:[[535,280],[682,110],[725,355],[805,248]],passes:[[0,0],[750,0],[1750,1],[2600,0],[3600,2],[4750,3],[shot,3]],labels:[[0,'افتكاك الكرة من الخصم'],[750,'تحول سريع من الدفاع للهجوم'],[1750,'مناولة من لمسة واحدة'],[3600,'انطلاق على الطرف'],[4750,'تمريرة في العمق'],[6100,'مواجهة الحارس'],[6900,'التسديدة!']]};
  if(gapSound)type={...type,title:'مرتدة من تمريرة خاطئة',a0:R124_ATTACK_PATHS.map(p=>p[0].slice(1)),a1:R124_ATTACK_PATHS.map(p=>p.at(-1).slice(1)),passes:[[0,0],[2900,0],[6000,0],[8000,3],[shot,3]],labels:[[0,'الخصم يستحوذ على الكرة'],[1150,'مناولة خاطئة من الخصم'],[2900,'افتكاك الكرة'],[4100,'تحول سريع من الدفاع للهجوم'],[6200,'تمريرة في المساحة'],[8000,'انطلاق على الطرف'],[10500,'مواجهة المدافع'],[12000,'مراوغة واختراق المنطقة'],[13000,'انفراد بالحارس']]};
  if(comebackSound)type={...type,title:'هدف العودة · رقابة رجل لرجل',a0:R125_ATTACK_PATHS.map(p=>p[0].slice(1)),a1:R125_ATTACK_PATHS.map(p=>p.at(-1).slice(1)),passes:[[0,0],[shot,0]],labels:[[0,'تقدم على الطرف · رقابة فردية'],[3000,'الجناح يتقدم بالكرة'],[5500,'تحرك المهاجم خلف المدافع'],[7300,'عرضية أرضية خلف الدفاع'],[7900,'مواجهة فردية أمام المرمى'],[8250,'التسديدة!']]};
@@ -440,6 +463,7 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  const time25=t=>t<11600?t:t<28000?11600:t<35000?7000+(t-28000)*4600/7000:t<43700?4000+(t-35000)*7600/8700:11600;
  const localGoalTime=ms=>ron25?time25(ms)-11600:bike24?time24(ms)-20000:header23?time23(ms)-3000:return22?time22(ms)-10200:return21?r144Time(ms)-9100:return19?r142Time(ms)-4650:return18?r141Time(ms)-3750:lead12Sound?r135Moment(ms)-reveal:lead9Sound?r132Moment(ms)-reveal:tikiSound?(ms<15000?Math.min(ms,13000):ms<29000?Math.min(13000,(ms-15000)*.94):Math.min(13000,8900+(ms-29000)*.65))-reveal:winSound?r129Moment(ms)-reveal:leadSound?r128Moment(ms)-reveal:ms-reveal;
  const camera=(ms,bx,by)=>{
+ if(doue43){overlay.classList.toggle("r129-impact",!reduced&&ms>=12600&&ms<13450);cameraWrap.style.transition="transform .55s ease";cameraWrap.style.transform=reduced?"none":ms>=10400&&ms<12600?"scale(1.08)":ms>=12600&&ms<16500?"scale(1.1)":"none";}
  if(iniesta42){overlay.classList.toggle("r144-moura-crowd",ms>=12000&&ms<14500);overlay.classList.toggle("r129-impact",!reduced&&ms>=8650&&ms<9900);}
  if(aguero41){overlay.classList.toggle("r144-moura-crowd",ms>=30000&&ms<36000);overlay.classList.toggle("r129-impact",!reduced&&ms>=20200&&ms<21500);}
  if(roberto40){const crowd=ms>=24500&&ms<29000;overlay.classList.toggle("r144-moura-crowd",crowd);overlay.classList.toggle("r129-impact",!reduced&&ms>=20400&&ms<21250);}
@@ -545,7 +569,8 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  if(leadReplay)result.hidden=true;
  }
  if(tieSound){[bx,by]=r127Ball(ms,pos);for(const [t,c] of type.labels)if(ms>=t)label=c;if(ms>=reveal)label=ms<14300?'هدف كسر التعادل!':ms<20500?'انطلاق نحو الجماهير':'احتفال جماعي عند المدرجات';}
- if(comebackSound&&ms>=reveal){if(ms>=9300){bx=pos[3][0]+10;by=pos[3][1]-8;}else{const f=clamp((ms-reveal)/600);bx=lerp(924,923,f);by=lerp(275,238,f);}label=ms<9300?'هدف يقلص الفارق!':ms<17500?'أخذ الكرة والعودة سريعًا للسنتر':'العودة للمباراة';}else if(!lead12Sound&&!tikiSound&&!tieSound&&!leadSound&&!winSound&&!lead8Sound&&!lead9Sound&&!comfortSound&&correct&&ms>=confirmedAt+250)label='اللاعبون يتجهون للزاوية';if(correct&&!lead12Sound&&!tikiSound&&!leadSound&&!winSound&&!lead8Sound&&!lead9Sound&&!comfortSound&&ms>=Math.max(confirmedAt+runTime*.8,duration-2600))label=comebackSound?'الجمهور يشعل أجواء العودة!':'الجمهور يحتفل!';
+ if(doue43){[bx,by]=r166Ball(ms,pos);for(const [t,c] of type.labels)if(ms>=t)label=c;if(ms>=reveal)label=ms<16500?'ساقطة رائعة داخل الشباك!':ms<23000?'دوي يركض للاحتفال':'احتفال جماعي بعد المرتدة';}
+ if(comebackSound&&ms>=reveal){if(ms>=9300){bx=pos[3][0]+10;by=pos[3][1]-8;}else{const f=clamp((ms-reveal)/600);bx=lerp(924,923,f);by=lerp(275,238,f);}label=ms<9300?'هدف يقلص الفارق!':ms<17500?'أخذ الكرة والعودة سريعًا للسنتر':'العودة للمباراة';}else if(!lead12Sound&&!tikiSound&&!tieSound&&!leadSound&&!winSound&&!lead8Sound&&!lead9Sound&&!comfortSound&&!doue43&&correct&&ms>=confirmedAt+250)label='اللاعبون يتجهون للزاوية';if(correct&&!lead12Sound&&!tikiSound&&!leadSound&&!winSound&&!lead8Sound&&!lead9Sound&&!comfortSound&&!doue43&&ms>=Math.max(confirmedAt+runTime*.8,duration-2600))label=comebackSound?'الجمهور يشعل أجواء العودة!':'الجمهور يحتفل!';
  if(return21){const t=r144Time(ms);[bx,by]=r144Ball(t);for(const [u,c] of type.labels)if(t>=u)label=c;if(ms>=reveal&&ms<22000)label=ms<12500?'هدف! الأمل عاد!':'العودة إلى منتصف الملعب';if(ms>=22000){label=(ms<26000?'إعادة · متابعة العرضية · ':'إعادة · اللمسة الأخيرة · ')+label;result.hidden=true;}}
  if(free20){const t=r143Time(ms);[bx,by]=r143Ball(t);for(const [u,c] of type.labels)if(t>=u)label=c;if(ms>=reveal&&ms<20000)label=ms<8500?'هدف من ركلة حرة! الأمل عاد!':ms<13000?'إشارة للزملاء · لا وقت للاحتفال':'العودة إلى منتصف الملعب';if(ms>=20000&&ms<42000){label=(ms<26000?'إعادة من جهة المنفذ · ':ms<30000?'إعادة من جهة المرمى · ':ms<38000?'إعادة جانبية بطيئة · ':'إعادة علوية · ')+label;result.hidden=true;}if(ms>=42000)label='الأمل بالعودة مستمر!';overlay.classList.toggle('r129-impact',!reduced&&ms>=reveal&&ms<reveal+850);}
  if(return19){const t=r142Time(ms);[bx,by]=r142Ball(t);for(const [u,c] of type.labels)if(t>=u)label=c;if(ms>=reveal&&ms<14000)label=ms<8500?'هدف! الأمل مستمر!':ms<10000?'إشارة للجماهير · العودة ممكنة':'العودة إلى منتصف الملعب';if(ms>=14000){label=(ms<18000?'إعادة تكتيكية · ':ms<24000?'إعادة خلف المرمى · ':'إعادة اللمسة الأخيرة · ')+label;result.hidden=true;}overlay.classList.toggle('r129-impact',!reduced&&ms>=reveal&&ms<reveal+850);}
