@@ -313,10 +313,26 @@ const R173_D=[
  [[440,385],[430,385],[400,390],[380,383],[400,375],[440,375],[505,370],[590,365],[680,365],[780,358],[850,320],[879,300],[883,295]]
 ].map(r=>r.map((p,i)=>[R173_T[i],...p]));
 function r173Time(ms){return ms<48500?ms:ms<54000?lerp(22600,25500,clamp((ms-48500)/5500)):lerp(23000,25600,clamp((ms-54000)/5500));}
+// Goal 50 only: forward-diving scorpion, NOT a backward bicycle kick.
+// head, hip, striking knee, striking heel, striking toe, other knee, other heel,
+// other toe, forward elbow/hand and second elbow/hand.
+const R173_SCORPION=[
+ [23750,[[0,-14],[0,5],[-6,13],[-9,20],[-13,20],[6,13],[8,20],[12,20],[8,-1],[12,5],[-8,-1],[-12,5]]],
+ [23900,[[8,-14],[-2,1],[-13,10],[-18,11],[-23,15],[3,13],[8,18],[12,19],[15,0],[21,4],[-2,2],[-7,8]]],
+ [24050,[[19,-10],[-3,-7],[-23,4],[-27,-9],[-34,-5],[-11,11],[-22,20],[-27,22],[25,2],[33,12],[10,7],[14,20]]],
+ [24200,[[29,-4],[-4,-12],[-25,1],[-25,-27],[-36,-25],[-17,7],[-34,18],[-39,20],[29,5],[38,17],[14,6],[22,24]]],
+ [24340,[[31,0],[-2,-11],[-23,0],[-22,-25],[-34,-25],[-17,9],[-32,19],[-37,21],[32,9],[40,20],[17,10],[25,24]]],
+ [24560,[[31,8],[0,-3],[-21,9],[-27,-7],[-36,-6],[-16,16],[-30,23],[-35,24],[34,15],[39,26],[19,15],[25,27]]],
+ [24800,[[28,13],[0,5],[-18,17],[-25,10],[-33,10],[-13,20],[-25,25],[-30,26],[32,20],[36,27],[18,20],[23,27]]],
+ [25040,[[19,8],[0,9],[-14,17],[-24,23],[-29,24],[-2,20],[-14,25],[-20,26],[23,18],[27,26],[12,18],[15,26]]],
+ [25280,[[8,-8],[0,7],[-8,16],[-13,22],[-18,23],[7,15],[12,22],[17,23],[14,5],[19,11],[-3,6],[-7,12]]],
+ [25550,[[0,-14],[0,5],[-6,13],[-9,20],[-13,20],[6,13],[8,20],[12,20],[8,-1],[12,5],[-8,-1],[-12,5]]]
+];
+function r173Scorpion(t){let i=0;while(i<R173_SCORPION.length-2&&t>=R173_SCORPION[i+1][0])i++;const [a,P]=R173_SCORPION[i],[b,Q]=R173_SCORPION[i+1],f=smooth((t-a)/(b-a));return P.map((p,j)=>p.map((v,k)=>lerp(v,Q[j][k],f)));}
 function r173Frame(ms){
  const S=R173_GIROUD.shot,G=R173_GIROUD.goal,t=Math.min(ms,G),at=(r,u=t)=>r124At(r,u);
  const a=(i,u)=>{const [x,y]=at(R173_A[i],u);return [x+9,y+4];},d=(i,u)=>{const [x,y]=at(R173_D[i],u);return [x-8,y+4];};
- const heel=u=>{const [x,y]=at(R173_A[10],u);return [x-10,y-21];};
+ const heel=u=>{const [x,y]=at(R173_A[10],u),[hx,hy]=r173Scorpion(u)[3];return [x+hx,y+hy];};
  const fly=(p,q,u,v,h=0)=>{const f=clamp((t-u)/(v-u));return [lerp(p[0],q[0],f),lerp(p[1],q[1],f)-h*Math.sin(Math.PI*f)];};
  let ball;
  if(t<3800)ball=d(0,t);
@@ -347,13 +363,27 @@ function r173Frame(ms){
 }
 function r173Pose(e,t,side,color){
  const body=e.querySelector('.r56-body');if(!body)return;
- let p=e.querySelector('.r173-pose');if(!p){p=svg('g',{class:'r173-pose'});p.append(svg('path',{class:'r173-limbs',stroke:'#dba37b','stroke-width':5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}),svg('path',{class:'r173-shirt',fill:color,stroke:'#18232a','stroke-width':1}),svg('circle',{class:'r173-head',r:5.5,fill:'#dba37b'}),svg('path',{class:'r173-boots',stroke:'#20282b','stroke-width':4,fill:'none','stroke-linecap':'round'}));e.append(p);}
+ let p=e.querySelector('.r173-pose');if(!p){p=svg('g',{class:'r173-pose'});const add=(tag,attrs)=>p.append(svg(tag,attrs));
+ add('path',{class:'r173-far',stroke:'#c58c65','stroke-width':5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
+ add('path',{class:'r173-near',stroke:'#e4b18b','stroke-width':5.5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
+ add('path',{class:'r173-socks',stroke:color,'stroke-width':6,fill:'none','stroke-linecap':'round'});
+ add('path',{class:'r173-boots',stroke:'#20282b','stroke-width':5.5,fill:'none','stroke-linecap':'round'});
+ add('path',{class:'r173-shorts',stroke:'#18232a','stroke-width':9,fill:'none','stroke-linecap':'round'});
+ add('path',{class:'r173-shirt',stroke:color,'stroke-width':12,fill:'none','stroke-linecap':'round'});
+ add('path',{class:'r173-trim',stroke:'#fff','stroke-opacity':'.75','stroke-width':1.2,fill:'none','stroke-linecap':'round'});
+ add('circle',{class:'r173-head',r:6,fill:'#dba37b',stroke:'#48362d','stroke-width':'.65'});
+ add('path',{class:'r173-hair',stroke:'#302820','stroke-width':3,fill:'none','stroke-linecap':'round'});
+ add('circle',{class:'r173-eye',r:0.9,fill:'#48362d'});e.append(p);}
  const active=t>=23750&&t<25550,slide=t>=33200&&t<35600;body.style.visibility=active||slide?'hidden':'visible';p.setAttribute('display',active||slide?'inline':'none');if(!active&&!slide)return;
- const pose=t<24200?clamp((t-23750)/450):1-clamp((t-24200)/650),q=Math.max(0,pose);let head=[18*q,-15+12*q],hip=[-3*q,5-7*q],k1=[-8-6*q,13-27*q],f1=[-10,-21*q+20*(1-q)],k2=[-5-10*q,13-3*q],f2=[-8-11*q,20-10*q],arm1=[17+8*q,5],arm2=[8+12*q,14];
- if(slide){head=[-10,-8];hip=[0,8];k1=[12,13];f1=[1,19];k2=[17,16];f2=[5,22];arm1=[-25,-12];arm2=[18,-10];}else if(t>=24850){head=[21,7];hip=[0,10];k1=[-15,12];f1=[-24,15];k2=[-9,18];f2=[-20,21];arm1=[28,16];arm2=[14,23];}
- const chest=[(head[0]+hip[0])/2,(head[1]+hip[1])/2],path=(a,b,c)=>`M${a.join(' ')}L${b.join(' ')}L${c.join(' ')}`;
- p.setAttribute('transform',`scale(${side===0?1:-1} 1)`);p.querySelector('.r173-limbs').setAttribute('d',path(hip,k1,f1)+path(hip,k2,f2)+path(chest,[chest[0]+6,chest[1]+7],arm1)+path(chest,[chest[0]+3,chest[1]+8],arm2));
- p.querySelector('.r173-shirt').setAttribute('d',`M${head[0]-3} ${head[1]+5} L${hip[0]-4} ${hip[1]-4} L${hip[0]+4} ${hip[1]+4} L${head[0]+3} ${head[1]+11}Z`);p.querySelector('.r173-head').setAttribute('cx',head[0]);p.querySelector('.r173-head').setAttribute('cy',head[1]);p.querySelector('.r173-boots').setAttribute('d',`M${f1[0]-3} ${f1[1]}h7 M${f2[0]-3} ${f2[1]}h7`);
+ let [head,hip,k1,h1,f1,k2,h2,f2,e1,a1,e2,a2]=slide?[[-10,-8],[0,8],[12,13],[1,19],[-5,20],[17,16],[5,22],[-1,23],[-14,-2],[-25,-12],[10,0],[18,-10]]:r173Scorpion(t);
+ const chest=[lerp(hip[0],head[0],.68),lerp(hip[1],head[1],.68)],neck=[lerp(hip[0],head[0],.84),lerp(hip[1],head[1],.84)],line=(...q)=>q.map((v,i)=>(i?'L':'M')+v.join(' ')).join(' '),mid=(a,b,f=.45)=>a.map((v,i)=>lerp(v,b[i],f));
+ p.setAttribute('transform',`scale(${side===0?1:-1} 1)`);
+ const set=(cls,d)=>p.querySelector(cls).setAttribute('d',d);
+ set('.r173-far',line(hip,k2,h2)+line(chest,e2,a2));set('.r173-near',line(hip,k1,h1)+line(chest,e1,a1));
+ set('.r173-socks',line(mid(k1,h1),h1)+line(mid(k2,h2),h2));set('.r173-boots',line(h1,f1)+line(h2,f2));
+ set('.r173-shorts',line(hip,mid(hip,k1,.38))+line(hip,mid(hip,k2,.38)));set('.r173-shirt',line(hip,neck));
+ set('.r173-trim',line([chest[0],chest[1]-5],[neck[0],neck[1]-4]));
+ const circle=(cls,x,y)=>{p.querySelector(cls).setAttribute('cx',x);p.querySelector(cls).setAttribute('cy',y);};circle('.r173-head',...head);circle('.r173-eye',head[0]+(slide?-3:3),head[1]+1);set('.r173-hair',line([head[0]-4,head[1]-3],[head[0]-2,head[1]-5],[head[0]+2,head[1]-5]));
 }
 
 // Goal 49: long clearance, duel on the right side of halfway, Rooney's first-time lob.
@@ -911,7 +941,7 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
   const gt=localGoalTime(ms);const active=correct&&gt>=0&&gt<1500&&!reduced;
   mesh.setAttribute('opacity',active?'1':'0');net.setAttribute('opacity','0');
   if(active){const a=Math.exp(-gt/420)*Math.sin(gt/75+1.2);const bend=y=>10*a*Math.exp(-Math.pow((y-impactY)/27,2));let d='';for(let y=195;y<=305;y+=10)d+=`M910 ${y} Q${923+bend(y)*.65} ${y} ${936+bend(y)} ${y}`;for(let x=910;x<=936;x+=6.5){d+=`M${x} 195`;for(let y=200;y<=305;y+=5)d+=`L${x+bend(y)*(x-910)/26} ${y}`;}meshPath.setAttribute('d',d);}
-  if(giroud50){const phase=ms<14500?0:ms<23200?1:ms<reveal?2:ms<36000?3:ms<40000?4:ms<48500?5:ms<54000?6:7;const [z,x,y,rz,ry]=[[1,30,50,0,0],[1,60,45,0,0],[1.18,85,46,0,0],[1.22,83,75,0,0],[1,50,50,0,0],[1.2,80,80,0,0],[1.28,86,44,5,-12],[1.35,90,48,-5,17]][phase];cameraWrap.style.transition=phase>=6?'none':'transform .45s ease, transform-origin .35s ease';cameraWrap.style.transformOrigin=`${idx===0?x:100-x}% ${y}%`;cameraWrap.style.transform=reduced?'none':`perspective(1200px) scale(${z}) rotateZ(${rz*(idx===0?1:-1)}deg) rotateY(${ry*(idx===0?1:-1)}deg)`;cameraLabel.textContent=['البث المباشر','المرتدة السريعة','عرضية سانشيز · حركة العقرب','احتفال جيرو','كاميرا المدرجات','فرحة الزملاء','إعادة بطيئة · زاوية جانبية','إعادة بطيئة · زاوية مائلة نحو المرمى'][phase];overlay.classList.toggle('r129-impact',!reduced&&ms>=reveal&&ms<reveal+850);return;}
+  if(giroud50){const phase=ms<14500?0:ms<23200?1:ms<reveal?2:ms<36000?3:ms<40000?4:ms<48500?5:ms<54000?6:7;const [z,x,y,rz,ry]=[[1,30,50,0,0],[1,60,45,0,0],[1.18,85,46,0,0],[1.22,83,75,0,0],[1,50,50,0,0],[1.2,80,80,0,0],[1.56,87,46,0,-5],[1.62,87,46,-4,12]][phase];cameraWrap.style.transition=phase>=6?'none':'transform .45s ease, transform-origin .35s ease';cameraWrap.style.transformOrigin=`${idx===0?x:100-x}% ${y}%`;cameraWrap.style.transform=reduced?'none':`perspective(1200px) scale(${z}) rotateZ(${rz*(idx===0?1:-1)}deg) rotateY(${ry*(idx===0?1:-1)}deg)`;cameraLabel.textContent=['البث المباشر','المرتدة السريعة','عرضية سانشيز · حركة العقرب','احتفال جيرو','كاميرا المدرجات','فرحة الزملاء','إعادة بطيئة · زاوية جانبية','إعادة بطيئة · زاوية مائلة نحو المرمى'][phase];overlay.classList.toggle('r129-impact',!reduced&&ms>=reveal&&ms<reveal+850);return;}
   if(rooney49){const phase=ms<3750?0:ms<reveal?1:ms<17000?2:ms<21000?3:ms<29800?4:ms<37600?5:ms<45000?6:7;const [z,x,y,rz,ry]=[[1,50,50,0,0],[1.06,Math.min(92,bx/9.6),50,0,0],[1.27,65,76,0,0],[1,50,50,0,0],[1.18,65,76,0,0],[1.06,57,56,-4,0],[1.14,72,55,7,-12],[1.28,88,48,-5,15]][phase];cameraWrap.style.transition=phase>=5?'none':'transform .4s ease, transform-origin .3s ease';cameraWrap.style.transformOrigin=`${idx===0?x:100-x}% ${y}%`;cameraWrap.style.transform=reduced?'none':`perspective(1200px) scale(${z}) rotateZ(${rz*(idx===0?1:-1)}deg) rotateY(${ry*(idx===0?1:-1)}deg)`;cameraLabel.textContent=['البث المباشر','متابعة مسار التسديدة','احتفال روني','كاميرا المدرجات','فرحة اللاعبين','إعادة · الالتحام والتسديدة','إعادة جانبية بطيئة','إعادة · من جهة المرمى'][phase];overlay.classList.toggle('r129-impact',!reduced&&ms>=reveal&&ms<reveal+800);return;}
   if(suarez48){const phase=ms<9500?0:ms<reveal?1:ms<15500?2:ms<19500?3:ms<23500?4:5;const [z,x,y]=[[1.06,70,50],[1.19,84,57],[1.25,90,59],[1,50,50],[1.45,86,58],[1.4,91,48]][phase];if(camPhase!=='suarez48'+phase){camPhase='suarez48'+phase;cameraWrap.style.transition=phase===4?'none':'transform .45s ease, transform-origin .45s ease';cameraWrap.style.transformOrigin=`${idx===0?x:100-x}% ${y}%`;cameraWrap.style.transform=reduced?'none':`scale(${z})`;cameraLabel.textContent=['البث المباشر','اختراق منطقة الجزاء','احتفال سواريز','كاميرا المدرجات','إعادة مقربة · حركة الكعب','إعادة · مسار الكرة نحو المرمى'][phase];}overlay.classList.toggle('r129-impact',!reduced&&ms>=reveal&&ms<reveal+800);return;}
   if(bale47){const replay=ms>=41000,phase=ms<14000?0:ms<24000?1:ms<26750?2:ms<reveal?3:ms<30500?4:ms<35000?5:ms<37000?6:ms<41000?7:8;const [z,x,y]=[[1,50,50],[1.04,66,45],[1.12,78,35],[1.28,84,45],[1.2,89,45],[1.24,88,26],[1,50,50],[1.36,90,15],[1.44,88,45]][phase];if(camPhase!=='bale47'+phase){camPhase='bale47'+phase;cameraWrap.style.transition=replay?'none':'transform .45s ease, transform-origin .45s ease';cameraWrap.style.transformOrigin=`${idx===0?x:100-x}% ${y}%`;cameraWrap.style.transform=reduced?'none':replay?`perspective(1200px) scale(${z}) rotateY(${idx===0?-13:13}deg) rotateX(8deg)`:`scale(${z})`;cameraLabel.textContent=['البث المباشر','تحويل اللعب','كاميرا الجناح','الارتقاء والمقصية','لحظة الهدف','احتفال بيل','احتفال الجمهور','الفرحة عند الراية','إعادة بطيئة · زاوية مائلة'][phase];}overlay.classList.toggle('r129-impact',!reduced&&ms>=reveal&&ms<reveal+850);return;}
