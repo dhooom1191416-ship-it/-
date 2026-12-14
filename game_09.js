@@ -80,7 +80,7 @@ const R162_CHADLI={id:"winner-39",duration:46600,shot:21500,goal:22000,src:"rosh
 const R163_ROBERTO={id:"winner-40",duration:46733,shot:19800,goal:20400,src:"roshn_attack_40.mp3"};
 const R164_AGUERO={id:"winner-41",duration:46767,shot:19800,goal:20200,src:"roshn_attack_41.mp3"};
 const R165_INIESTA={id:"winner-42",duration:42867,shot:8250,goal:8650,src:"roshn_attack_42.mp3"};
-const R166_DOUE={id:"direct-43",duration:44167,shot:12150,goal:12600,src:"roshn_attack_43.mp3"};
+const R166_DOUE={id:"direct-43",duration:44167,shot:11000,goal:12500,src:"roshn_attack_43.mp3"};
 const R123_SCENES=[
  {id:"direct-43",group:"direct",type:"long",cue:R166_DOUE},
  {id:"winner-42",group:"decisive",type:"long",cue:R165_INIESTA},
@@ -439,8 +439,8 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  const r145Goals=document.createElement('div');r145Goals.className='r145-goals';
  names.forEach((name,i)=>{const tag=document.createElement('div');tag.className='r145-goal';tag.style.setProperty('--kit',r145Kits[i]);const badge=r80Badge(r145Clubs[i]);if(!badge.hidden)tag.append(badge);const label=document.createElement('span');label.textContent='مرمى '+name;tag.append(label);r145Goals.append(tag);const dot=E('r110Team'+(i+1)).parentElement.querySelector('.r110-dot');if(dot)dot.style.background=r145Kits[i];});r145Field.append(r145Goals);
 
- const attackers=selected.names.map(n=>actor((tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?'':n,attackColor)),defenders=[0,1,2,3].map(i=>actor((tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?'':defending[i]||'',defColor)),keeper=actor('', '#a2a8bd',true),keeper26=(return18||return19||free20||return21||return22||header23||bike24||ron25||counter26||header27||long28||equal13||equal14||equal15||equal16||equal17||lead8Sound||lead9Sound||comfortSound||tikiSound||lead12Sound||tieSound||leadSound||winSound||gapSound||comebackSound||sound===R120_COUNTER||counter26||header27||long28||tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?actor('', '#e4c75c',true):null;
- const extra29A=(return18||return19||free20||return21||return22||header23||bike24||ron25||counter26||header27||long28||equal13||equal14||equal15||equal16||equal17||lead8Sound||lead9Sound||comfortSound||tikiSound||lead12Sound||tieSound||leadSound||winSound||gapSound||comebackSound||sound===R120_COUNTER||tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?Array.from({length:6},()=>actor('',attackColor)):[],extra29D=(return18||return19||free20||return21||return22||header23||bike24||ron25||counter26||header27||long28||equal13||equal14||equal15||equal16||equal17||lead8Sound||lead9Sound||comfortSound||tikiSound||lead12Sound||tieSound||leadSound||winSound||gapSound||comebackSound||sound===R120_COUNTER||tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?Array.from({length:6},()=>actor('',defColor)):[];
+ const attackers=selected.names.map(n=>actor((tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?'':n,attackColor)),defenders=[0,1,2,3].map(i=>actor((tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?'':defending[i]||'',defColor)),keeper=actor('', '#a2a8bd',true),keeper26=(doue43||return18||return19||free20||return21||return22||header23||bike24||ron25||counter26||header27||long28||equal13||equal14||equal15||equal16||equal17||lead8Sound||lead9Sound||comfortSound||tikiSound||lead12Sound||tieSound||leadSound||winSound||gapSound||comebackSound||sound===R120_COUNTER||counter26||header27||long28||tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?actor('', '#e4c75c',true):null;
+ const extra29A=(doue43||return18||return19||free20||return21||return22||header23||bike24||ron25||counter26||header27||long28||equal13||equal14||equal15||equal16||equal17||lead8Sound||lead9Sound||comfortSound||tikiSound||lead12Sound||tieSound||leadSound||winSound||gapSound||comebackSound||sound===R120_COUNTER||tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?Array.from({length:6},()=>actor('',attackColor)):[],extra29D=(doue43||return18||return19||free20||return21||return22||header23||bike24||ron25||counter26||header27||long28||equal13||equal14||equal15||equal16||equal17||lead8Sound||lead9Sound||comfortSound||tikiSound||lead12Sound||tieSound||leadSound||winSound||gapSound||comebackSound||sound===R120_COUNTER||tiki29||jude30||free31||counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)?Array.from({length:6},()=>actor('',defColor)):[];
  const squad29=[keeper26,...extra29A,...attackers],opp29=[...defenders,...extra29D];
  if(tiki29){attackers.forEach((e,i)=>{const tag=svg('rect',{x:-42,y:23,width:84,height:16,rx:5,fill:'#101f19','fill-opacity':'.85'}),txt=svg('text',{x:0,y:35,'text-anchor':'middle','font-size':11,fill:'#fff'});txt.textContent=short(selected.names[i]||'');e.append(tag,txt);e._tag29=[tag,txt];});}
  const mirror=x=>idx===0?x:960-x,place=(e,x,y)=>{const v=`translate(${mirror(x).toFixed(1)} ${y.toFixed(1)})`;if(e._r117pos!==v){e.setAttribute('transform',v);e._r117pos=v;}};
@@ -569,7 +569,41 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
  if(leadReplay)result.hidden=true;
  }
  if(tieSound){[bx,by]=r127Ball(ms,pos);for(const [t,c] of type.labels)if(ms>=t)label=c;if(ms>=reveal)label=ms<14300?'هدف كسر التعادل!':ms<20500?'انطلاق نحو الجماهير':'احتفال جماعي عند المدرجات';}
- if(doue43){[bx,by]=r166Ball(ms,pos);for(const [t,c] of type.labels)if(ms>=t)label=c;if(ms>=reveal)label=ms<16500?'ساقطة رائعة داخل الشباك!':ms<23000?'دوي يركض للاحتفال':'احتفال جماعي بعد المرتدة';}
+ if(doue43){
+ const t=Math.min(ms,reveal),times=[0,1000,2300,4000,6000,8000,9500,11000,12500];
+ const A=[
+ [[65,250],[68,250],[72,250],[75,250],[82,250],[85,250],[85,250],[85,250],[85,250]],
+ [[115,120],[125,130],[150,125],[200,125],[255,125],[315,120],[360,120],[400,115],[440,115]],
+ [[145,195],[152,190],[180,190],[240,185],[300,180],[370,175],[415,175],[455,175],[495,175]],
+ [[145,320],[152,315],[180,315],[240,315],[300,320],[370,320],[415,325],[455,330],[495,330]],
+ [[115,395],[125,385],[150,390],[200,390],[255,395],[315,400],[360,400],[400,400],[440,395]],
+ [[190,100],[205,100],[250,100],[320,95],[420,95],[520,95],[600,95],[660,95],[690,100]],
+ [[200,370],[215,370],[260,370],[340,375],[445,380],[550,385],[620,385],[680,380],[715,375]],
+ [[165,235],[180,235],[218,233],[310,230],[400,225],[500,215],[575,210],[630,205],[660,205]],
+ [[220,165],[235,165],[280,155],[370,145],[480,140],[575,135],[645,130],[700,135],[735,140]],
+ [[230,305],[245,310],[285,320],[375,335],[490,335],[590,330],[660,320],[720,315],[750,310]],
+ [[205,260],[235,260],[340,260],[440,252],[555,247],[665,242],[748,238],[812,233],[860,233]]];
+ const D=[
+ [[150,225],[180,225],[235,230],[320,230],[410,228],[510,228],[590,225],[655,225],[710,225]],
+ [[205,285],[220,285],[298,285],[398,277],[513,270],[623,268],[704,264],[767,260],[816,255]],
+ [[250,300],[265,300],[310,307],[386,304],[488,298],[590,292],[676,290],[738,288],[790,280]],
+ [[235,105],[250,105],[280,110],[340,110],[410,110],[480,110],[545,110],[600,110],[640,110]],
+ [[215,390],[230,390],[260,390],[320,390],[400,390],[480,390],[540,390],[600,390],[640,390]],
+ [[190,175],[205,175],[240,175],[300,170],[375,170],[445,170],[500,170],[550,170],[590,170]],
+ [[155,350],[175,350],[205,350],[260,355],[335,355],[405,355],[465,355],[515,355],[560,355]],
+ [[280,195],[300,190],[350,185],[420,180],[490,175],[550,170],[600,170],[650,165],[690,165]],
+ [[285,360],[300,360],[350,360],[420,355],[485,350],[550,350],[610,350],[660,350],[700,350]],
+ [[175,270],[190,270],[220,270],[270,270],[345,270],[420,270],[470,270],[510,270],[555,270]]];
+ const at=(r,u=t)=>r124At(r.map((p,i)=>[times[i],...p]),u);
+ const foot=(i,u)=>{const [x,y]=at(A[i],u);return [x+10,y+4]};
+ const fly=(a,b,u,v,h=0)=>{const f=clamp((t-u)/(v-u));return [lerp(a[0],b[0],f),lerp(a[1],b[1],f)-h*Math.sin(Math.PI*f)]};
+ squad29.forEach((e,i)=>{let [x,y]=at(A[i]);if(ms>reveal&&i>0){const f=smooth((ms-reveal-i*100)/5200);x=lerp(x,850+Math.cos(i*2.4)*30,f);y=lerp(y,80+Math.sin(i*2.4)*24,f);}place(e,x,y);});
+ opp29.forEach((e,i)=>{let [x,y]=at(D[i]);if(ms>reveal){const f=smooth((ms-reveal)/8000);x=lerp(x,550+i*22,f);}place(e,x,y);});
+ place(keeper,895-54*smooth((t-8000)/3000),250-12*smooth((t-8500)/2500)+23*smooth((t-shot)/(reveal-shot)));
+ if(t<650)[bx,by]=foot(7,t);else if(t<1500)[bx,by]=fly(foot(7,650),foot(10,1500),650,1500,20);else if(t<shot)[bx,by]=foot(10,t);else [bx,by]=fly(foot(10,shot),[916,220],shot,reveal,55);
+ if(ms>=reveal)bx=lerp(916,925,smooth((ms-reveal)/200));
+ label=ms>=reveal?(ms<16500?'ساقطة رائعة داخل الشباك!':'فرحة صاحب الهدف وزملائه'):t<1500?'إبعاد الكرة من منطقة الجزاء':t<8000?'دوي ينطلق والمدافعون يطاردونه':t<shot?'الحارس يخرج لمواجهة المهاجم':'ساقطة فوق الحارس!';
+ }
  if(comebackSound&&ms>=reveal){if(ms>=9300){bx=pos[3][0]+10;by=pos[3][1]-8;}else{const f=clamp((ms-reveal)/600);bx=lerp(924,923,f);by=lerp(275,238,f);}label=ms<9300?'هدف يقلص الفارق!':ms<17500?'أخذ الكرة والعودة سريعًا للسنتر':'العودة للمباراة';}else if(!lead12Sound&&!tikiSound&&!tieSound&&!leadSound&&!winSound&&!lead8Sound&&!lead9Sound&&!comfortSound&&!doue43&&correct&&ms>=confirmedAt+250)label='اللاعبون يتجهون للزاوية';if(correct&&!lead12Sound&&!tikiSound&&!leadSound&&!winSound&&!lead8Sound&&!lead9Sound&&!comfortSound&&!doue43&&ms>=Math.max(confirmedAt+runTime*.8,duration-2600))label=comebackSound?'الجمهور يشعل أجواء العودة!':'الجمهور يحتفل!';
  if(return21){const t=r144Time(ms);[bx,by]=r144Ball(t);for(const [u,c] of type.labels)if(t>=u)label=c;if(ms>=reveal&&ms<22000)label=ms<12500?'هدف! الأمل عاد!':'العودة إلى منتصف الملعب';if(ms>=22000){label=(ms<26000?'إعادة · متابعة العرضية · ':'إعادة · اللمسة الأخيرة · ')+label;result.hidden=true;}}
  if(free20){const t=r143Time(ms);[bx,by]=r143Ball(t);for(const [u,c] of type.labels)if(t>=u)label=c;if(ms>=reveal&&ms<20000)label=ms<8500?'هدف من ركلة حرة! الأمل عاد!':ms<13000?'إشارة للزملاء · لا وقت للاحتفال':'العودة إلى منتصف الملعب';if(ms>=20000&&ms<42000){label=(ms<26000?'إعادة من جهة المنفذ · ':ms<30000?'إعادة من جهة المرمى · ':ms<38000?'إعادة جانبية بطيئة · ':'إعادة علوية · ')+label;result.hidden=true;}if(ms>=42000)label='الأمل بالعودة مستمر!';overlay.classList.toggle('r129-impact',!reduced&&ms>=reveal&&ms<reveal+850);}
@@ -983,7 +1017,7 @@ if(chadli39){
  let ms=Math.max(0,now-start);
  if((counter32||counter33||error34||vardy35||iniesta42||aguero41||roberto40||chadli39||moura38||mbappe37||malcom36||mainoo01)&&media){ms=media.currentTime*1000;if(media.ended){render(duration);finish();return;}}else if(media&&!silent){const raw=media.currentTime*1000;
  if(raw>lastAudio+1){lastAudio=raw;lastAdvance=now;audioAnchor=raw;anchorAt=now;}
- if((sound===R120_COUNTER||tieSound)&&!media.ended){ms=raw;}
+ if((sound===R120_COUNTER||tieSound||doue43)&&!media.ended){ms=raw;}
  else if(media.ended||now-lastAdvance>1800){silent=true;start=now-lastVisual;ms=lastVisual;media.pause();soundButton.hidden=false;}
  else {const estimate=audioAnchor+Math.min(180,Math.max(0,now-anchorAt));const predicted=lastVisual+dt;const error=estimate-predicted;ms=Math.max(lastVisual,Math.min(raw+180,predicted+Math.max(-dt*.35,Math.min(dt*.35,error*.12))));if(Math.abs(raw-lastVisual)>750)ms=raw;}
  }
@@ -1003,7 +1037,22 @@ if(chadli39){
  }else begin();return true;
  }catch(e){console.warn('R111 fallback',e);finish();return true;}
 }
-window.r128TestGoal=(n)=>{if(running)return;E('r110Actors').replaceChildren();const scores=n===3||n===10||n===11?[1800,0]:[33,34,35,36,37,12].includes(n)?[600,0]:[4,18,19,20,21,22].includes(n)?[0,1200]:[13,14,15,16,17].includes(n)?[0,600]:[0,0];scene({testGoal:n,outcome:'correct',side:'one',player:3,pts:600,names:['الفريق الأول','الفريق الثاني'],scores,rosters:[['','','',''],['','','','']],attempts:[]},()=>{const panel=E('r128TestPanel');if(panel)panel.hidden=false;});};
+window.r128TestGoal=(n)=>{n=Number(n);if(running)return;E('r110Actors').replaceChildren();const scores=n===3||n===10||n===11?[1800,0]:[33,34,35,36,37,12].includes(n)?[600,0]:[4,18,19,20,21,22].includes(n)?[0,1200]:[13,14,15,16,17].includes(n)?[0,600]:[0,0];scene({testGoal:n,outcome:'correct',side:'one',player:3,pts:600,names:['الفريق الأول','الفريق الثاني'],scores,rosters:[['','','',''],['','','','']],attempts:[]},()=>{const panel=E('r128TestPanel');if(panel)panel.hidden=false;});};
+// V189: add every newly registered goal to the existing test panel automatically.
+function r189SyncGoalTests(){
+ const panel=E('r128TestPanel');if(!panel)return;
+ const buttons=()=>Array.from(panel.querySelectorAll('button,[role="button"],a[onclick]'));
+ const number=e=>{const code=e.getAttribute('onclick')||'',m=code.match(/r128TestGoal\s*\(\s*(\d+)/);if(m)return Number(m[1]);if(e.dataset.r189Goal)return Number(e.dataset.r189Goal);const label=(e.textContent||'').trim().replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x)));const hit=label.match(/(?:الهدف|هدف)\s*(?:رقم\s*)?(\d+)/)||label.match(/^(\d+)$/);return hit?Number(hit[1]):0;};
+ for(const entry of R123_SCENES){const m=entry.cue?.src?.match(/roshn_attack_(\d+)\.mp3$/);const n=m?Number(m[1]):0;if(n<43)continue;const all=buttons();if(all.some(e=>number(e)===n))continue;
+ const prev=all.find(e=>number(e)===n-1)||all.find(e=>number(e)===42)||all.filter(e=>number(e)>0).at(-1);
+ const b=document.createElement('button');b.type='button';b.dataset.r189Goal=String(n);b.textContent='الهدف '+n+' · '+(n===43?'دوي – ساقطة':'اختبار');if(prev)b.className=prev.className;
+ b.addEventListener('click',()=>{if(running)return;panel.hidden=true;window.r128TestGoal(n);});
+ if(prev&&prev.parentNode)prev.parentNode.insertBefore(b,prev.nextSibling);else panel.append(b);
+ }
+}
+const r189Observer=new MutationObserver(r189SyncGoalTests);
+r189Observer.observe(document.documentElement,{childList:true,subtree:true});
+r189SyncGoalTests();
 window.r110Busy=()=>!!running;
 window.r109Animation=(payload,commit)=>{if(!r108Active()||payload.pts!==600||payload.outcome!=='correct'){commit();return;}if(running)return;E('r110Actors').replaceChildren();scene(payload,commit);};
 window.r110Local=(outcome,side,player,commit)=>{if(running)return true;if(!r108Active()||!current||current.pts!==600)return false;stopGameTimer();if(outcome!=='correct'){commit();return true;}window.r109Animation({outcome,side,player,pts:600,attempts:window.r109Attempts?.()||[],names:[team1,team2],scores:[score1,score2],rosters:[r108Roster('one'),r108Roster('two')]},commit);return true;};
