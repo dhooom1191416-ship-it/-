@@ -110,32 +110,44 @@ function r225Time(ms){
  return 7230+(ms-37400)*.566;
 }
 const r225Run=[[0,414,264],[1800,432,260],[3750,465,250],[4550,478,245],[5580,551,239],[6320,609,236],[7250,680,237],[7950,731,240],[8370,760,254],[8620,777,277],[8950,791,297],[9290,809,305],[9730,831,306],[10560,867,325],[11600,897,339],[12600,893,290],[14000,864,190],[15800,838,85],[17000,817,65],[19300,784,70],[22000,781,78],[25900,780,79]];
-const r225A=[[67,239],[87,299],[112,264],[136,220],[155,282],[171,163],[186,256],[201,304],[186,207],[151,187]];
-const r225D=[[83,348],[111,311],[134,153],[154,240],[187,122],[217,228],[220,352],[241,184],[298,307],[345,174]];
+// Each row tracks a single player through clearance, retreat and finish.
+const r226Times=[0,520,2100,5500,10560,14900,20500,25900];
+const r226Rows=[
+ [[65,243],[66,237],[72,239],[87,245],[112,250],[125,252],[121,245],[117,248]],
+ [[116,113],[123,111],[148,102],[219,97],[331,87],[425,87],[548,102],[579,98]],
+ [[103,183],[109,181],[125,177],[185,175],[270,160],[342,149],[429,145],[454,154]],
+ [[96,268],[101,265],[121,255],[173,247],[239,244],[301,245],[356,251],[376,246]],
+ [[120,338],[126,340],[161,343],[231,349],[320,346],[397,349],[471,355],[495,351]],
+ [[170,410],[175,406],[212,409],[309,411],[464,405],[555,413],[602,420],[644,411]],
+ [[179,319],[184,316],[237,314],[368,307],[547,315],[651,293],[715,196],[750,145]],
+ [[191,247],[198,244],[252,236],[381,228],[532,235],[648,222],[716,147],[744,101]],
+ [[213,140],[218,141],[272,134],[408,118],[586,110],[707,99],[823,105],[813,108]],
+ [[151,188],[160,183],[192,178],[292,174],[434,163],[578,161],[705,85],[753,59]],
+ [[149,83],[142,80],[165,69],[280,60],[445,58],[477,53],[461,52],[479,62]],
+ [[150,142],[145,144],[171,139],[259,136],[373,130],[434,127],[419,110],[406,109]],
+ [[128,224],[123,222],[147,216],[233,211],[351,218],[400,207],[390,204],[384,201]],
+ [[149,282],[146,282],[174,271],[277,269],[421,275],[467,271],[453,265],[446,266]],
+ [[101,384],[97,381],[113,384],[182,393],[277,396],[322,401],[305,398],[299,397]],
+ [[214,369],[209,370],[249,369],[382,368],[568,369],[613,367],[581,384],[574,389]],
+ [[238,287],[234,284],[293,274],[455,267],[651,278],[708,280],[690,278],[686,279]],
+ [[247,202],[242,200],[298,187],[451,162],[645,160],[670,141],[610,185],[657,171]],
+ [[300,331],[297,328],[352,330],[501,332],[679,336],[737,355],[728,358],[719,360]]
+].map(row=>row.map(([x,y],i)=>[r226Times[i],x,y]));
 function r225Frame(t){
  const G=R225_TORRES.goal,S=R225_TORRES.shot,at=p=>r124At(p,t);
- const A=r225A.map(([x,y],i)=>{
-  if(!i)return at([[0,x,y],[900,73,230],[5000,87,251],[11000,121,250],[25900,152,260]]);
-  const a=i*2.4,r=i>5?33:61;
-  const end=780+r*Math.cos(a),ey=89+r*.7*Math.sin(a);
-  const p=at([[0,x,y],[520,i===9?158:x+5,y-4],[1600,x+31,y-8],[5400,x+128+i*6,y+(i%2?35:-24)],[G,x+236+i*21,y+22],[14500,x+368+i*26,y*.75],[21400+(9-i)*450,end,ey],[25900,end+3,ey+3]]);
-  if(t>19200)p[1]+=Math.sin(t/155+i)*2;
-  return p;
- });
+ const players=r226Rows.map(at),A=players.slice(0,10),D=players.slice(10);
  A.push(at(r225Run));
- const D=r225D.map(([x,y],i)=>i===9?
- at([[0,x,y],[1300,353,180],[3100,421,178],[5500,485,186],[7900,615,211],[9600,738,230],[10600,805,250],[11100,834,259],[11750,850,266],[15000,854,268],[25900,827,270]]):
- at([[0,x,y],[700,x-9,y+7],[2100,x+13,y+2],[5600,x+86+i*8,y+15],[G,x+230+i*13,y+32],[14300,x+306+i*12,y+9],[25900,x+244+i*12,y+21]]));
+ D.push(at([[0,365,183],[1300,371,190],[3100,411,199],[5500,482,208],[7900,625,219],[9600,738,230],[10600,805,250],[11100,834,259],[11750,850,266],[15000,854,268],[25900,827,270]]));
  const k=at([[0,863,250],[4500,869,250],[6600,849,246],[7600,823,245],[8160,800,230],[8580,780,211],[8980,756,225],[9430,751,253],[10200,769,295],[11300,783,314],[16000,790,312],[25900,793,310]]);
  let ball;
  if(t<520)ball=at([[0,136,233],[300,151,218],[520,167,200]]);
  else if(t<5580){
   const u=(t-520)/5060;
-  ball=[167+398*u,200+55*u-89*Math.sin(Math.PI*u)];
+  ball=[167+395*u,200+55*u-89*Math.sin(Math.PI*u)];
  }else if(t<S){
-  const [x,y]=A[10],b=at([[5580,14,16],[5900,24,16],[6330,11,16],[6730,25,15],[7250,11,16],[7600,18,16],[8020,10,15],[8280,15,24],[8610,16,29],[8950,21,24],[9390,14,18],[9600,11,16],[S,17,14]]);
+  const [x,y]=A[10],b=at([[5580,11,16],[5900,18,16],[6330,11,16],[6730,19,15],[7250,11,16],[7600,18,16],[8020,10,15],[8280,15,24],[8610,13,23],[8950,16,20],[9390,14,18],[9600,11,16],[S,11,14]]);
   ball=[x+b[0],y+b[1]];
- }else ball=at([[S,848,320],[G-85,910,247],[G,918,239],[10680,933,229],[11070,922,240],[11900,924,246]]);
+ }else ball=at([[S,842,320],[G-85,910,247],[G,918,239],[10680,933,229],[11070,922,240],[11900,924,246]]);
  const label=t<520?'ضغط برشلونة داخل المنطقة':t<4900?'إبعاد طويل خلف الدفاع':t<7030?'انفراد من منتصف الملعب':t<8380?'فرناندو توريس':t<9230?'يتجاوز الحارس':t<S?'المرمى مفتوح':t<G?'تسديدة أرضية':t<14500?'توريس يسجّل!':'فرحة الفريق عند الراية';
  return {A,D,k,ball,label};
 }
@@ -1691,11 +1703,8 @@ function scene(payload,commit){if(running)return false;const overlay=E('r110Atta
   if(active){const a=Math.exp(-gt/420)*Math.sin(gt/75+1.2);const bend=y=>10*a*Math.exp(-Math.pow((y-impactY)/27,2));let d='';for(let y=195;y<=305;y+=10)d+=`M910 ${y} Q${923+bend(y)*.65} ${y} ${936+bend(y)} ${y}`;for(let x=910;x<=936;x+=6.5){d+=`M${x} 195`;for(let y=200;y<=305;y+=5)d+=`L${x+bend(y)*(x-910)/26} ${y}`;}meshPath.setAttribute('d',d);}
   if(torres67){
    const t=r225Time(ms),close=ms>=37400,rp=ms>=25900;
-   const [cx,zoom]=r124At([[0,186,2.32],[650,199,2.29],[2900,378,1.75],[4550,505,1.94],[5580,591,2.1],[7000,707,2.35],[7950,798,2.55],[9230,840,2.86],[10800,871,2.95],[12400,872,2.47],[16500,812,2.7],[20500,778,3],[25900,778,2.7]],t);
-   const z=reduced?1:close?3.26:rp?zoom*.72:zoom,w=960/z,h=596/z;
-   const cy=r124At([[0,223,0],[2880,186,0],[5900,226,0],[8400,243,0],[9550,276,0],[11900,283,0],[16000,90,0],[25900,85,0]],t)[0];
-   const left=Math.min(960-w,Math.max(0,mirror(cx)-w/2)),top=Math.min(548-h,Math.max(-48,cy-h/2));
-   pitch.setAttribute('viewBox',[left,top,w,h].join(' '));
+   // Keep the original full-pitch viewBox in live play and both replays.
+   cameraWrap.style.transform='none';
    const mode=close?'إعادة بطيئة · مراوغة الحارس':rp?'إعادة · المرتدة كاملة':t<4800?'البث المباشر':t<reveal?'كاميرا الانفراد':t<14500?'لحظة الهدف':'الاحتفال';
    if(mode!==lastMode){cameraLabel.textContent=mode;lastMode=mode;}
    overlay.classList.toggle('r129-impact',!reduced&&!rp&&t>=reveal&&t<reveal+600);
@@ -2233,24 +2242,29 @@ if(counter){
  }
  if(torres67){
   const t=r225Time(ms),f=r225Frame(t),sign=idx===0?1:-1,rp=ms>=25900;
+  const place67=(e,x,y)=>{
+   e._r117pos=null;
+   e.setAttribute('transform','translate('+mirror(x).toFixed(2)+' '+(y+5).toFixed(2)+') scale(.59)');
+  };
   const u=t<shot-250?t:t<reveal?Math.min(20790,20500+t-shot):20801+t-reveal;
   squad29.forEach((e,i)=>{
-   place(e,...f.A[i]);
+   place67(e,...f.A[i]);
    r187Pose(e,i===10?u:i===9&&t<900?19900+t-520:t<reveal?t+i*97:20801+(t-reveal)*.6,idx,i===10?'scorer':i===0?'ownKeeper':i===9&&t<900?'jesus':'team');
   });
   const focus=squad29[10];
   if(!focus._name67){
-   const tag=svg('g',{'pointer-events':'none'}),txt=svg('text',{x:0,y:-40,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'white',direction:'rtl'});
+   const tag=svg('g',{'pointer-events':'none',transform:'translate(0 11) scale(1.45)'}),txt=svg('text',{x:0,y:-40,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'white',direction:'rtl'});
    txt.textContent='توريس ٩';
    tag.append(svg('rect',{x:-33,y:-54,width:66,height:19,rx:6,fill:'#102235',stroke:'#ffe18a','stroke-width':1}),txt,svg('path',{d:'M-4 -34H4L0 -29Z',fill:'#ffe18a'}));
    focus.append(tag);focus._name67=tag;focus.parentNode.append(focus);
   }
+  focus._name67.setAttribute('transform','translate('+(-sign*56*smooth((t-7260)/650)*(1-smooth((t-8540)/470)))+' 11) scale(1.45)');
   focus._name67.setAttribute('opacity',String(smooth((t-4800)/400)*(1-smooth((t-reveal-300)/480))));
   opp29.forEach((e,i)=>{
-   place(e,...f.D[i]);r187Pose(e,t<reveal?t+80*i:20900+t-reveal,idx,t>=reveal?'varane':'defender');
+   place67(e,...f.D[i]);r187Pose(e,t<reveal?t+80*i:20900+t-reveal,idx,t>=reveal?'varane':'defender');
    if(i===9&&t>10800)e.querySelector('.r56-body').setAttribute('transform','translate(0 12) rotate('+(-84*sign*smooth((t-10800)/570))+')');
   });
-  place(keeper,...f.k);r187Pose(keeper,t<reveal?t:20900+t-reveal,idx,t<reveal?'keeper':'varane');
+  place67(keeper,...f.k);r187Pose(keeper,t<reveal?t:20900+t-reveal,idx,t<reveal?'keeper':'varane');
   const dive67=smooth((t-8120)/430)*(1-smooth((t-8780)/680));
   if(dive67>0){
    const b=keeper.querySelector('.r56-body');
@@ -2285,7 +2299,7 @@ if(counter){
  if(hazard44){const f=r167Frame(ms);squad29.forEach((e,i)=>{place(e,...f.A[i]);if(i===10){let arms=e.querySelector('.r167-arms');if(!arms){arms=svg('path',{class:'r167-arms',d:'M-9 -7 L-24 -13 M9 -7 L24 -13',fill:'none',stroke:attackColor,'stroke-width':5,'stroke-linecap':'round'});e.append(arms);}arms.setAttribute('opacity',ms>=reveal+1700&&ms<28500?'1':'0');if(ms>=24200&&ms<25800){const [x,y]=f.A[i];e.setAttribute('transform',`translate(${mirror(x)} ${y}) rotate(${idx===0?-22:22})`);e._r117pos=null;}}});opp29.forEach((e,i)=>place(e,...f.D[i]));place(keeper,...f.k);if(ms>=reveal&&ms<reveal+1800){keeper.setAttribute('transform',`translate(${mirror(f.k[0])} ${f.k[1]}) rotate(${idx===0?70:-70})`);keeper._r117pos=null;}[bx,by]=f.ball;label=f.label;if(ms>=reveal+2500)result.hidden=true;}
   if(!torres67&&!free20&&correct){const gt=localGoalTime(ms);if(gt>=0&&gt<1500&&bx>=910){impactY=clamp(by/500)*500;const u=gt;bx+=8*Math.exp(-u/400)*Math.sin(u/95);by+=5*Math.exp(-u/420)*Math.sin(u/80)+8*(1-Math.exp(-u/550));}}
   if(extraReplay){result.hidden=true;label='إعادة · '+label;}
-  place(ballNode,bx,by);if(crowd45){crowd45.draw(osimhen60?(liveMs>=31000&&liveMs<34000?15000+(liveMs-31000)*1.3:liveMs>=40000&&liveMs<42000?15000+(liveMs-40000)*1.9:0):ronheader59?(liveMs>=16500&&liveMs<18500?15000+(liveMs-16500)*1.99:0):barshot58?(liveMs>=14000&&liveMs<16000?15000+(liveMs-14000)*1.99:liveMs>=25000&&liveMs<27000?15000+(liveMs-25000)*1.99:0):richarlison57?(liveMs>=24500&&liveMs<28000?15000+liveMs-24500:0):suarez56?(liveMs>=15000&&liveMs<18000?15000+liveMs-15000:0):robben55?(liveMs>=16000&&liveMs<18000?15000+(liveMs-16000)*1.99:0):scholes54?(liveMs>=23000&&liveMs<27000?15000+liveMs-23000:0):benzema53?(liveMs>=33000&&liveMs<39000?15000+(liveMs-33000)*.65:0):ayala52?(liveMs>=35000&&liveMs<39000?15000+liveMs-35000:0):valverde51?(liveMs>=15000&&liveMs<23000?15000+(liveMs-15000)*.49:0):giroud50?liveMs-21000:rooney49?liveMs-2000:suarez48?liveMs-500:bale47?liveMs-20000:ronaldo46?liveMs-1000:liveMs);if(osimhen60?(liveMs>=31000&&liveMs<34000||liveMs>=40000&&liveMs<42000):ronheader59?(liveMs>=16500&&liveMs<18500):barshot58?(liveMs>=14000&&liveMs<16000||liveMs>=25000&&liveMs<27000):richarlison57?liveMs>=24500&&liveMs<28000:suarez56?liveMs>=15000&&liveMs<18000:robben55?liveMs>=16000&&liveMs<18000:scholes54?liveMs>=23000&&liveMs<27000:benzema53?liveMs>=33000&&liveMs<39000:ayala52?liveMs>=35000&&liveMs<39000:valverde51?liveMs>=15000&&liveMs<23000:giroud50?liveMs>=36000&&liveMs<40000:rooney49?liveMs>=17000&&liveMs<21000:suarez48?liveMs>=15500&&liveMs<19500:bale47?liveMs>=35000&&liveMs<39000:ronaldo46?liveMs>=16000&&liveMs<20000:liveMs>=15000){label='فرحة جماهير '+names[idx];result.hidden=true;}}const pct=Math.floor(1000*clamp(liveMs/duration))/10;if(pct!==lastProgress){progress.style.transform=`scaleX(${pct/100})`;lastProgress=pct;}const time='00:'+String(Math.min(Math.floor(duration/1000),Math.floor(liveMs/1000))).padStart(2,'0');if(time!==lastClock){clock.textContent=time;lastClock=time;}camera(ms,bx,by);if(crowd45&&(osimhen60?(liveMs>=31000&&liveMs<34000||liveMs>=40000&&liveMs<42000):ronheader59?(liveMs>=16500&&liveMs<18500):barshot58?(liveMs>=14000&&liveMs<16000||liveMs>=25000&&liveMs<27000):richarlison57?liveMs>=24500&&liveMs<28000:suarez56?liveMs>=15000&&liveMs<18000:robben55?liveMs>=16000&&liveMs<18000:scholes54?liveMs>=23000&&liveMs<27000:benzema53?liveMs>=33000&&liveMs<39000:ayala52?liveMs>=35000&&liveMs<39000:valverde51?liveMs>=15000&&liveMs<23000:giroud50?liveMs>=36000&&liveMs<40000:rooney49?liveMs>=17000&&liveMs<21000:suarez48?liveMs>=15500&&liveMs<19500:bale47?liveMs>=35000&&liveMs<39000:ronaldo46?liveMs>=16000&&liveMs<20000:liveMs>=15000))cameraLabel.textContent='كاميرا المدرجات · احتفال الجمهور';
+  if(torres67){ballNode._r117pos=null;ballNode.setAttribute('transform','translate('+mirror(bx)+' '+by+') scale(.72)');}else place(ballNode,bx,by);if(crowd45){crowd45.draw(osimhen60?(liveMs>=31000&&liveMs<34000?15000+(liveMs-31000)*1.3:liveMs>=40000&&liveMs<42000?15000+(liveMs-40000)*1.9:0):ronheader59?(liveMs>=16500&&liveMs<18500?15000+(liveMs-16500)*1.99:0):barshot58?(liveMs>=14000&&liveMs<16000?15000+(liveMs-14000)*1.99:liveMs>=25000&&liveMs<27000?15000+(liveMs-25000)*1.99:0):richarlison57?(liveMs>=24500&&liveMs<28000?15000+liveMs-24500:0):suarez56?(liveMs>=15000&&liveMs<18000?15000+liveMs-15000:0):robben55?(liveMs>=16000&&liveMs<18000?15000+(liveMs-16000)*1.99:0):scholes54?(liveMs>=23000&&liveMs<27000?15000+liveMs-23000:0):benzema53?(liveMs>=33000&&liveMs<39000?15000+(liveMs-33000)*.65:0):ayala52?(liveMs>=35000&&liveMs<39000?15000+liveMs-35000:0):valverde51?(liveMs>=15000&&liveMs<23000?15000+(liveMs-15000)*.49:0):giroud50?liveMs-21000:rooney49?liveMs-2000:suarez48?liveMs-500:bale47?liveMs-20000:ronaldo46?liveMs-1000:liveMs);if(osimhen60?(liveMs>=31000&&liveMs<34000||liveMs>=40000&&liveMs<42000):ronheader59?(liveMs>=16500&&liveMs<18500):barshot58?(liveMs>=14000&&liveMs<16000||liveMs>=25000&&liveMs<27000):richarlison57?liveMs>=24500&&liveMs<28000:suarez56?liveMs>=15000&&liveMs<18000:robben55?liveMs>=16000&&liveMs<18000:scholes54?liveMs>=23000&&liveMs<27000:benzema53?liveMs>=33000&&liveMs<39000:ayala52?liveMs>=35000&&liveMs<39000:valverde51?liveMs>=15000&&liveMs<23000:giroud50?liveMs>=36000&&liveMs<40000:rooney49?liveMs>=17000&&liveMs<21000:suarez48?liveMs>=15500&&liveMs<19500:bale47?liveMs>=35000&&liveMs<39000:ronaldo46?liveMs>=16000&&liveMs<20000:liveMs>=15000){label='فرحة جماهير '+names[idx];result.hidden=true;}}const pct=Math.floor(1000*clamp(liveMs/duration))/10;if(pct!==lastProgress){progress.style.transform=`scaleX(${pct/100})`;lastProgress=pct;}const time='00:'+String(Math.min(Math.floor(duration/1000),Math.floor(liveMs/1000))).padStart(2,'0');if(time!==lastClock){clock.textContent=time;lastClock=time;}camera(ms,bx,by);if(crowd45&&(osimhen60?(liveMs>=31000&&liveMs<34000||liveMs>=40000&&liveMs<42000):ronheader59?(liveMs>=16500&&liveMs<18500):barshot58?(liveMs>=14000&&liveMs<16000||liveMs>=25000&&liveMs<27000):richarlison57?liveMs>=24500&&liveMs<28000:suarez56?liveMs>=15000&&liveMs<18000:robben55?liveMs>=16000&&liveMs<18000:scholes54?liveMs>=23000&&liveMs<27000:benzema53?liveMs>=33000&&liveMs<39000:ayala52?liveMs>=35000&&liveMs<39000:valverde51?liveMs>=15000&&liveMs<23000:giroud50?liveMs>=36000&&liveMs<40000:rooney49?liveMs>=17000&&liveMs<21000:suarez48?liveMs>=15500&&liveMs<19500:bale47?liveMs>=35000&&liveMs<39000:ronaldo46?liveMs>=16000&&liveMs<20000:liveMs>=15000))cameraLabel.textContent='كاميرا المدرجات · احتفال الجمهور';
  const crowd160=E('r160Crowd');
  if(crowd160){const active=(return18||return19||free20||return21||return22||header23||bike24||ron25||counter26||header27||long28||tiki29||jude30||free31||equal13||equal14||equal15||equal16||equal17||lead8Sound||lead9Sound||comfortSound||tikiSound||lead12Sound||tieSound||leadSound||winSound||sound===R120_COUNTER)&&liveMs>=reveal+(lead9Sound||tikiSound?700:4000)&&liveMs<((return18||return19||free20||return21||return22||header23||bike24||ron25||counter26||header27||long28||tiki29||jude30||free31)?Math.min(reveal+14500,duration-5000):winSound?32000:leadSound?18000:lead9Sound?11000:tikiSound?15000:lead12Sound?29000:duration-replayLength);crowd160.hidden=!active;
  if(active){const phase=Math.floor(Math.max(0,liveMs-reveal-(lead9Sound||tikiSound?700:4000))/3500)%3;const key=String(idx)+':'+phase+':'+attackColor+':'+defColor;if(crowd160.dataset.key!==key){crowd160.dataset.key=key;crowd160.style.setProperty('--fan',phase===1?defColor:attackColor);crowd160.classList.toggle('sad',phase===1);crowd160.classList.toggle('bench',phase===2);crowd160.querySelector('strong').textContent=phase===1?'حسرة جماهير الخصم':phase===2?'فرحة الدكة والمدرب':winSound?'جنون المدرجات · لحظة الحسم':(tieSound||equal13||equal14||equal15||equal16||equal17)?'الجماهير تشعل المدرجات · التعادل':'فرحة جماهير الفريق المسجل';}cameraLabel.textContent=crowd160.querySelector('strong').textContent;}}
