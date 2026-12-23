@@ -1,4 +1,4 @@
-// SIJAL v231 • Tournament questions. No animation or audio assets required.
+// SIJAL v232 • Tournament questions. No animation or audio assets required.
 (()=>{
 'use strict';
 if(/^#roshnjudge109=/.test(location.hash))return;
@@ -403,12 +403,40 @@ style231.textContent=`
 #modal .modal-card:has([data-history-photo]) :is(#modalTitle,#modalQuestion,#answerBox,button){font-family:Sij,Tahoma,Arial,sans-serif}
 #modal .modal-card:has([data-history-photo]) #modalQuestion{font-size:clamp(19px,3.1vh,30px);line-height:1.45;margin:8px 0 12px}
 #modal .modal-card:has([data-history-photo]) #answerBox{font-size:clamp(18px,2.8vh,27px);line-height:1.5;padding:10px}
-#modal [data-history-photo]{background:linear-gradient(125deg,#10162b,#243153)!important}
-@media(max-width:600px){
-#modal .modal-card:has([data-history-photo]){padding:16px!important}
-#modal .modal-card:has([data-history-photo]) #modalTitle{font-size:20px!important;margin:0 30px 6px!important;line-height:1.35}
-#modal .modal-card:has([data-history-photo]) :is(#modalQuestion,#answerBox){font-size:18px!important;line-height:1.4!important}
-#modal [data-history-photo]{height:clamp(105px,21vh,190px)!important}}
+
+#modal .modal-card:has(.sj232){
+ display:flex;flex-direction:column;gap:clamp(6px,1.25vh,14px);
+ width:min(100%,1060px,calc(100vw - 32px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+ padding:clamp(12px,2.2vh,24px);box-sizing:border-box
+}
+#modal .modal-card:has(.sj232)>:not(.sj232){flex:none}
+#modal .modal-card:has(.sj232) #modalTitle{margin:0 0 0 155px!important;line-height:1.35;min-height:40px;display:flex;align-items:center;font-size:clamp(19px,3.4vh,30px)}
+#modal .modal-card:has(.sj232) .modal-timer-wrap{position:absolute;left:66px;top:14px;margin:0!important}
+#modal .modal-card:has(.sj232) #modalGameTimer{margin:0;padding:5px 10px;font-size:16px}
+#modal .modal-card:has(.sj232) #modalQuestion{margin:0;text-align:center;font-size:clamp(19px,3.2vh,29px);line-height:1.4}
+#modal .modal-card:has(.sj232) #answerBox{margin:0;text-align:center;padding:7px 10px;line-height:1.35}
+#modal .modal-card:has(.sj232) .actions{justify-content:center;gap:8px;margin:0}
+#modal .modal-card:has(.sj232) .action-btn{padding:10px 16px;min-height:42px}
+#modal .sj232{position:relative;display:block;align-self:center;flex:0 1 auto;width:100%;height:min(60vh,640px);min-height:105px;background:none;border:0;padding:0;cursor:zoom-in;container-type:size}
+#modal .sj232 img{position:absolute;inset:0;margin:auto;display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:14px}
+@supports (width:1cqw){#modal .sj232 img{width:min(100cqw,100cqh * var(--ratio));height:auto}}
+#modal .sj232 span{position:absolute;bottom:8px;left:8px;left:max(8px,50cqw - 50cqh * var(--ratio) + 8px);bottom:max(8px,50cqh - 50cqw / var(--ratio) + 8px);color:white;background:#081b20b8;border:1px solid #ffffff50;border-radius:50%;width:33px;height:33px;display:grid;place-items:center;font:23px/1 Arial}
+#sjZoom232{padding:0;background:transparent;border:none;max-width:98vw;max-height:98dvh;overflow:hidden;cursor:zoom-out}
+#sjZoom232::backdrop{background:#030b10ef}
+#sjZoom232 img{display:block;width:96vw;height:92vh;height:92dvh;object-fit:contain}
+#sjZoom232 button{position:absolute;top:4px;left:4px;border:1px solid #ffffff66;border-radius:50%;background:#000b;color:white;width:46px;height:46px;font-size:28px;cursor:pointer}
+@media(max-width:650px){
+ #modal .modal-card:has(.sj232){width:min(100%,calc(100vw - 28px));padding:12px!important}
+ #modal .modal-card:has(.sj232) #modalTitle{font-size:18px!important;margin:0 0 0 44px!important}
+ #modal .modal-card:has(.sj232) .modal-timer-wrap{position:static}
+ #modal .modal-card:has(.sj232) .actions{gap:6px}
+ #modal .modal-card:has(.sj232) .action-btn{padding:8px;font-size:15px}
+ #modal .sj232{height:min(45vh,calc((100vw - 44px) / var(--ratio)))}
+}
+@media(max-height:530px){
+ #modal .modal-card:has(.sj232) .action-btn{padding:5px 9px;min-height:34px;font-size:14px}
+ #modal .modal-card:has(.sj232) :is(#modalQuestion,#answerBox){font-size:16px!important}
+}
 `;
 document.head.append(style231);
 const cache=new Map(),waiting=[];
@@ -492,6 +520,12 @@ function mount(){
  const find=id=>document.getElementById(id),q=find('modalQuestion'),a=find('answerBox'),m=find('modal');
  if(!q||!a||!m)return;
  let shown=null,version=0,previous='';
+ const zoom=document.createElement('dialog');
+ zoom.id='sjZoom232';zoom.setAttribute('aria-label','عرض الصورة بحجم أكبر');
+ zoom.innerHTML='<img alt=""><button type="button" aria-label="إغلاق الصورة">×</button>';
+ document.body.append(zoom);
+ zoom.onclick=()=>zoom.close();
+ zoom.onclose=()=>zoom.firstElementChild.removeAttribute('src');
  function source(){
   if(m.classList.contains('hidden'))return '';
   const pair=pairs.get(q.textContent.trim());
@@ -502,7 +536,7 @@ function mount(){
   const url=source();
   if(previous===url)return;
   previous=url;const token=++version;
-  if(shown){shown.remove();shown=null;}
+  if(zoom.open)zoom.close();if(shown){shown.remove();shown=null;}
   if(!url)return;
   for(const el of [q,a]){
    if(el.childElementCount||!/[0-9]–[0-9]/.test(el.textContent))continue;
@@ -515,11 +549,19 @@ function mount(){
   load(url,true).then(img=>{
    if(!img||token!==version||source()!==url)return;
    const reveal=!a.classList.contains('hidden');
-   img.style.cssText='display:block;width:100%;max-width:680px;height:clamp(104px,32vh,340px);margin:0 auto 12px;border-radius:16px;background:#092920';
-   img.style.objectFit='contain';img.style.background='#10162b';img.style.objectPosition='center';img.style.height='clamp(102px,30vh,320px)';
+   const frame=document.createElement('button');
+   frame.type='button';frame.className='sj232';
+   frame.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight);
+   frame.setAttribute('aria-label',reveal?'تكبير صورة الإجابة':'تكبير صورة السؤال');
+   frame.onclick=()=>{
+    if(source()!==url||zoom.open)return;
+    zoom.firstElementChild.src=img.src;zoom.firstElementChild.alt=img.alt;
+    zoom.showModal();
+   };
+   const icon=document.createElement('span');icon.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" stroke="white" stroke-width="2" stroke-linejoin="round" fill="none"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>';icon.setAttribute('aria-hidden','true');
    img.dataset.historyPhoto=reveal?'answer':'question';
    img.alt=reveal?'صورة الإجابة':'صورة السؤال';
-   q.before(img);shown=img;
+   frame.append(img,icon);q.before(frame);shown=frame;
   });
  }
  const observer=new MutationObserver(sync);
