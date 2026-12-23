@@ -1,4 +1,4 @@
-// SIJAL v232 • Tournament questions. No animation or audio assets required.
+// SIJAL v233 • Tournament questions. No animation or audio assets required.
 (()=>{
 'use strict';
 if(/^#roshnjudge109=/.test(location.hash))return;
@@ -436,6 +436,27 @@ style231.textContent=`
 @media(max-height:530px){
  #modal .modal-card:has(.sj232) .action-btn{padding:5px 9px;min-height:34px;font-size:14px}
  #modal .modal-card:has(.sj232) :is(#modalQuestion,#answerBox){font-size:16px!important}
+}
+
+#modal .modal-card:has(.sj232){gap:clamp(9px,1.7vh,16px)}
+#modal .modal-card:has(.sj232) #modalTitle{order:-4}
+#modal .modal-card:has(.sj232) .modal-timer-wrap{order:-3}
+#modal .modal-card:has(.sj232) #modalQuestion{
+ order:-2;box-sizing:border-box;width:100%;padding:clamp(10px,1.8vh,18px) clamp(14px,2.2vw,30px);
+ color:#102f27!important;background:#fff5df!important;border:1px solid #f4d494;border-radius:15px;
+ box-shadow:0 3px 0 #be9759,0 7px 16px #07171140;
+ font-family:Sij,Tahoma,Arial,sans-serif!important;font-size:clamp(24px,2.65vw,34px)!important;
+ font-weight:800!important;line-height:1.5!important;text-align:center;text-wrap:balance;
+ text-shadow:none!important;margin:0 0 3px!important;overflow-wrap:anywhere
+}
+#modal .modal-card:has(.sj232) #answerBox{font-weight:800;font-size:clamp(19px,2.1vw,26px)}
+@media(max-width:650px){
+ #modal .modal-card:has(.sj232) #modalQuestion{font-size:clamp(18px,5.2vw,23px)!important;line-height:1.45!important;padding:10px 12px;border-radius:12px}
+ #modal .modal-card:has(.sj232) #answerBox{font-size:17px!important}
+}
+@media(max-height:540px){
+ #modal .modal-card:has(.sj232){gap:7px}
+ #modal .modal-card:has(.sj232) #modalQuestion{font-size:clamp(17px,2.65vw,23px)!important;line-height:1.35!important;padding:7px 11px}
 }
 `;
 document.head.append(style231);
