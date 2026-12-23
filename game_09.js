@@ -1,4 +1,4 @@
-// SIJAL v239 • Tournament questions. No animation or audio assets required.
+// SIJAL v240 • Tournament questions. No animation or audio assets required.
 (()=>{
 'use strict';
 if(/^#roshnjudge109=/.test(location.hash))return;
@@ -784,6 +784,61 @@ const badge=c=>counts(c).map((n,i)=>'<span class="level '+(n>=2?'good':'')+'">'+
 const originalAllowed=football105Allowed,originalSignature=rotationSignature;
 football105Allowed=g=>g?.studio239?g.studio239.includes(cupMatch?cupMode105:'quick'):originalAllowed(g);
 rotationSignature=q=>q?.studioKey?'studio:'+q.studioKey:originalSignature(q);
+
+const posterCSS=`
+.sj-cover240{isolation:isolate;position:relative;overflow:hidden}
+.sj-cover240:before{content:"";position:absolute;inset:-15%;background:var(--art) center/cover;filter:blur(14px) brightness(.78)}
+.sj-cover240>img{position:absolute!important;inset:0;max-width:none!important;max-height:none!important;width:100%!important;height:100%!important;object-fit:var(--fit,cover)!important;object-position:var(--x,50%) var(--y,50%);transform:scale(var(--zoom,1));transform-origin:var(--x,50%) var(--y,50%);border-radius:0!important;margin:0!important}
+`;
+style.textContent+=posterCSS+`
+body #selectPanel .game-card .visual.sj-cover240{padding:0!important;height:auto!important;aspect-ratio:4/3;width:100%;background:#142341!important}
+#selectPanel #picker:has(.sj-cover240) .game-card .visual:not(.sj-cover240){aspect-ratio:4/3;width:100%;height:auto;position:relative}
+#selectPanel #picker:has(.sj-cover240) .game-card .visual:not(.sj-cover240) img{position:absolute;inset:10% 4% 3%;width:92%;height:87%}
+#selectPanel .visual.sj-cover240>img{height:100%!important}
+`;
+const previewStyle=document.createElement('style');
+previewStyle.textContent=posterCSS+`
+#poster .sj-cover240{width:min(100%,264px);aspect-ratio:4/3;margin:10px auto;border-radius:14px;background:#142341}
+#poster .sj-cover240:after{content:attr(data-count);position:absolute;top:7px;right:7px;background:#241938ed;color:white;font-size:13px;padding:4px 9px;border-radius:8px}
+#poster input[type=range]{padding:0;margin:0;accent-color:#ffcf7a;min-width:0;flex:1;height:28px}
+#poster label.line{font-size:14px;margin:3px 0}
+#poster label.line span{width:68px}
+#poster select{margin-bottom:5px}
+`;root.append(previewStyle);
+function framing(v){
+ const bound=(x,min,max,d)=>Number.isFinite(x)?Math.max(min,Math.min(max,x)):d;
+ return {fit:v?.fit==='contain'?'contain':'cover',x:bound(v?.x,0,100,50),y:bound(v?.y,0,100,50),zoom:bound(v?.zoom,1,2.5,1)}
+}
+function paintPoster(el,c){
+ const f=framing(c.frame);el.classList.add('sj-cover240');
+ for(const [name,value] of Object.entries({fit:f.fit,x:f.x+'%',y:f.y+'%',zoom:f.zoom,art:'url("'+el.querySelector('img').src+'")'}))el.style.setProperty('--'+name,value)
+}
+const defaultPicker240=renderPicker;
+renderPicker=function(...args){
+ const result=defaultPicker240.apply(this,args);
+ const byName=new Map(list.filter(c=>c.poster).map(c=>[c.name,c]));
+ for(const img of document.querySelectorAll('#picker .visual img')){
+  const c=byName.get(img.alt);if(c&&img.src.startsWith('blob:'))paintPoster(img.parentNode,c)
+ }
+ return result;
+};
+function layoutPreview(box,c){
+ const img=box.querySelector('img'),preview=document.createElement('div');
+ preview.dataset.count=c.questions.length+' سؤال';img.replaceWith(preview);preview.append(img);
+ const settings=document.createElement('div');
+ settings.innerHTML='<select aria-label="طريقة عرض البوستر"><option value="cover">ملء البطاقة</option><option value="contain">إظهار الصورة كاملة</option></select>'+[['zoom','التكبير'],['x','أفقي'],['y','عمودي']].map(([k,t])=>'<label class="line"><span>'+t+'</span><input dir="ltr" type="range" data-axis="'+k+'" '+(k==='zoom'?'min="1" max="2.5" step=".05"':'min="0" max="100"')+'></label>').join('')+'<button type="button">إعادة الضبط</button>';
+ preview.after(settings);
+ const select=settings.querySelector('select'),sliders=settings.querySelectorAll('input');
+ function redraw(){
+  c.frame=framing(c.frame);select.value=c.frame.fit;
+  for(const el of sliders){el.value=c.frame[el.dataset.axis];el.parentNode.hidden=c.frame.fit==='contain'&&el.dataset.axis==='zoom';el.parentNode.style.display=el.parentNode.hidden?'none':'flex'}
+  paintPoster(preview,c)
+ }
+ select.onchange=()=>{c.frame={...c.frame,fit:select.value,zoom:1};dirty=true;redraw()};
+ sliders.forEach(el=>el.oninput=()=>{c.frame[el.dataset.axis]=+el.value;dirty=true;paintPoster(preview,c)});
+ settings.querySelector('button').onclick=()=>{c.frame=null;dirty=true;redraw()};redraw()
+}
+
 function refresh(){
  const chosen=selected.map(i=>games[i]?.name);
  for(let i=games.length-1;i>=0;i--)if(games[i].studio239){delete questionBanks[games[i].name];games.splice(i,1)}
@@ -842,7 +897,7 @@ function mediaField(key,obj,poster=false){
  const f=obj[key],clip=f?.type.startsWith('video/');
  box.innerHTML=(f?(clip?'<video controls playsinline></video>':'<img alt="معاينة">'):'')+'<div class="line" style="margin-top:9px"><button type="button">'+(f?'استبدال':poster?'اختيار البوستر':'＋ صورة أو مقطع')+'</button><input hidden type="file" accept="image/*'+(poster?'':',video/*')+'">'+(f?'<button type="button" class="del">إزالة</button>':'')+'</div>';
  if(f){box.firstChild.src=url(f);box.querySelector('.del').onclick=()=>{obj[key]=null;dirty=true;draw()}}
- const input=box.querySelector('input');box.querySelector('button').onclick=()=>input.click();
+ const input=box.querySelector('input');box.querySelector('button').onclick=()=>input.click();if(poster&&f)layoutPreview(box,obj);
  input.onchange=()=>run(async()=>{
  const file=input.files[0];if(!file)return;
  check(types.test(file.type)&&(!poster||file.type.startsWith('image/')),'اختر صورة JPG أو PNG أو WebP أو مقطع MP4 متوافق.');
@@ -850,7 +905,7 @@ function mediaField(key,obj,poster=false){
  probe.src=url(file);
  if(video){probe.preload='metadata';await new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('تعذرت معاينة الفيديو، جرّب MP4.')),15000);probe.onloadedmetadata=()=>{clearTimeout(t);ok()};probe.onerror=()=>{clearTimeout(t);no(Error('المقطع غير مدعوم على جهازك. جرّب MP4.'))}})}
  else await probe.decode();
- obj[key]=file;dirty=true;draw()
+ if(poster)obj.frame=null;obj[key]=file;dirty=true;draw()
  });
  }draw()
 }
@@ -907,7 +962,7 @@ async function download(items){
  const parts=['{"format":"SIJAL-1","activities":['];
  for(const c of items){
  if(parts.length>1)parts.push(',');
- parts.push(JSON.stringify({id:c.id,name:c.name,modes:c.modes,poster:await encode(c.poster)}).slice(0,-1)+',"questions":[');
+ parts.push(JSON.stringify({id:c.id,name:c.name,modes:c.modes,frame:framing(c.frame),poster:await encode(c.poster)}).slice(0,-1)+',"questions":[');
  for(const [i,q] of c.questions.entries())parts.push((i?',':'')+JSON.stringify({...q,front:await encode(q.front),back:await encode(q.back)}));
  parts.push(']}')
  }
@@ -925,7 +980,7 @@ async function importFile(f){
  check(q&&pts.includes(q.p)&&typeof q.id==='string'&&/^[\d-]{7,50}$/.test(q.id)&&!seen.has(q.id)&&[q.text,q.answer].every(t=>typeof t==='string'&&t.trim()&&t.length<=1200)&&!duplicate(questions,q));seen.add(q.id);
  questions.push({id:q.id,p:q.p,text:q.text,answer:q.answer,front:decode(q.front),back:decode(q.back)})
  }
- const item={id:c.id,name:c.name,modes:c.modes,poster:decode(c.poster,true),questions};
+ const item={id:c.id,name:c.name,modes:c.modes,frame:framing(c.frame),poster:decode(c.poster,true),questions};
  const i=list.findIndex(x=>x.id===c.id||x.name===c.name);
  if(i<0)next.push(item);else{check(!touched.has(i));touched.add(i);check(!next.some((x,j)=>j!==i&&(x.id===c.id||x.name===c.name)),'تعارض أسماء الفعاليات. غيّر الاسم أولاً.');conflicts.push(next[i].name);next[i]=item}
  }
