@@ -1,4 +1,4 @@
-// SIJAL v245
+// SIJAL v246
 (()=>{
 'use strict';
 if(/^#roshnjudge109=/.test(location.hash))return;
@@ -553,11 +553,131 @@ const pro400=[["عبدالمجيد الرويلي", "data:image/webp;base64,UklG
  return row;
 });
 const proBank=questionBanks[proTitle]={200:proRows,400:pro400,600:[]};
-const playerScore245=q=>pro400.includes(q)?400:200;
+const pro600=proBank[600];
+const media246=src=>typeof src==='string'&&/^data:image\/(?:png|webp|jpeg|gif);base64,/.test(src);
+for(const op of admin96Ops){
+ if(op.cat!==proTitle)continue;
+ const rows=proBank[op.p];
+ if(!Array.isArray(rows)){admin96Problems.push(op);continue}
+ const i=op.type==='add'?rows.length:rows.findIndex(r=>admin96Fingerprint(r)===op.before);
+ if(i<0){admin96Problems.push(op);continue}
+ if(op.type==='delete'){rows.splice(i,1);continue}
+ const row=op.q,prior=rows[i],pair=proPairs.get(prior);
+ const images=[0,1].map(j=>op.media246?.[j]??pair?.images[j]);
+ if(!Array.isArray(row)||row.length!==2||!row.every(x=>typeof x==='string'&&x.trim())||!images.every(media246)){admin96Problems.push(op);continue}
+ row.studioKey=prior?.studioKey||'pro'+op.p+'-user-'+op.uid;
+ proPairs.set(row,{answer:row[1],images});
+ rows[i]=row;
+}
+(function proAdmin246(){
+ const el=id=>document.getElementById('ad96-'+id),cat=el('cat'),p=el('p'),fields=el('fields'),add=el('add'),save=el('save');
+ if(!cat||!fields)return;
+ const active=()=>cat.value===proTitle;
+ const say=s=>el('msg').textContent=s;
+ const rows=()=>proBank[p.value];
+ function option(){
+  if(!Array.from(cat.options).some(o=>o.value===proTitle))cat.add(new Option(proTitle,proTitle));
+ }
+ new MutationObserver(option).observe(cat,{childList:true});
+ const open=document.querySelector('.ad96-open button');
+ if(open)open.addEventListener('click',option);
+ option();
+ try{
+  const level=sessionStorage.getItem('proReopen246');
+  if(level&&['200','400','600'].includes(level)){
+   sessionStorage.removeItem('proReopen246');
+   queueMicrotask(()=>{if(document.getElementById('admin96').hidden)open.click();
+   option();cat.value=proTitle;p.value=level;cat.onchange();say('تم حفظ التعديل.');});
+  }
+ }catch{}
+ const prevAdd=add.onclick;
+ add.onclick=function(e){
+  if(!active()||rows().length)return prevAdd.call(this,e);
+  const bank=rows();
+  bank.push(['','']);
+  try{prevAdd.call(this,e)}finally{bank.pop();el('search').oninput()}
+ };
+ let currentEdit;
+ async function readPhoto(file){
+  if(!file.size||file.size>20*1024*1024)throw Error('اختر صورة بحجم لا يتجاوز 20 ميغابايت.');
+  const url=URL.createObjectURL(file);
+  try{
+   const img=new Image();img.src=url;await img.decode();
+   const canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));
+   canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+   const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   for(const quality of [.84,.7,.5]){
+    let src=canvas.toDataURL('image/webp',quality);
+    if(!src.startsWith('data:image/webp'))src=canvas.toDataURL('image/jpeg',quality);
+    if(src.length<390000)return src;
+   }
+   throw Error('جرّب صورة أصغر.');
+  }finally{URL.revokeObjectURL(url)}
+ }
+ function decorate(){
+  const q=el('field-question'),a=el('field-answer');
+  if(!active()||!q||!a){currentEdit=null;return}
+  if(fields.querySelector('.proMedia246'))return;
+  const idx=el('delete').disabled?-1:Number(el('edit-title').textContent.match(/\d+$/)?.[0])-1;
+  const row=rows()[idx],edit=currentEdit={row,images:[...(proPairs.get(row)?.images||['',''])],changes:{},pending:0};
+  if(!row)q.value='من هو اللاعب؟';
+  a.placeholder='اسم اللاعب';
+  const box=document.createElement('div');box.className='proMedia246';
+  box.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0';
+  ['صورة السؤال','صورة الإجابة'].forEach((title,i)=>{
+   const label=document.createElement('label'),img=new Image(),input=document.createElement('input');
+   label.textContent=title;label.style.cssText='min-width:0;font-weight:bold';
+   img.style.cssText='display:block;object-fit:contain;width:100%;height:clamp(96px,19vh,176px);border-radius:10px;background:#102b35;margin:6px auto';
+   img.alt=title;if(edit.images[i])img.src=edit.images[i];
+   input.type='file';input.accept='image/*';input.style.cssText='width:100%;min-width:0;font-size:12px;padding:5px';input.setAttribute('aria-label',title);
+   input.onchange=async()=>{
+    if(!input.files.length)return;
+    edit.pending++;input.disabled=true;say('جارٍ تجهيز الصورة…');
+    try{
+     const src=await readPhoto(input.files[0]);if(currentEdit!==edit)return;
+     img.src=edit.images[i]=edit.changes[i]=src;
+     a.dispatchEvent(new Event('input'));say('الصورة جاهزة للحفظ.');
+    }catch(e){if(edit===currentEdit)say(e.message||'تعذرت قراءة الصورة.')}
+    finally{edit.pending--;input.disabled=false;input.value=''}
+   };
+   label.append(img,input);box.append(label);
+  });
+  fields.append(box);
+  if(p.value==='600'&&rows().length<2)say('يتفعّل مستوى 600 في المباريات الجديدة بعد إضافة سؤالين مختلفين.');
+ }
+ new MutationObserver(decorate).observe(fields,{childList:true});
+ const origSave=save.onclick;
+ save.onclick=function(e){
+  if(!active())return origSave.call(this,e);
+  const edit=currentEdit;if(!edit||edit.pending)return say('انتظر اكتمال تجهيز الصور.');
+  if(!edit.images.every(media246))return say('أضف صورة للسؤال وصورة للإجابة.');
+  const name=el('field-answer').value.trim();
+  if([proRows,pro400,pro600].some(b=>b.some(r=>r!==edit.row&&r[1].trim()===name)))return say('هذا اللاعب موجود مسبقًا في ذاكرة المحترفين.');
+  return origSave.call(this,e);
+ };
+ // Carry only changed photos through the existing backup and restore pipeline.
+ for(const btn of [save,el('delete')]){
+  const action=btn.onclick;
+  btn.onclick=function(e){
+   if(!active())return action.call(this,e);
+   const write=admin96Write;
+   admin96Write=function(key,value){
+    const op=key===ADMIN96_KEY&&Array.isArray(value)&&value[value.length-1];
+    if(op?.cat===proTitle&&op.q&&currentEdit)op.media246=currentEdit.changes;
+    const ok=write(key,value);
+    if(ok&&op?.cat===proTitle)try{sessionStorage.setItem('proReopen246',p.value)}catch{}
+    return ok;
+   };
+   try{return action.call(this,e)}finally{admin96Write=write}
+  }
+ }
+})();
+
+const playerScore245=q=>pro600.includes(q)?600:pro400.includes(q)?400:200;
 const locked243=['',''];
 const ready243=categoryReady,pick243=cycle96Pick,btn243=pointButton,strip243=roshn106Board;
 categoryReady=g=>g===proGame?cycle96Pool(proTitle,200).size>=2:ready243(g);
-cycle96Pick=(cat,p,...rest)=>cat===proTitle&&p===600?locked243:pick243(cat,p,...rest);
+cycle96Pick=(cat,p,...rest)=>cat===proTitle&&p===600&&pro600.length<2?locked243:pick243(cat,p,...rest);
 pointButton=(g,gi,qi,p)=>{
  if(g!==proGame)return btn243(g,gi,qi,p);
  if(assignedQuestions[gi+'-'+qi]!==locked243)return btn243(g,gi,qi,playerScore245(assignedQuestions[gi+'-'+qi]));
@@ -576,12 +696,12 @@ roshn106Board=function(...args){
 };
 // Preserve indices 0–39 for active v242 matches. Index 40 represents a locked slot.
 const refs243=proRows.concat([locked243]);
-const refs400=refs243.concat(pro400);
+const refs400=refs243.concat(pro400),refs600=refs243.concat(pro600);
 for(const key of ['save82','resume82']){
  const original=window[key];if(!original)continue;
  window[key]=function(...args){
   const a=proBank[400],b=proBank[600];
-  proBank[400]=refs400;proBank[600]=refs243;
+  proBank[400]=refs400;proBank[600]=refs600;
   try{return original.apply(this,args)}finally{proBank[400]=a;proBank[600]=b}
  };
 }
@@ -1172,7 +1292,7 @@ function r111Decisive(payload,idx){
  for(let gi=0;gi<active.length;gi++)for(let qi=0;qi<6;qi++){
   const key=gi+'-'+qi;
   if((gi===current.gi&&qi===current.qi)||used[key]||!assignedQuestions[key]||(active[gi]?.pro242&&!assignedQuestions[key][0]))continue;
-  remaining+=active[gi]?.pro242?(assignedQuestions[key].studioKey?.startsWith('pro400-')?400:200):[200,400,600,200,400,600][qi];
+  remaining+=active[gi]?.pro242?(assignedQuestions[key].studioKey?.startsWith('pro600-')?600:assignedQuestions[key].studioKey?.startsWith('pro400-')?400:200):[200,400,600,200,400,600][qi];
  }
  return diff+600>remaining && diff<=remaining+600;
 }
