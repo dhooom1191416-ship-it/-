@@ -1,4 +1,4 @@
-// SIJAL v248
+// SIJAL v249
 (()=>{
 'use strict';
 if(/^#roshnjudge109=/.test(location.hash))return;
@@ -555,6 +555,24 @@ const pro400=[["عبدالمجيد الرويلي", "data:image/webp;base64,UklG
 const proBank=questionBanks[proTitle]={200:proRows,400:pro400,600:[]};
 const pro600=proBank[600];
 const media246=src=>typeof src==='string'&&/^data:image\/(?:png|webp|jpeg|gif);base64,/.test(src);
+// Built-in league history is populated after the original admin script.
+admin96Apply(questionBanks,[title]);
+const mediaHistory249=new Map();
+for(const op of admin96Ops){
+ if(op.cat===proTitle)continue;
+ const prefix=op.cat+'|'+op.p+'|',prev=prefix+op.before;
+ let photos=mediaHistory249.get(prev);
+ if(op.type!=='add')mediaHistory249.delete(prev);
+ if(!Array.isArray(op.q)||op.type==='delete')continue;
+ if(!photos&&op.cat===title){
+  const original=[...pairs].find(([t,p])=>admin96Fingerprint([t,p.answer])===op.before);
+  if(original)photos=original[1].images;
+ }
+ if(!photos&&!op.photos249)continue;
+ const images=[0,1].map(i=>{const v=op.photos249?.[i]??photos?.[i];return media246(v)?v:''});
+ mediaHistory249.set(prefix+admin96Fingerprint(op.q),images);
+ proPairs.set(op.q,{answer:op.q[1],images});
+}
 for(const op of admin96Ops){
  if(op.cat!==proTitle)continue;
  const rows=proBank[op.p];
@@ -616,34 +634,44 @@ for(const op of admin96Ops){
  }
  function decorate(){
   const q=el('field-question'),a=el('field-answer');
-  if(!active()||!q||!a){currentEdit=null;return}
+  if(!q||!a||(!active()&&cat.value!=='ابوشايع'&&!Array.isArray(questionBanks[cat.value]?.[p.value]?.[0]))){currentEdit=null;return}
   if(fields.querySelector('.proMedia246'))return;
   const idx=el('delete').disabled?-1:Number(el('edit-title').textContent.match(/\d+$/)?.[0])-1;
-  const row=rows()[idx],edit=currentEdit={row,images:[...(proPairs.get(row)?.images||['',''])],changes:{},pending:0};
-  if(!row)q.value='من هو اللاعب؟';
-  a.placeholder='اسم اللاعب';
+  const row=questionBanks[cat.value][p.value][idx];
+  const pair=proPairs.get(row)||(cat.value==='تاريخ الدوري السعودي'&&row&&pairs.get(row[0]));
+  const edit=currentEdit={row,images:[...(pair?.images||['',''])],changes:{},pending:0};
+  if(active()&&!row)q.value='من هو اللاعب؟';
+  a.placeholder=active()?'اسم اللاعب':'اكتب الإجابة هنا';q.placeholder='اكتب السؤال هنا';
   const box=document.createElement('div');box.className='proMedia246';
   box.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0';
   ['صورة السؤال','صورة الإجابة'].forEach((title,i)=>{
    const label=document.createElement('label'),img=new Image(),input=document.createElement('input');
    label.textContent=title;label.style.cssText='min-width:0;font-weight:bold';
-   img.style.cssText='display:block;object-fit:contain;width:100%;height:clamp(96px,19vh,176px);border-radius:10px;background:#102b35;margin:6px auto';
-   img.alt=title;if(edit.images[i])img.src=edit.images[i];
-   input.type='file';input.accept='image/*';input.style.cssText='width:100%;min-width:0;font-size:12px;padding:5px';input.setAttribute('aria-label',title);
+   img.alt=title;
+   input.type='file';input.accept='image/*';input.hidden=true;input.setAttribute('aria-label',title);
+   const upload=document.createElement('button'),remove=document.createElement('button');
+   upload.type=remove.type='button';remove.className='remove249';remove.textContent='إزالة الصورة';
+   function paint(){
+    const src=edit.images[i];if(src)img.src=src;else img.removeAttribute('src');
+    img.hidden=!src;remove.hidden=!src;upload.textContent=src?'استبدال الصورة':'＋ اختيار صورة';
+   }
+   upload.onclick=e=>{e.preventDefault();input.click()};
+   remove.onclick=e=>{e.preventDefault();edit.images[i]=edit.changes[i]='';paint();a.dispatchEvent(new Event('input'));say('احفظ السؤال لتطبيق التغيير.')};
+   paint();
    input.onchange=async()=>{
     if(!input.files.length)return;
-    edit.pending++;input.disabled=true;say('جارٍ تجهيز الصورة…');
+    edit.pending++;label.setAttribute('aria-busy','true');input.disabled=remove.disabled=upload.disabled=true;say('جارٍ تجهيز الصورة…');
     try{
      const src=await readPhoto(input.files[0]);if(currentEdit!==edit)return;
-     img.src=edit.images[i]=edit.changes[i]=src;
+     edit.images[i]=edit.changes[i]=src;paint();
      a.dispatchEvent(new Event('input'));say('الصورة جاهزة للحفظ.');
     }catch(e){if(edit===currentEdit)say(e.message||'تعذرت قراءة الصورة.')}
-    finally{edit.pending--;input.disabled=false;input.value=''}
+    finally{edit.pending--;label.removeAttribute('aria-busy');input.disabled=remove.disabled=upload.disabled=false;input.value=''}
    };
-   label.append(img,input);box.append(label);
+   label.append(img,input,upload,remove);box.append(label);
   });
   fields.append(box);
-  if(p.value==='600'&&rows().length<2)say('يتفعّل مستوى 600 في المباريات الجديدة بعد إضافة سؤالين مختلفين.');
+  if(active()&&p.value==='600'&&rows().length<2)say('يتفعّل مستوى 600 في المباريات الجديدة بعد إضافة سؤالين مختلفين.');
  }
  new MutationObserver(decorate).observe(fields,{childList:true});
  const origSave=save.onclick;
@@ -659,11 +687,12 @@ for(const op of admin96Ops){
  for(const btn of [save,el('delete')]){
   const action=btn.onclick;
   btn.onclick=function(e){
-   if(!active())return action.call(this,e);
+   if(!active()&&(!currentEdit||btn!==save))return action.call(this,e);
    const write=admin96Write;
    admin96Write=function(key,value){
     const op=key===ADMIN96_KEY&&Array.isArray(value)&&value[value.length-1];
     if(op?.cat===proTitle&&op.q&&currentEdit)op.media246=currentEdit.changes;
+    else if(op?.cat===cat.value&&Array.isArray(op.q)&&currentEdit&&Object.keys(currentEdit.changes).length)op.photos249=currentEdit.changes;
     const ok=write(key,value);
     if(ok&&op?.cat===proTitle)try{sessionStorage.setItem('proReopen246',p.value)}catch{}
     return ok;
@@ -863,7 +892,7 @@ function prepare(){
  for(const item of Object.values(assignedQuestions)){
   if(!item)continue;
   const pair=proPairs.get(item)||pairs.get(item[0]||item.question);
-  if(pair&&pair.answer===(item[1]||item.answer))pair.images.forEach(src=>selected.add(src));
+  if(pair&&pair.answer===(item[1]||item.answer))pair.images.forEach(src=>{if(src)selected.add(src)});
  }
  for(const [url,item] of cache)if(!selected.has(url)){
   if(item.status==='queued'){waiting.splice(waiting.indexOf(item),1);item.resolve(null);}
@@ -908,7 +937,7 @@ function mount(){
   if(current&&active[current.gi]?.studio239)return '';
   const pair=proPairs.get(current&&assignedQuestions[current.gi+'-'+current.qi])||pairs.get(q.textContent.trim());
   if(!pair||pair.answer!==a.textContent.trim())return '';
-  return pair.images[a.classList.contains('hidden')?0:1];
+  return pair.images[a.classList.contains('hidden')?0:1]||'';
  }
  function sync(){
   const url=source();
@@ -1314,6 +1343,112 @@ function sync(){
  else{el.alt=show?'صورة الإجابة':'صورة السؤال';el.onload=()=>el.parentNode?.style.setProperty('--ratio',el.naturalWidth/el.naturalHeight);frame.onclick=()=>{const z=document.getElementById('sjZoom232');z.firstElementChild.src=item.src;z.showModal()}}
  el.onerror=()=>{el.replaceWith(document.createTextNode('تعذّر عرض الوسائط على الجهاز'))};el.src=item.src;frame.append(el);q.before(frame)
 }
+(()=>{
+const d=document,one=s=>d.querySelector(s),panel=one('#admin96'),cat=one('#ad96-cat'),level=one('#ad96-p'),fields=one('#ad96-fields');
+if(!panel)return;
+const top=one('#admin96 .ad96-head'),tools=one('#admin96 .ad96-tools'),note=one('#admin96 .ad96-shell > .ad96-note');
+one('#ad96-title').textContent='إدارة الأسئلة';
+one('#ad96-close').textContent='إغلاق ×';
+const actions=d.createElement('div');actions.className='actions249';
+actions.innerHTML='<button class="primary" id="create249">+ فعالية جديدة</button><button id="library249">فعالياتي</button><button id="tools249">النسخ الاحتياطي والسجل</button>';
+top.after(actions);
+note.textContent='تُحفظ التعديلات على هذا المتصفح. صدّر نسخة قبل تغيير الجهاز أو مسح بيانات الموقع.';
+const details=d.createElement('details');details.innerHTML='<summary>النسخ الاحتياطي والسجل</summary>';tools.before(details);details.append(tools);
+one('#tools249').onclick=()=>{details.open=true;details.scrollIntoView({block:'start'})};
+const studio=async create=>{
+ if(dlg.open)return;
+ dlg.showModal();reset('جارٍ فتح فعالياتك…');
+ if(!await init){reset('تعذّر فتح التخزين المحلي في هذا المتصفح.');return}
+ if(create)category({name:'',modes:['quick','classic'],poster:null,id:id(),questions:[]});
+ else library();
+};
+one('#create249').onclick=()=>studio(true);one('#library249').onclick=()=>studio(false);
+const bar=d.createElement('div');bar.className='levels249';
+for(const v of [200,400,600]){
+ const b=d.createElement('button');b.textContent=v;b.onclick=()=>{level.value=v;level.dispatchEvent(new Event('change'))};bar.append(b);
+}
+level.hidden=true;level.parentNode.append(bar);
+const update=()=>{
+ for(const b of bar.children)b.setAttribute('aria-pressed',String(b.textContent===level.value));
+ const info=one('#ad96-stat'),bank=questionBanks[cat.value];
+ if(bank)info.title='عدد الأسئلة في المستوى الحالي';
+};
+level.addEventListener('change',update,true);cat.addEventListener('change',()=>queueMicrotask(update),true);new MutationObserver(update).observe(one('#ad96-list'),{childList:true});
+new MutationObserver(update).observe(one('#ad96-stat'),{childList:true});update();
+const custom=()=>{for(const o of [...cat.options])if(games.some(g=>g.studio239&&g.name===o.value))o.remove()};
+new MutationObserver(custom).observe(cat,{childList:true});custom();
+const edit=one('#admin96 .ad96-edit');
+function focusEdit(){
+ if(matchMedia('(max-width:760px)').matches&&fields.children.length)requestAnimationFrame(()=>edit.scrollIntoView({block:'start'}))
+}
+one('#ad96-add').addEventListener('click',focusEdit);
+one('#ad96-list').addEventListener('click',focusEdit);
+const style=d.createElement('style');
+style.textContent=`
+#admin96{background:radial-gradient(ellipse at 88% 0%,#302356 0,transparent 58%),#0f1024!important;color:#f7f5ff!important;color-scheme:dark;z-index:99999;overscroll-behavior:contain;padding:clamp(8px,2vw,26px);font:500 16px/1.55 Sij,Tahoma,sans-serif}
+#admin96 *{box-sizing:border-box}
+#admin96 .ad96-shell{max-width:1160px;background:transparent;border:0;box-shadow:none;padding:0}
+#admin96 .ad96-head{background:none;padding:2px 0 14px;border-bottom:1px solid #48406f;border-radius:0}
+#admin96 h2,#admin96 h3{color:white;margin:0}
+#admin96 h2{font-size:clamp(23px,3vw,32px)}
+#admin96 button,#admin96 summary{background:#332c58;color:#f6f4ff;border:1px solid #534976;box-shadow:none;font:700 15px/1.45 Sij,Tahoma,sans-serif;cursor:pointer;border-radius:11px;padding:10px 15px;min-height:42px}
+#admin96 button:hover{border-color:#ffda83}
+#admin96 button:disabled{opacity:.46;cursor:default}
+#admin96 .primary,#admin96 .levels249 button[aria-pressed=true]{background:#ffda83;border-color:#ffda83;color:#26183f}
+#admin96 .ad96-danger{background:#43243e;border-color:#80405f;color:#ffb8c5}
+#admin96 .actions249,#admin96 .levels249{display:flex;gap:8px;flex-wrap:wrap}
+#admin96 .actions249{margin:16px 0 6px}
+#admin96 .ad96-note{color:#c1bdd8;margin:6px 0 12px;font-size:14px}
+#admin96 .ad96-shell>.ad96-controls{display:grid;grid-template-columns:1.25fr 1fr 1.25fr auto;align-items:end;gap:12px;background:#211e3e;border:1px solid #413961;border-radius:17px;padding:14px}
+#admin96 label{min-width:0;color:#e1def7;font-size:14px;font-weight:700}
+#admin96 input:not([type=file]),#admin96 select,#admin96 textarea{display:block;background:#11112a;border:1px solid #51486f;color:white;padding:10px 12px;border-radius:10px;margin:5px 0 0;min-width:0;max-width:100%;font:500 16px/1.45 Sij,Tahoma,sans-serif}
+#admin96 [hidden]{display:none!important}
+#admin96 :focus-visible{outline:2px solid #ffd27b;outline-offset:2px}
+#admin96 .levels249{margin-top:5px;flex-wrap:nowrap}
+#admin96 .levels249 button{flex:1;padding:9px 4px;height:45px}
+#admin96 textarea{min-height:75px}
+#admin96 .ad96-stat{color:#a2ebd8;background:#122f3c;border:1px solid #225361;font-size:14px;margin:10px 0}
+#admin96 #ad96-msg{color:#ffdc9e;font-size:14px;min-height:0;margin-bottom:10px}
+#admin96 .ad96-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}
+#admin96 .ad96-grid>div{min-width:0}
+#admin96 .ad96-list,#admin96 .ad96-edit{background:#211e3e;border:1px solid #443c68;border-radius:16px}
+#admin96 .ad96-list{max-height:54vh;scrollbar-color:#68578c #211e3e;padding:6px}
+#admin96 .ad96-item{border:0;border-radius:10px;padding:5px 9px;gap:5px}
+#admin96 .ad96-item+.ad96-item{border-top:1px solid #383257}
+#admin96 .ad96-item button{text-align:right;background:none;border:0;padding:5px 3px;font-size:14px;font-weight:600;min-width:0}
+#admin96 .ad96-item small{color:#8ce6ce;font-size:12px}
+#admin96 .ad96-item:hover,#admin96 .ad96-item.selected{background:#3a3261}
+#admin96 .ad96-item.selected{box-shadow:inset -3px 0 #ffda83}
+#admin96 .ad96-edit{padding:16px;scroll-margin-top:10px}
+#admin96 .ad96-edit h3{font-size:19px;color:#ffde9a}
+#admin96 .ad96-field{margin:9px 0}
+#admin96 .ad96-edit .ad96-controls{margin:12px 0 0}
+#admin96 #ad96-save{flex:1}
+#admin96 .proMedia246 label{display:flex;flex-direction:column;background:#181632;border:1px dashed #69608c;padding:10px;border-radius:13px;gap:6px}
+#admin96 .proMedia246 img{width:100%;height:clamp(96px,16vh,155px);object-fit:contain;border-radius:9px;background:#100f25}
+#admin96 .proMedia246 button{width:100%;font-size:14px;padding:8px}
+#admin96 .proMedia246 .remove249{background:none;border:0;color:#ffb1bf;padding:0;min-height:26px}
+#admin96 .ad96-tools{border:0}
+#admin96 details{margin:20px 0;scroll-margin-top:15px}
+#admin96 summary{background:#241f42}
+#admin96 input[type=file]{max-width:100%;color:#d8d3f3}
+#admin96 input[type=file]::file-selector-button{background:#47386e;color:white;padding:9px;border:0;border-radius:8px}
+@media(max-width:900px){#admin96 .ad96-shell>.ad96-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){
+ #admin96 .ad96-grid{grid-template-columns:100%}
+ #admin96 .ad96-list{max-height:29vh}
+ #admin96 .ad96-shell>.ad96-controls{gap:10px;padding:10px}
+ #admin96 .ad96-edit{padding:12px}
+ #admin96 .actions249 button{flex:auto;padding:9px;font-size:14px}
+ #admin96 .proMedia246 label{padding:7px}
+ #admin96 .proMedia246 button{font-size:13px;padding:8px 3px}
+ #admin96 input:not([type=file]),#admin96 select{padding-inline:6px}
+}
+`;
+d.head.append(style);
+const ss=d.createElement('style');ss.textContent='dialog{background:#15132e;border-color:#534976}header{background:#2f2852}button.primary{background:#ffda83}article{background:#211e3e}#front,#backMedia{border:1px dashed #69608c;background:#181632;border-radius:14px;padding:14px}#front .line,#backMedia .line{justify-content:center}';root.append(ss);
+})();
+
 const watch=new MutationObserver(sync);
 for(const k of ['modal','answerBox','modalQuestion'])watch.observe(document.getElementById(k),{attributes:true,attributeFilter:['class'],childList:true});
 })();
