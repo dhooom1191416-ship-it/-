@@ -1,4 +1,39 @@
-// SIJAL v249
+// SIJAL v250
+window.sijalLoadPhoto250=async function(file){
+ // Register load handlers before assigning src. Some mobile browsers reject decode() on a usable image.
+ for(const wait of [0,300,900]){
+  if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+  const img=new Image();
+  let url,reader,timer;
+  try{
+   const copy=await new Promise((resolve,reject)=>{
+    let source=file;
+    timer=setTimeout(()=>reject(Error('timeout')),15000);
+    img.onload=()=>img.naturalWidth&&img.naturalHeight?resolve(source):reject(Error('empty'));
+    img.onerror=()=>reject(Error('load'));
+    if(!wait){url=URL.createObjectURL(source);img.src=url;return}
+    reader=new FileReader();
+    reader.onerror=reader.onabort=()=>reject(Error('read'));
+    reader.onload=()=>{
+     try{
+      if(wait===300){
+       source=new Blob([reader.result],{type:file.type});
+       url=URL.createObjectURL(source);img.src=url;
+      }else img.src=reader.result;
+     }catch(e){reject(e)}
+    };
+    if(wait===300)reader.readAsArrayBuffer(file);else reader.readAsDataURL(file);
+   });
+   return {img,copy};
+  }catch(e){img.removeAttribute('src')}
+  finally{
+   clearTimeout(timer);img.onload=img.onerror=null;
+   if(reader?.readyState===1)reader.abort();
+   if(url)URL.revokeObjectURL(url);
+  }
+ }
+ throw Error('تعذّر فتح الصورة بعد ٣ محاولات. تأكد أنها محمّلة على جهازك، أو احفظها بصيغة JPG أو PNG واخترها من جديد.');
+};
 (()=>{
 'use strict';
 if(/^#roshnjudge109=/.test(location.hash))return;
@@ -618,19 +653,18 @@ for(const op of admin96Ops){
  let currentEdit;
  async function readPhoto(file){
   if(!file.size||file.size>20*1024*1024)throw Error('اختر صورة بحجم لا يتجاوز 20 ميغابايت.');
-  const url=URL.createObjectURL(file);
+  const {img}=await window.sijalLoadPhoto250(file);
   try{
-   const img=new Image();img.src=url;await img.decode();
    const canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));
    canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
    const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
    for(const quality of [.84,.7,.5]){
     let src=canvas.toDataURL('image/webp',quality);
     if(!src.startsWith('data:image/webp'))src=canvas.toDataURL('image/jpeg',quality);
-    if(src.length<390000)return src;
+    if(src.startsWith('data:image/')&&src.length<390000)return src;
    }
    throw Error('جرّب صورة أصغر.');
-  }finally{URL.revokeObjectURL(url)}
+  }finally{img.removeAttribute("src")}
  }
  function decorate(){
   const q=el('field-question'),a=el('field-answer');
@@ -1245,11 +1279,14 @@ function mediaField(key,obj,poster=false){
  input.onchange=()=>run(async()=>{
  const file=input.files[0];if(!file)return;
  check(types.test(file.type)&&(!poster||file.type.startsWith('image/')),'اختر صورة JPG أو PNG أو WebP أو مقطع MP4 متوافق.');
- const video=file.type.startsWith('video/'),probe=document.createElement(video?'video':'img');
- probe.src=url(file);
- if(video){probe.preload='metadata';await new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('تعذرت معاينة الفيديو، جرّب MP4.')),15000);probe.onloadedmetadata=()=>{clearTimeout(t);ok()};probe.onerror=()=>{clearTimeout(t);no(Error('المقطع غير مدعوم على جهازك. جرّب MP4.'))}})}
- else await probe.decode();
- if(poster)obj.frame=null;obj[key]=file;dirty=true;draw()
+ let chosen=file;input.value='';
+ if(file.type.startsWith('video/')){const probe=document.createElement('video');probe.src=url(file);probe.preload='metadata';await new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('تعذرت معاينة الفيديو، جرّب MP4.')),15000);probe.onloadedmetadata=()=>{clearTimeout(t);ok()};probe.onerror=()=>{clearTimeout(t);no(Error('المقطع غير مدعوم على جهازك. جرّب MP4.'))}})}
+ else {
+  say('جارٍ تجهيز الصورة…');
+  const {img,copy}=await window.sijalLoadPhoto250(file);
+  chosen=copy;img.removeAttribute('src');say('');
+ }
+ if(poster)obj.frame=null;obj[key]=chosen;dirty=true;draw()
  });
  }draw()
 }
