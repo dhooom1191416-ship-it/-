@@ -1,4 +1,4 @@
-// SIJAL v247
+// SIJAL v248
 (()=>{
 'use strict';
 if(/^#roshnjudge109=/.test(location.hash))return;
@@ -968,7 +968,7 @@ const nav=document.querySelector('#selectPanel .category-navigation');
 const jump=document.createElement('a');jump.href='#youtube247';jump.textContent='يوتيوب';nav.append(jump);
 const section=document.createElement('section');
 section.id='youtube247';section.hidden=true;
-section.innerHTML='<h2 class="regular-heading"><span class="ytPlay247" aria-hidden="true"></span> يوتيوب</h2><div id="ytItems247"></div>';
+section.innerHTML='<h2 class="regular-heading"><span class="ytPlay247" aria-hidden="true"></span> يوتيوب</h2><div id="ytItems247" class="games-grid"></div>';
 picker.after(section);
 const css=document.createElement('style');
 css.textContent=`
@@ -977,31 +977,22 @@ css.textContent=`
 #youtube247 h2{display:flex;gap:10px;align-items:center}
 .ytPlay247{display:inline-grid;place-items:center;background:#e92329;border-radius:7px;width:32px;height:22px}
 .ytPlay247:after{content:'';border-left:9px solid white;border-top:5px solid transparent;border-bottom:5px solid transparent}
-#weeklySection.only247{padding:14px!important;background:#201c40!important;border:1px solid #625775!important;scroll-margin-block:100px}
+#weeklySection.only247{padding:0!important;background:transparent!important;border:0!important;scroll-margin-block:100px}
 #weeklySection.only247 .weekly-heading p{display:none}
 #weeklySection.only247 h2{color:#fff2d5!important;margin:0 0 10px;font-size:clamp(20px,2.2vw,28px)}
-#weeklySection.only247 #weeklyPicker{display:block!important}
+#weeklySection.only247 #weeklyPicker{display:grid!important}
+#selectPanel .show247 .visual{display:grid!important;place-items:center;padding:0!important;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#922737,#290d18 70%,#11080d)!important}
+#selectPanel .show247 .face247{display:block;position:relative;width:78%;aspect-ratio:1;overflow:hidden;border-radius:50%;box-shadow:0 0 0 1px #ffd4a870,0 0 18px #e931463d}
+#selectPanel .show247 .ribbon{z-index:3}
+@media(max-width:520px){#selectPanel:has(.only247) .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+
 #weeklySection.only247 #weeklyEmpty{display:none!important}
-#selectPanel .show247{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;width:100%;padding:0;border:1px solid #6b272d;border-radius:17px;color:#fffaf0;text-align:right;background:radial-gradient(ellipse at 78% 130%,#8c272e,transparent 64%),linear-gradient(105deg,#120f18,#39131e 55%,#100b10);box-shadow:0 6px 14px #45121920;gap:clamp(12px,3vw,40px);height:clamp(155px,20vw,220px);opacity:1;cursor:pointer}
-#selectPanel .show247:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(119deg,transparent 0 23px,#fde6c00a 24px 25px);mask-image:linear-gradient(90deg,black,transparent 80%)}
-#selectPanel .show247.selected{outline:4px solid #27a57a;outline-offset:2px}
-#selectPanel .show247 .face247{height:98%;aspect-ratio:1;width:auto;position:relative;flex:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #ffbd805e,0 0 38px #fd384849;margin-inline-start:5%}
 #selectPanel .face247 img,body #board .card-visual.face247 img{position:absolute!important;top:-85.4%!important;left:-10.45%!important;width:121%!important;height:auto!important;max-width:none!important;max-height:none!important;display:block!important;margin:0!important;padding:0!important;border:0!important;filter:none!important;object-fit:unset!important}
-#selectPanel .show247 .by247{display:grid;gap:5px;justify-items:start;line-height:1.35}
-#selectPanel .show247 .by247 b{font-size:clamp(28px,4vw,49px);color:#fff4dc;font-weight:900}
-#selectPanel .show247 .by247 small{display:flex;align-items:center;gap:8px;color:#ffe3ce;font-weight:bold;font-size:15px}
-#selectPanel .show247 .status247{margin-inline-start:auto;margin-inline-end:5%;padding:7px 17px;border:1px solid #ffdac457;background:#fff1df14;color:#ffe3b4;border-radius:999px;font-size:16px}
 #board .card:has(.face247){background:#290e18}
 body #board .card-visual.face247{position:relative;width:96%!important;height:auto!important;aspect-ratio:1;flex:none!important;overflow:hidden;border-radius:50%;margin:auto;padding:0!important}
 @media(max-width:620px){
 #selectPanel .category-navigation:not([hidden]){gap:4px;padding:6px;flex-wrap:wrap}
 #selectPanel .category-navigation a{padding:7px 5px;font-size:12px}
-#selectPanel .show247{height:146px;gap:9px}
-#selectPanel .show247 .face247{height:auto;width:45%;max-width:142px;margin-inline-start:2%}
-#selectPanel .show247 .status247{position:absolute;right:50%;bottom:12px;font-size:12px;padding:2px 10px}
-#selectPanel .show247 .by247{margin-bottom:26px}
-#selectPanel .show247 .by247 b{font-size:25px}
-#selectPanel .show247 .by247 small{font-size:13px}
 }
 `;
 document.head.append(css);
@@ -1036,22 +1027,32 @@ if(cat){
 }
 function card(){
  const b=document.createElement('button'),i=games.indexOf(game),on=selected.includes(i),ready=categoryReady(game);
- b.type='button';b.className='show247'+(on?' selected':'');
- b.innerHTML='<span class="face247"><img alt=""></span><span class="by247"><small><span class="ytPlay247"></span>يوتيوب</small><b>ابوشايع</b></span><span class="status247"></span>';
+ b.type='button';b.className='game-card show247'+(on?' selected':'');
+ b.innerHTML='<span class="check">✓</span><span class="ribbon status247"></span><div class="visual"><span class="face247"><img alt="ابوشايع"></span></div><div class="game-name">ابوشايع</div>';
  b.querySelector('img').src=source;
  b.querySelector('.status247').textContent=ready?(on?'✓ محدد':Object.values(bank).reduce((n,x)=>n+x.length,0)+' سؤال'):'قريبًا';
  if(ready){b.setAttribute('aria-pressed',String(on));b.onclick=()=>toggleGame(i)}
  else{b.title='إضافة أسئلة ابوشايع';b.setAttribute('aria-label','ابوشايع، قريبًا، فتح إدارة الأسئلة');b.onclick=manage}
  return b;
 }
+const size248=new ResizeObserver(entries=>{
+ const tile=entries[0].target;
+ if(tile.offsetHeight)document.getElementById('selectPanel').style.setProperty('--height248',tile.offsetHeight+'px');
+});
+css.textContent+=`
+#selectPanel .show247.game-card{height:var(--height248,auto)!important;display:flex!important;flex-direction:column!important}
+#selectPanel .show247.game-card .visual{flex:1 1 0!important;width:100%!important;min-height:0!important;container-type:size}
+#selectPanel .show247.game-card .face247{width:min(80cqw,94cqh)}
+#selectPanel .show247.game-card .game-name{flex:none;width:100%}
+`;
 const base=renderPicker;
 renderPicker=function(...args){
- const result=base.apply(this,args),quick=!cupMatch;
+ size248.disconnect();const result=base.apply(this,args),quick=!cupMatch;
  jump.hidden=section.hidden=!quick;panel.classList.toggle('only247',quick);
  id('ytItems247').replaceChildren();
  if(quick){
   for(const btn of [...weekly.children])if(btn.querySelector('img')?.alt!==title)picker.append(btn);
-  weekly.replaceChildren(card());id('ytItems247').append(card());
+  const currency=Array.from(picker.children).find(c=>c.querySelector('.game-name')?.textContent.trim()==='عملات');if(currency)size248.observe(currency);weekly.replaceChildren(card());id('ytItems247').append(card());
  }
  return result;
 };
