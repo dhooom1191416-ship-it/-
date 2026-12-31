@@ -1,5 +1,60 @@
-// SIJAL v254
+// SIJAL v255
 const clips253=(()=>{
+ const rescued=new Map();
+ async function recover(names,chosen,status){
+  const missing=new Set(names),found=new Map();
+  for(const name of names){
+   status('فحص المرفقات المنشورة · '+(found.size+1)+' / '+names.length);
+   try{const blob=await bytes(name);found.set(name,blob);missing.delete(name)}catch{}
+  }
+  const lost=missing.size;
+  async function tryBlob(blob){
+   if(!missing.size||!blob?.size)return;
+   const id=await hash(blob);
+   for(const name of missing)if(name.startsWith('sijal-'+id)){
+    const file=blob.slice(0,blob.size,mime[name.split('.').pop()]);
+    rescued.set(name,file);found.set(name,file);missing.delete(name)
+   }
+  }
+  if(missing.size){
+   status('جارٍ البحث عن المرفقات المطابقة في هذا المتصفح…');
+   let keys=[];
+   try{
+    await access('__init__').catch(()=>{});
+    const conn=await db;
+    keys=await new Promise((yes,no)=>{const r=conn.transaction('files').objectStore('files').getAllKeys();r.onsuccess=()=>yes(r.result);r.onerror=no})
+   }catch{}
+   for(const k of keys){
+    if(!missing.size)break;
+    try{await tryBlob(await access(k))}catch{}
+   }
+   const localOps=admin96Read(ADMIN96_KEY,[]);
+   for(const op of [...abuOps251(),...(Array.isArray(localOps)?localOps:[])]){
+    if(!missing.size)break;
+    for(const s of Object.values(op?.photos249||op?.media246||{}))if(typeof s==='string'&&s.startsWith('data:'))try{await tryBlob(await bytes(s))}catch{}
+   }
+   const candidates=new Map();
+   for(const f of chosen){
+    if(!missing.size)break;
+    if(/\.zip$/i.test(f.name)){
+     let pos=0;
+     for(let j=0;j<150&&pos+30<f.size;j++){
+      const head=new DataView(await f.slice(pos,pos+30).arrayBuffer());
+      if(head.getUint32(0,true)!==0x04034b50||head.getUint16(8,true)!==0)break;
+      const len=head.getUint32(18,true),n=head.getUint16(26,true),start=pos+30+n+head.getUint16(28,true);
+      const key=await f.slice(pos+30,pos+30+n).text();
+      if(key.startsWith('sijal-'))candidates.set(key,f.slice(start,start+len));
+      pos=start+len;
+     }
+    }else{candidates.set(f.name,f);await tryBlob(f)}
+   }
+   for(const name of missing){
+    const parts=Array.from({length:pieces(name)},(_,i)=>candidates.get(part(name,i)));
+    if(parts.every(Boolean))await tryBlob(new Blob(parts))
+   }
+  }
+  return {found,lost,missing}
+ }
  const partSize=20*1024*1024;
  const remote=s=>typeof s==='string'&&/^sijal-[a-f0-9]{64}(-[1-9]\d{0,2})?\.(webm|mp4|mov|png|gif|jpg|webp)$/.test(s);
  const pic=s=>typeof s==='string'&&s.startsWith('sjpic:');
@@ -13,7 +68,7 @@ const clips253=(()=>{
   if(remote(s)){
    const blocks=[];
    for(let i=0;i<pieces(s);i++){
-    const r=await fetch(part(s,i),{mode:'same-origin'});
+    const r=await fetch(part(s,i),{mode:'same-origin',cache:'no-store'});
     if(!r.ok)throw Error('تعذّر تنزيل '+part(s,i));
     blocks.push(await r.blob());
    }
@@ -135,7 +190,7 @@ const clips253=(()=>{
   }
   return out;
  }
- return {is,play,add,pack,clear,remote,pic,project,
+ return {is,play,add,pack,clear,remote,pic,project,recover,rescued,pieces,part,partSize,mime,asData,
   storePic:async s=>save(await bytes(s)),picture:async s=>pic(s)?asData(await access(s)):s}
 })();
 
@@ -1119,8 +1174,11 @@ function mount(){
  function source(){
   if(m.classList.contains('hidden'))return '';
   if(current&&active[current.gi]?.studio239)return '';
-  const pair=proPairs.get(current&&assignedQuestions[current.gi+'-'+current.qi])||pairs.get(q.textContent.trim());
-  if(!pair||pair.answer!==a.textContent.trim())return '';
+  const item=current&&assignedQuestions[current.gi+'-'+current.qi];
+  const bank=questionBanks[current&&active[current.gi]?.name]?.[current?.pts];
+  const original=Array.isArray(item)&&bank?.find(r=>r[0]===item[0]&&r[1]===item[1]);
+  const pair=proPairs.get(item)||proPairs.get(original)||pairs.get(q.textContent.trim());
+  if(!pair||String(pair.answer).trim()!==a.textContent.trim())return '';
   return pair.images[a.classList.contains('hidden')?0:1]||'';
  }
  function sync(){
@@ -4134,26 +4192,74 @@ window.r110Local=(outcome,side,player,commit)=>{if(running)return true;if(!enabl
    let total=index.size,old=0;
    for(const blob of files.values())total+=blob.size;
    for(const name of used)if(existing.has(name))old++;
-   const line=document.createElement('strong');line.textContent='حجم التحديث · '+unit(total);
+   const line=document.createElement('strong');line.textContent='حجم تقديري قبل الفحص · '+unit(total);
    line.style.color='#ffda83';
-   meter.replaceChildren(line,document.createElement('br'),'ملف الموقع '+unit(index.size)+'   •   ملفات جديدة '+files.size+' ('+unit(total-index.size)+')   •   مرفقات منشورة '+old);
+   meter.replaceChildren(line,document.createElement('br'),'ملف الموقع '+unit(index.size)+'   •   ملفات جديدة '+files.size+' ('+unit(total-index.size)+')   •   مرفقات بانتظار الفحص '+old);
    const bar=document.createElement('div');bar.style.cssText='border-radius:9px;display:flex;overflow:hidden;height:6px;background:#62dec9;margin:8px 0 3px';
    const seg=document.createElement('div');seg.style.cssText='background:#ffda83;width:'+100*index.size/total+'%';bar.append(seg);meter.append(bar);
    if(index.size>24*1048576)throw Error('ملف نصوص الموقع وحده أكبر من 24 ميجابايت. نزّل نسخة احتياطية.');
-   return {files,index}
+   return {files,index,rows,used}
   })().catch(e=>{plan=null;meter.textContent=e.message||'تعذّر حساب الحجم.';throw e});
   return plan
  }
  const panel=document.getElementById('admin96');
  const refresh=()=>{if(!panel.hidden)prepare().catch(()=>{})};
  new MutationObserver(refresh).observe(panel,{attributes:true,attributeFilter:['hidden']});refresh();
+ const chooser=document.createElement('input'),select=document.createElement('button');
+ chooser.type='file';chooser.multiple=true;chooser.hidden=true;chooser.accept='.zip,.webp,.png,.jpg,.jpeg,.mp4,.mov,.webm,.gif,.001,.002,.003';
+ select.type='button';select.textContent='اختيار حزمة سابقة للاسترجاع';select.onclick=()=>chooser.click();
+ host.append(select,chooser);
+ chooser.onchange=()=>{if(chooser.files.length)button.click()};
+ button.textContent='فحص المرفقات وتحميل التحديث';
+ async function fix(){
+  const {files,index,rows,used}=await prepare();
+  const {html,match}=await pageSource();
+  const pending=new Map(files),prior=[...used].filter(n=>existing.has(n));
+  const {found,lost,missing}=await clips253.recover(prior,[...chooser.files],t=>info.textContent=t);
+  if(missing.size){
+   const labels=new Set();
+   for(const op of rows)for(const [slot,name] of Object.entries(op.photos249||op.media246||{}))
+    if(missing.has(name))labels.add(op.cat+' · '+op.p+' · '+(op.q?.[0]||'').slice(0,70)+' ('+(slot==='0'?'السؤال':'الإجابة')+')');
+   info.style.whiteSpace='pre-line';
+   throw Error('تعذّر استرجاع '+missing.size+' من المرفقات. افتح الموقع من متصفح الإضافة أو اختر حزمة SIJAL_Update.zip السابقة. لم يتغير شيء.\n'+[...labels].join('\n'))
+  }
+  for(const name of used)if(!found.has(name)){
+   const blobs=Array.from({length:clips253.pieces(name)},(_,i)=>files.get(clips253.part(name,i)));
+   if(!blobs.every(Boolean))throw Error('تعذر جمع أجزاء المقطع.');
+   found.set(name,new Blob(blobs,{type:clips253.mime[name.split('.').pop()]}))
+  }
+  const size=[...found.values()].reduce((a,b)=>a+b.size,0);
+  let result=index;
+  if(index.size+size*1.34<23*1048576){
+   const full=[],cache=new Map();
+   for(const op of rows){
+    const row={...op};full.push(row);
+    for(const k of ['photos249','media246'])if(row[k]){
+     const g=row[k]={...row[k]};
+     for(const i of [0,1])if(found.has(g[i])){
+      const key=g[i];if(!cache.has(key))cache.set(key,await clips253.asData(found.get(key)));
+      g[i]=cache.get(key)
+     }
+    }
+   }
+   const data=JSON.stringify(full).replace(/</g,'\\u003c');
+   const output=new Blob([html.slice(0,match.index),'<script id="admin96-data" type="application/json">',data,'</script>',html.slice(match.index+match[0].length)],{type:'text/html;charset=utf-8'});
+   if(output.size<=23*1048576){result=output;pending.clear()}
+  }
+  if(result===index)for(const name of prior)if(clips253.rescued.has(name)){
+   const blob=found.get(name);
+   for(let i=0;i<clips253.pieces(name);i++)pending.set(clips253.part(name,i),blob.slice(i*clips253.partSize,(i+1)*clips253.partSize))
+  }
+  meter.textContent='تم التحقق من '+used.size+' مرفق · استُرجع '+lost+' · '+(pending.size?'ملفات إضافية '+pending.size:'ملف واحد يشمل المرفقات')+' · '+unit([...pending.values()].reduce((a,b)=>a+b.size,result.size));
+  return {files:pending,index:result}
+ }
  button.onclick=async()=>{
   if(button.disabled)return;
   if(document.querySelector('#ad96-fields [aria-busy=true]')){info.textContent='انتظر تجهيز المرفق واحفظ السؤال أولًا.';return}
   if(admin96Problems.length||!admin96StorageOK){info.textContent='تعذّر تأكيد حفظ كل التعديلات. خذ نسخة احتياطية وراجع التنبيهات قبل النشر.';return}
   button.disabled=true;info.textContent='جارٍ تجهيز التحديث…';
   try{
-   const {files,index}=await prepare();await pageSource();
+   const {files,index}=await fix();
    const parts=[];let batch=new Map(),size=0;
    for(const [name,file] of files){
     if(batch.size>=85||size+file.size>85*1048576){parts.push(batch);batch=new Map();size=0}
