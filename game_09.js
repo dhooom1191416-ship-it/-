@@ -1,4 +1,4 @@
-// SIJAL v255
+// SIJAL v256
 const clips253=(()=>{
  const rescued=new Map();
  async function recover(names,chosen,status){
@@ -56,9 +56,9 @@ const clips253=(()=>{
   return {found,lost,missing}
  }
  const partSize=20*1024*1024;
- const remote=s=>typeof s==='string'&&/^sijal-[a-f0-9]{64}(-[1-9]\d{0,2})?\.(webm|mp4|mov|png|gif|jpg|webp)$/.test(s);
+ const remote=s=>typeof s==='string'&&/^sijal-[a-f0-9]{64}(-[1-9]\d{0,2})?\.(webm|mp4|mov|png|gif|jpg|webp|avif)$/.test(s);
  const pic=s=>typeof s==='string'&&s.startsWith('sjpic:');
- const mime={webm:'video/webm',mp4:'video/mp4',mov:'video/quicktime',png:'image/png',jpg:'image/jpeg',gif:'image/gif',webp:'image/webp'};
+ const mime={avif:'image/avif',webm:'video/webm',mp4:'video/mp4',mov:'video/quicktime',png:'image/png',jpg:'image/jpeg',gif:'image/gif',webp:'image/webp'};
  const pieces=name=>Number(name.match(/-(\d+)\.[^.]+$/)?.[1]||1);
  const part=(name,i)=>pieces(name)>1?name+'.'+String(i+1).padStart(3,'0'):name;
  const hash=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
@@ -190,7 +190,7 @@ const clips253=(()=>{
   }
   return out;
  }
- return {is,play,add,pack,clear,remote,pic,project,recover,rescued,pieces,part,partSize,mime,asData,
+ return {bytes,hash,is,play,add,pack,clear,remote,pic,project,recover,rescued,pieces,part,partSize,mime,asData,
   storePic:async s=>save(await bytes(s)),picture:async s=>pic(s)?asData(await access(s)):s}
 })();
 
@@ -1370,7 +1370,7 @@ article img,article video{display:block;max-height:185px;max-width:100%;margin:a
 </style><dialog dir="rtl" aria-label="صانع الفعاليات"><header><b>صانع الفعاليات</b><button aria-label="إغلاق">إغلاق ×</button></header><main></main><div id="notice" role="status"></div></dialog>`;
 const $s=s=>root.querySelector(s),dlg=$s('dialog'),main=$s('main'),say=t=>$s('#notice').textContent=t;
 let db,list=[],dirty=false,busy=false,temps=[],published=[],baseNames=new Set(Object.keys(questionBanks).concat(games.map(g=>g.name),Object.getOwnPropertyNames(Object.prototype)));
-const url=(blob,arr=temps)=>{const u=URL.createObjectURL(blob);arr.push(u);return u};
+const url=(blob,arr=temps)=>{if(fileRef(blob))return blob.src256;const u=URL.createObjectURL(blob);arr.push(u);return u};
 const clear=arr=>arr.splice(0).forEach(u=>URL.revokeObjectURL(u));
 const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const counts=c=>pts.map(p=>c.questions.filter(q=>q.p===p).length);
@@ -1413,7 +1413,7 @@ renderPicker=function(...args){
  const result=defaultPicker240.apply(this,args);
  const byName=new Map(list.filter(c=>c.poster).map(c=>[c.name,c]));
  for(const img of document.querySelectorAll('#picker .visual img')){
-  const c=byName.get(img.alt);if(c&&img.src.startsWith('blob:'))paintPoster(img.parentNode,c)
+  const c=byName.get(img.alt);if(c)paintPoster(img.parentNode,c)
  }
  return result;
 };
@@ -1451,6 +1451,120 @@ function refresh(){
  selected=chosen.map(n=>games.findIndex(g=>g.name===n)).filter(i=>i>=0);
  if(document.getElementById('picker'))renderPicker();
 }
+ async function archive(files){
+  const table=new Uint32Array(256);
+  for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;table[i]=c}
+  const local=[],dir=[],encoder=new TextEncoder();let offset=0,size=0;
+  for(const [name,blob] of files){
+   let crc=-1;
+   for(let i=0;i<blob.size;i+=1048576){
+    const a=new Uint8Array(await blob.slice(i,i+1048576).arrayBuffer());
+    for(let k=0;k<a.length;k++)crc=table[(crc^a[k])&255]^(crc>>>8)
+   }
+   const n=encoder.encode(name),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+   h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,33,true);
+   h.setUint32(14,~crc,true);h.setUint32(18,blob.size,true);h.setUint32(22,blob.size,true);h.setUint16(26,n.length,true);
+   c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);new Uint8Array(c.buffer,6,26).set(new Uint8Array(h.buffer,4));c.setUint32(42,offset,true);
+   local.push(h,n,blob);dir.push(c,n);offset+=30+n.length+blob.size;size+=46+n.length;
+  }
+  const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);
+  for(const k of [8,10])end.setUint16(k,files.size,true);
+  end.setUint32(12,size,true);end.setUint32(16,offset,true);
+  return new Blob([...local,...dir,end],{type:'application/zip'})
+ }
+const pubPattern=/<script id="sijal-studio-256" type="application\/json">([\s\S]*?)<\/script>/;
+const publishedRaw=document.getElementById('sijal-studio-256')?.textContent||'[]';
+const publishedRows=JSON.parse(publishedRaw);
+const fileRef=b=>b&&typeof b.src256==='string'&&clips253.remote(b.src256);
+function media256(s,poster=false){
+ if(!clips253.remote(s))return decode(s,poster);
+ const type=clips253.mime[s.split('.').pop()];
+ check(types.test(type)&&(!poster||type.startsWith('image/')));
+ return {src256:s,type}
+}
+function revive256(c){
+ check(validName(c.name)&&Array.isArray(c.modes)&&c.modes.every(m=>Object.hasOwn(modes,m))&&ready(c));
+ return {...c,poster:media256(c.poster,true),questions:c.questions.map(q=>({...q,front:media256(q.front),back:media256(q.back)}))}
+}
+const live256=new Map();
+function merge256(local){
+ const items=local.slice();
+ for(const c of live256.values())if(!items.some(x=>x.id===c.id||x.name===c.name))items.push(c);
+ return items
+}
+function setSource256(el,src,arr){
+ if(!clips253.remote(src)||clips253.pieces(src)===1){el.src=src;return}
+ clips253.bytes(src).then(blob=>{if(el.isConnected)el.src=url(blob,arr)}).catch(()=>{if(el.isConnected)el.replaceWith(document.createTextNode('تأكد من رفع كل أجزاء المقطع.'))})
+}
+const pubStyle=document.createElement('style');
+pubStyle.textContent='.publish256{background:#096354;border:1px solid #60cdb8;color:white;font-weight:800;min-height:44px}.publish256:disabled{opacity:.55}#downloads256{padding:14px 16px;background:#122c37;border:1px solid #357671;border-radius:14px;margin:14px 0;line-height:1.8}#downloads256 a{display:block;padding:8px;color:#ffdf8a;font-weight:bold}.line{flex-wrap:wrap}';
+root.append(pubStyle);
+function addPublish256(parent,c){
+ const b=document.createElement('button');b.className='publish256';b.textContent='تصدير إلى GitHub';b.disabled=!ready(c);
+ if(b.disabled)b.title='أضف سؤالين مختلفين على الأقل لكل مستوى';
+ b.onclick=()=>run(()=>publish256(c));parent.append(b)
+}
+async function publish256(c){
+ check(ready(c),'أكمل سؤالين على الأقل في كل مستوى.');
+ say('جارٍ تجهيز الفعالية ومرفقاتها…');
+ const page=new URL(location.href);page.hash='';page.search='';
+ const r=await fetch(page,{cache:'no-store',mode:'same-origin'});
+ check(r.ok,'تعذّر جلب الموقع، تحقق من اتصالك.');
+ const html=await r.text(),anchor='<script src="game_09.js"></script>';
+ check(html.includes(anchor)&&html.includes('id="admin96-data"'),'افتح الموقع من رابطه الأساسي ثم أعد المحاولة.');
+ const match=pubPattern.exec(html);
+ check((match?.[1]||'[]')===publishedRaw,'تغيّرت الفعاليات المنشورة. حدّث الصفحة وأعد التصدير.');
+ const plain=html.replace(pubPattern,'');
+ const chosen={id:c.id,name:c.name,modes:c.modes,frame:framing(c.frame),poster:c.poster,questions:c.questions.map(q=>({...q}))};
+ const others=publishedRows.filter(a=>a.id!==c.id&&a.name!==c.name);
+ const slots=[[chosen,'poster'],...chosen.questions.flatMap(q=>[[q,'front'],[q,'back']])];
+ const blobs=new Map(),files=new Map();
+ for(const [target,key] of slots){
+  const b=target[key];if(!b){target[key]=null;continue}
+  if(fileRef(b)){target[key]=b.src256;continue}
+  const ext=Object.keys(clips253.mime).find(k=>clips253.mime[k]===b.type);
+  check(ext&&b.size,'هناك مرفق غير صالح. استبدله ثم أعد التصدير.');
+  const count=Math.ceil(b.size/clips253.partSize);
+  const name='sijal-'+await clips253.hash(b)+(count>1?'-'+count:'')+'.'+ext;
+  blobs.set(name,b);target[key]=name;
+ }
+ const rows=[...others,chosen];
+ function index(){
+  const payload=JSON.stringify(rows).replace(/</g,'\\u003c');
+  const out=plain.replace(anchor,()=>'<script id="sijal-studio-256" type="application/json">'+payload+'</script>'+anchor);
+  return new Blob([out],{type:'text/html;charset=utf-8'})
+ }
+ let result=index();
+ const estimated=slots.reduce((n,[t,k])=>n+(blobs.get(t[k])?.size||0)*1.34,result.size);
+ if(estimated<=20*1048576){
+  const values=new Map();
+  for(const [t,k] of slots)if(blobs.has(t[k])){
+   const name=t[k];if(!values.has(name))values.set(name,await encode(blobs.get(name)));
+   t[k]=values.get(name)
+  }
+  result=index()
+ }else{
+  for(const [name,b] of blobs)for(let i=0;i<clips253.pieces(name);i++)files.set(clips253.part(name,i),b.slice(i*clips253.partSize,(i+1)*clips253.partSize));
+ }
+ check(result.size<24*1048576,'ملف الموقع كبير جدًا. احتفظ بنسخة احتياطية وخفّض حجم الوسائط المضمنة.');
+ const chunks=[];let batch=new Map(),n=0;
+ for(const [name,b] of files){
+  if(batch.size>=80||n+b.size>80*1048576){chunks.push(batch);batch=new Map();n=0}
+  batch.set(name,b);n+=b.size
+ }
+ batch.set('index.html',result);chunks.push(batch);
+ $s('#downloads256')?.remove();
+ const box=document.createElement('section');box.id='downloads256';
+ const title=document.createElement('b');title.textContent=c.name+' • '+c.questions.length+' سؤال';box.append(title);
+ const note=document.createElement('div');note.textContent=files.size?'فك ضغط كل حزمة وارفع محتوياتها بالترتيب بجانب game_09.js. ارفع index.html أخيرًا.':'ارفع index.html مكان القديم في GitHub. احتفظ ببقية ملفات الموقع.';box.append(note);
+ for(const [i,part] of chunks.entries()){
+  const a=document.createElement('a');a.href=url(files.size?await archive(part):result);
+  a.download=files.size?'SIJAL_Studio_'+(i+1)+'.zip':'index.html';a.textContent='تحميل '+a.download;box.append(a)
+ }
+ main.prepend(box);dlg.scrollTop=0;say('جاهز للرفع. بعد النشر، حدّث الصفحة قبل تصدير فعالية أخرى.');
+ if(chunks.length===1)box.querySelector('a').click()
+}
+
 function store(next){
  return new Promise((resolve,reject)=>{
  const tx=db.transaction('data','readwrite'),st=tx.objectStore('data'),req=next?st.put(next,'activities'):st.get('activities');
@@ -1460,12 +1574,12 @@ function store(next){
 const init=new Promise((ok,no)=>{
  const req=indexedDB.open('sijal-studio',1);req.onupgradeneeded=()=>req.result.createObjectStore('data');
  req.onsuccess=()=>{db=req.result;ok()};req.onerror=()=>no(req.error)
-}).then(async()=>{list=await store();if(list.length)refresh();return true}).catch(e=>{console.error(e);return false});
+}).then(async()=>{for(const c of publishedRows)live256.set(c.id,revive256(c));list=merge256(await store());if(list.length)refresh();return true}).catch(e=>{console.error(e);if(publishedRows.length){for(const c of publishedRows)live256.set(c.id,revive256(c));list=merge256([]);refresh()}return false});
 async function run(fn){
  if(busy)return;busy=true;main.inert=true;say('');
  try{await fn()}catch(e){say(e.name==='QuotaExceededError'?'مساحة الجهاز ما تكفي. صدّر نسخة ووفّر مساحة.':e instanceof Error&&e.name==='Error'?e.message:'تعذرت العملية. تحقق من الملف ومساحة الجهاز.')}finally{busy=false;main.inert=false}
 }
-async function save(next){await store(next);list=next;refresh();dirty=false}
+async function save(next){await store(next.filter(c=>live256.get(c.id)!==c));list=merge256(next);refresh();dirty=false}
 async function put(c){await save(list.some(x=>x.id===c.id)?list.map(x=>x.id===c.id?c:x):[...list,c])}
 function leave(){return !busy&&(!dirty||confirm('تجاهل التغييرات اللي ما حفظتها؟'))}
 function reset(html){clear(temps);dirty=false;say('');main.innerHTML=html;dlg.scrollTop=0}
@@ -1476,13 +1590,18 @@ entry.onclick=async()=>{dlg.showModal();reset('جاري فتح فعالياتك�
 function bind(key,fn){$s('#'+key).onclick=()=>run(fn)}
 function library(){
 
- reset(`<h2>فعالياتي</h2><p>تنحفظ في هذا المتصفح على جهازك. صدّر نسخة قبل مسح بيانات الموقع أو تغيير الجهاز.</p>
- <nav><button class="primary" id="new">＋ فعالية جديدة</button><button id="out" ${list.length?'':'disabled'}>تصدير الكل</button><button id="in">استيراد ملف</button><input hidden type="file" accept=".json,application/json" id="file"></nav>
- ${list.map(c=>`<article><div class="line">${c.poster?'<img alt="" class="thumb" data-poster>':''}<div class="grow"><b>${safe(c.name)}</b><small>${c.modes.map(m=>modes[m]).join(' · ')}</small></div><strong class="${ready(c)?'good':''}">${ready(c)?'جاهزة للعب':'مسودة'}</strong></div><nav>${badge(c)}</nav><div class="line"><button class="primary">الأسئلة</button><button>تعديل</button><button>تصدير</button><button class="del">حذف</button></div></article>`).join('')||'<article><h2>ابدأ بفعالية من اختيارك</h2><p>سمّها، اختر البوستر وأماكن اللعب، ثم أضف سؤالين على الأقل لكل مستوى من 200 و400 و600 نقطة. تقدر ترجع تكمل المسودة في أي وقت.</p></article>'}`);
+ reset(`<h2>فعالياتي</h2><p>للنشر اختر «تصدير إلى GitHub» عند الفعالية الجاهزة. التعديلات محفوظة على جهازك حتى ترفع التحديث. ملف JSON للنسخ الاحتياطي والاستيراد.</p>
+ <nav><button class="primary" id="new">＋ فعالية جديدة</button><button id="out" ${list.length?'':'disabled'}>نسخة احتياطية للكل</button><button id="in">استيراد ملف</button><input hidden type="file" accept=".json,application/json" id="file"></nav>
+ ${list.map(c=>`<article><div class="line">${c.poster?'<img alt="" class="thumb" data-poster>':''}<div class="grow"><b>${safe(c.name)}</b><small>${c.modes.map(m=>modes[m]).join(' · ')}</small></div><strong class="${ready(c)?'good':''}">${ready(c)?'جاهزة للعب':'مسودة'}</strong></div><nav>${badge(c)}</nav><div class="line"><button class="primary">الأسئلة</button><button>تعديل</button><button>نسخة احتياطية</button><button class="del">حذف</button></div></article>`).join('')||'<article><h2>ابدأ بفعالية من اختيارك</h2><p>سمّها، اختر البوستر وأماكن اللعب، ثم أضف سؤالين على الأقل لكل مستوى من 200 و400 و600 نقطة. تقدر ترجع تكمل المسودة في أي وقت.</p></article>'}`);
  bind('new',()=>category({name:'',modes:['quick','classic'],poster:null,id:id(),questions:[]}));
  bind('out',()=>download(list));bind('in',()=>$s('#file').click());
  $s('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';dirty=false;if(f)run(()=>importFile(f))};
- main.querySelectorAll('article').forEach((a,i)=>{const c=list[i];if(c?.poster)a.querySelector('img').src=url(c.poster);a.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>run([()=>questions(c),()=>category({...c}),()=>download([c]),async()=>{if(confirm('حذف '+c.name+' وكل أسئلتها من هذا الجهاز؟')){await save(list.filter(x=>x!==c));library()}}][j]))});
+ main.querySelectorAll('article').forEach((a,i)=>{const c=list[i];if(c?.poster)a.querySelector('img').src=url(c.poster);a.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>run([()=>questions(c),()=>category({...c}),()=>download([c]),async()=>{if(confirm('حذف '+c.name+' وكل أسئلتها من هذا الجهاز؟')){await save(list.filter(x=>x!==c));library()}}][j]));if(c){
+ addPublish256(a.lastElementChild,c);
+ const del=a.querySelector('.del');
+ if(live256.get(c.id)===c){del.remove();a.querySelector('strong').textContent='منشورة'}
+ else if(live256.has(c.id))del.textContent='تجاهل التعديل المحلي';
+ }});
 }
 const types=/^(image\/(png|jpeg|webp|gif|avif)|video\/(mp4|webm|quicktime))$/;
 function check(ok,msg='ملف غير صالح. اختر ملف JSON صدّرته من صانع الفعاليات.'){if(!ok)throw Error(msg)}
@@ -1491,7 +1610,7 @@ function mediaField(key,obj,poster=false){
  function draw(){
  const f=obj[key],clip=f?.type.startsWith('video/');
  box.innerHTML=(f?(clip?'<video controls playsinline></video>':'<img alt="معاينة">'):'')+'<div class="line" style="margin-top:9px"><button type="button">'+(f?'استبدال':poster?'اختيار البوستر':'＋ صورة أو مقطع')+'</button><input hidden type="file" accept="image/*'+(poster?'':',video/*')+'">'+(f?'<button type="button" class="del">إزالة</button>':'')+'</div>';
- if(f){box.firstChild.src=url(f);box.querySelector('.del').onclick=()=>{obj[key]=null;dirty=true;draw()}}
+ if(f){setSource256(box.firstChild,url(f),temps);box.querySelector('.del').onclick=()=>{obj[key]=null;dirty=true;draw()}}
  const input=box.querySelector('input');box.querySelector('button').onclick=()=>input.click();if(poster&&f)layoutPreview(box,obj);
  input.onchange=()=>run(async()=>{
  const file=input.files[0];if(!file)return;
@@ -1523,11 +1642,11 @@ function category(c){
  })
 }
 function questions(c,filter=0){
- reset(`<nav><button id="back">→ فعالياتي</button><div class="grow"><b>${safe(c.name)}</b></div><button id="out">تصدير</button></nav><div class="line">${badge(c)}</div>
+ reset(`<nav><button id="back">→ فعالياتي</button><div class="grow"><b>${safe(c.name)}</b></div><button id="out">نسخة احتياطية</button></nav><div class="line">${badge(c)}</div>
  <p style="margin-top:12px">${ready(c)?'جاهزة للعب في الأقسام المختارة.':'مسودة محفوظة • تحتاج سؤالين مختلفين على الأقل لكل مستوى.'}</p>
  <nav><button id="add" class="primary">＋ إضافة سؤال</button><select aria-label="تصفية المستوى" style="width:auto;margin:0">${[0,...pts].map(p=>'<option value="'+p+'" '+(filter===p?'selected':'')+'>'+(p?p+' نقطة':'كل المستويات')+'</option>').join('')}</select></nav>
  ${c.questions.map((q,i)=>filter&&q.p!==filter?'':`<article data-i="${i}"><div class="line"><strong>${q.p}</strong><div class="grow"><b>${safe(q.text)}</b><small>${safe(q.answer)} ${q.front||q.back?' · وسائط مرفقة':''}</small></div><button>تعديل</button><button class="del">حذف</button></div></article>`).join('')}`);
- back(library);bind('out',()=>download([c]));$s('select').onchange=e=>questions(c,+e.target.value);
+ back(library);bind('out',()=>download([c]));addPublish256(main.querySelector('nav'),c);$s('select').onchange=e=>questions(c,+e.target.value);
  bind('add',()=>question(c,{id:id(),p:filter||pts.find((p,i)=>counts(c)[i]<2)||200,text:'',answer:'',front:null,back:null}));
  main.querySelectorAll('article').forEach(el=>{const i=+el.dataset.i;el.querySelector('button').onclick=()=>question(c,{...c.questions[i]});el.querySelector('.del').onclick=()=>run(async()=>{if(confirm('حذف السؤال ووسائطه؟')){const next={...c,questions:c.questions.filter((_,j)=>i!==j)};await put(next);questions(next,filter)}})})
 }
@@ -1546,6 +1665,7 @@ function question(c,q){
  })
 }
 async function encode(f){
+ if(fileRef(f))f=await clips253.bytes(f.src256);
  if(!f)return null;
  return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(f)})
 }
@@ -1595,7 +1715,7 @@ function sync(){
  frame=document.createElement(item.video?'div':'button');frame.className='sj232';const el=document.createElement(item.video?'video':'img');
  if(item.video){frame.dataset.clip='';el.controls=true;el.playsInline=true;el.preload='metadata'}
  else{el.alt=show?'صورة الإجابة':'صورة السؤال';el.onload=()=>el.parentNode?.style.setProperty('--ratio',el.naturalWidth/el.naturalHeight);frame.onclick=()=>{const z=document.getElementById('sjZoom232');z.firstElementChild.src=item.src;z.showModal()}}
- el.onerror=()=>{el.replaceWith(document.createTextNode('تعذّر عرض الوسائط على الجهاز'))};el.src=item.src;frame.append(el);q.before(frame)
+ el.onerror=()=>{el.replaceWith(document.createTextNode('تعذّر عرض الوسائط على الجهاز'))};setSource256(el,item.src,published);frame.append(el);q.before(frame)
 }
 (()=>{
 const d=document,one=s=>d.querySelector(s),panel=one('#admin96'),cat=one('#ad96-cat'),level=one('#ad96-p'),fields=one('#ad96-fields');
